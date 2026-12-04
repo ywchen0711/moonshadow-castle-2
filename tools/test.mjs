@@ -187,11 +187,11 @@ for (const kind of Object.keys(BOSSES)) {
   const S = G.newState(5); place(S, 'r4', 8, 0); S.p.face = 1;
   const e = G.spawnEnemy(S, 'bonesoldier', S.p.x + 24, S.R.floorY(0) * TILE, 3); e.hp = 1; e.st = 'idle';
   run(S, 1, (S2, i) => ({ attack: i % 20 < 3 ? 1 : 0 }));
-  const u = I.makeItem('longsword', 'u', 20, Math.random, { id: 'moonblade' }); G.giveGear(S, u);
+  const u = I.makeItem('longsword', 'u', 20, Math.random, { id: 'eclipseblade' }); G.giveGear(S, u);
   ok(S.flags.dex && S.flags.dex.bonesoldier === 1, 'gallery: a kill is counted');
-  ok(S.flags.found.longsword && S.flags.found['u:moonblade'], 'gallery: the base and the unique are marked found');
+  ok(S.flags.found.longsword && S.flags.found['u:eclipseblade'], 'gallery: the base and the unique are marked found');
   const S2 = G.fromSave(JSON.parse(JSON.stringify(G.toSave(S))), 1);
-  ok(S2.flags.dex.bonesoldier === 1 && S2.flags.found['u:moonblade'], 'gallery: progress survives save and load');
+  ok(S2.flags.dex.bonesoldier === 1 && S2.flags.found['u:eclipseblade'], 'gallery: progress survives save and load');
 }
 // special weapon effects, each forced to 100% on a sword with one swing at a sturdy skeleton
 {

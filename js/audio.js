@@ -1,10 +1,11 @@
-// WebAudio synth: a small step sequencer for each area's gothic theme, and synthesized sound effects.
+// The soundtrack (recorded tracks, crossfaded) and synthesized sound effects (WebAudio).
 let ac = null, master = null, musicGain = null, sfxGain = null, enabled = true, cur = null, timer = null, step = 0, nextT = 0;
 try { enabled = localStorage.getItem('msc2_sound') !== '0'; } catch (e) { /* ignore */ }
 export const soundOn = () => enabled;
 export function setSound(on) {
   enabled = on; try { localStorage.setItem('msc2_sound', on ? '1' : '0'); } catch (e) { /* ignore */ }
   if (master) master.gain.value = on ? 0.8 : 0;
+  if (deck) { if (on) resumeMusic(); else deck.pause(); }
 }
 export function unlock() {
   if (!ac) {
@@ -14,6 +15,7 @@ export function unlock() {
     sfxGain = ac.createGain(); sfxGain.gain.value = 0.5; sfxGain.connect(master);
   }
   if (ac.state === 'suspended') ac.resume();
+  resumeMusic();
 }
 const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 function tone(dest, type, f, t, dur, vol, f2, attack = 0.005) {
@@ -31,46 +33,30 @@ function noise(dest, t, dur, vol, freq = 1200, q = 1, type = 'bandpass') {
   s.connect(f); f.connect(g); g.connect(dest); s.start(t); s.stop(t + dur + 0.02);
 }
 
-// ------------------------------------------------------------------ music: chords (root midi + minor/major), arpeggio, bass, melody
-// each song: bpm, chord list (one per bar), melody per bar as 8 eighth notes (scale degrees in semitones from the chord root, null = rest)
-const SONGS = {
-  title: { bpm: 76, wave: 'triangle', chords: [[57, 'm'], [53, 'M'], [55, 'M'], [52, 'M']], mel: [[12, null, 15, 14, 12, null, 10, null], [12, null, 16, 15, 12, null, null, null], [14, null, 12, 11, 14, null, 19, null], [16, 15, 14, 12, 11, null, null, null]] },
-  entrance: { bpm: 132, wave: 'square', chords: [[57, 'm'], [57, 'm'], [53, 'M'], [55, 'M'], [57, 'm'], [62, 'm'], [52, 'M'], [52, 'M']],
-    mel: [[12, 12, 15, 12, 19, 17, 15, 14], [12, null, 10, 12, 7, null, null, null], [12, 16, 19, 16, 12, 16, 19, 21], [19, 17, 16, 14, 11, null, 14, null], [12, 12, 15, 12, 19, 17, 15, 14], [15, null, 14, 12, 10, null, 9, null], [8, 11, 14, 16, 20, 19, 16, 14], [16, null, null, null, 11, null, null, null]] },
-  catacombs: { bpm: 96, wave: 'triangle', chords: [[50, 'm'], [50, 'm'], [46, 'M'], [45, 'M']], mel: [[12, null, null, 13, 12, null, 8, null], [7, null, null, null, 5, null, 7, null], [12, null, 10, null, 7, null, 5, null], [7, null, 6, null, 4, null, null, null]] },
-  library: { bpm: 112, wave: 'sine', chords: [[52, 'm'], [57, 'm'], [50, 'M'], [55, 'M'], [48, 'M'], [53, 'M'], [47, 'M'], [47, 'M']],
-    mel: [[12, 15, 19, 15, 24, 19, 15, 19], [12, 15, 19, 15, 22, 19, 15, 12], [14, 17, 19, 17, 24, 19, 17, 19], [12, 16, 19, 16, 21, 19, 16, 14], [12, 16, 19, 16, 24, 19, 16, 19], [12, 16, 19, 16, 21, 19, 16, 12], [16, 19, 22, 19, 24, 22, 19, 16], [12, null, 16, null, 19, null, null, null]] },
-  clock: { bpm: 144, wave: 'square', chords: [[55, 'm'], [55, 'm'], [51, 'M'], [53, 'M'], [55, 'm'], [48, 'm'], [50, 'M'], [50, 'M']],
-    mel: [[12, 14, 15, 17, 19, 17, 15, 14], [15, null, 12, null, 19, null, 17, null], [12, 14, 16, 19, 16, 14, 12, 11], [14, 16, 17, 19, 21, null, 19, null], [12, 14, 15, 17, 19, 22, 24, 22], [19, 17, 15, 17, 15, 14, 12, null], [16, null, 18, null, 21, null, 24, null], [23, 21, 18, 16, 14, null, null, null]] },
-  keep: { bpm: 126, wave: 'sawtooth', chords: [[53, 'm'], [53, 'm'], [49, 'M'], [51, 'M'], [53, 'm'], [58, 'm'], [48, 'M'], [48, 'M']],
-    mel: [[12, null, 12, 15, 19, null, 18, 19], [24, null, 22, null, 19, null, null, null], [12, 16, 19, 23, 24, null, 19, null], [17, null, 19, null, 21, 19, 17, 14], [12, null, 12, 15, 19, null, 18, 19], [24, null, 27, null, 24, 22, 19, null], [16, 19, 22, 25, 28, 25, 22, 19], [16, null, null, null, 12, null, null, null]] },
-  boss: { bpm: 156, wave: 'sawtooth', chords: [[52, 'm'], [52, 'm'], [53, 'M'], [52, 'm'], [52, 'm'], [52, 'm'], [50, 'M'], [51, 'M']],
-    mel: [[12, 12, 13, 12, 15, 12, 13, 12], [19, null, 18, null, 15, null, 13, null], [12, 12, 13, 12, 16, 12, 13, 12], [18, 19, 18, 15, 13, 12, 10, null], [12, 12, 13, 12, 15, 12, 13, 12], [24, null, 22, null, 19, null, 18, null], [14, 17, 21, 24, 21, 17, 14, null], [16, null, 19, null, 23, null, 24, null]] },
-  ending: { bpm: 84, wave: 'triangle', chords: [[60, 'M'], [55, 'M'], [57, 'm'], [53, 'M'], [60, 'M'], [55, 'M'], [53, 'M'], [55, 'M']],
-    mel: [[16, null, 19, null, 24, null, 23, 21], [19, null, null, null, 16, null, 14, null], [15, null, 19, null, 24, null, 22, 19], [21, null, null, null, 19, null, 17, null], [16, null, 19, null, 24, null, 26, 28], [26, null, 24, null, 23, null, 21, null], [19, null, 21, null, 24, null, 23, null], [24, null, null, null, null, null, null, null]] },
-};
+// ---- the soundtrack: recorded tracks from assets/music (see assets/music/CREDITS.md), crossfaded; one per slot
+const TRACKS = {"title": "title.ogg", "prologue": "prologue.mp3", "ending": "ending.ogg", "true_ending": "true_ending.ogg", "game_over": "game_over.mp3", "boss": "boss.ogg", "boss2": "boss2.mp3", "final_boss": "final_boss.ogg", "save_room": "save_room.ogg", "shop": "shop.ogg", "courtyard": "courtyard.ogg", "great_hall": "great_hall.ogg", "crypt": "crypt.mp3", "library": "library.ogg", "clock_tower": "clock_tower.ogg", "chapel": "chapel.ogg", "garden": "garden.ogg", "armory": "armory.ogg", "laboratory": "laboratory.ogg", "mines": "mines.ogg", "gallery": "gallery.mp3", "aqueduct": "aqueduct.ogg", "ice_vault": "ice_vault.ogg", "forge": "forge.mp3", "belfry": "belfry.ogg", "theater": "theater.ogg", "catacomb_depths": "catacomb_depths.ogg", "throne": "throne.mp3"};
+const ONCE = new Set(["true_ending", "game_over", "theater"]);   // tracks with a real ending play once
+let deck = null, want = null;
+const MUSIC_VOL = 0.55;
+function fade(a, to, ms, done) {
+  const from = a.volume, t0 = performance.now();
+  const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k < 1) requestAnimationFrame(step); else if (done) done(); };
+  requestAnimationFrame(step);
+}
 export function music(id) {
-  if (!ac || cur === id) return;
-  cur = id; step = 0; nextT = ac.currentTime + 0.05;
-  if (!timer) timer = setInterval(tick, 50);
+  if (typeof Audio === 'undefined' || !TRACKS[id]) return;
+  if (cur === id) { if (deck && deck.paused && enabled) deck.play().catch(() => {}); return; }
+  cur = id; want = id;
+  const old = deck;
+  if (old) fade(old, 0, 900, () => { old.pause(); });
+  const a = new Audio('assets/music/' + TRACKS[id]);
+  a.loop = !ONCE.has(id); a.volume = 0; a.preload = 'auto';
+  deck = a;
+  if (enabled) a.play().then(() => fade(a, MUSIC_VOL, 1200)).catch(() => { /* waits for a tap: unlock() starts it */ });
 }
-export function stopMusic() { cur = null; }
-function tick() {
-  if (!ac || !cur) return;
-  const s = SONGS[cur], e8 = 60 / s.bpm / 2;
-  while (nextT < ac.currentTime + 0.25) {
-    const bar = Math.floor(step / 8) % s.chords.length, i = step % 8, [root, q] = s.chords[bar];
-    const third = q === 'm' ? 3 : 4, arp = [0, 7, third + 12, 12, 7, third + 12, 12, 19];
-    if (enabled) {
-      tone(musicGain, 'triangle', hz(root - 12 + (i === 4 ? 7 : 0)), nextT, e8 * (i % 4 === 0 ? 1.8 : 0.9), i % 4 === 0 ? 0.5 : 0.25);
-      tone(musicGain, 'square', hz(root + arp[i]), nextT, e8 * 0.7, 0.07);
-      const m = s.mel[bar % s.mel.length][i];
-      if (m != null) tone(musicGain, s.wave, hz(root + m + (s.wave === 'sine' ? 12 : 0)), nextT, e8 * 1.6, s.wave === 'sawtooth' ? 0.09 : 0.14, null, 0.01);
-      if (cur === 'boss' || cur === 'clock' || cur === 'entrance' || cur === 'keep') { if (i % 2 === 0) noise(musicGain, nextT, 0.04, 0.12, 7000, 0.7, 'highpass'); if (i === 2 || i === 6) noise(musicGain, nextT, 0.12, 0.25, 1800, 0.8); }
-    }
-    nextT += e8; step++;
-  }
-}
+export const currentMusic = () => cur;
+export function stopMusic() { cur = null; want = null; if (deck) { const d = deck; fade(d, 0, 700, () => d.pause()); } }
+function resumeMusic() { if (deck && enabled && cur && deck.paused) deck.play().then(() => fade(deck, MUSIC_VOL, 600)).catch(() => {}); }
 
 // ------------------------------------------------------------------ effects
 export function sfx(id) {

@@ -236,7 +236,7 @@ $('#how .closeBtn').onclick = () => $('#how').classList.add('hidden');
 $('#bZh').onclick = () => { setLang('zh'); applyText(); };
 $('#bEn').onclick = () => { setLang('en'); applyText(); };
 function hubBtn(show) { const h = document.getElementById('hub-back'); if (h) h.style.display = show ? '' : 'none'; }
-function startNew() { S = G.newState(); begin(); openDialog('intro'); }
+function startNew() { S = G.newState(); begin(); A.music('prologue'); openDialog('intro'); }
 function begin() {
   $('#title').classList.add('hidden'); $('#over').classList.add('hidden'); $('#ending').classList.add('hidden');
   if (isTouch) $('#touch').classList.remove('hidden');
@@ -254,9 +254,10 @@ function handleEvents() {
       case 'sfx': A.sfx(e.id); if (e.id === 'hurt') rumble(140, 0.6); else if (e.id === 'bossdie' || e.id === 'slam') rumble(260, 0.8); break;
       case 'room':
         if (e.area !== areaShown) { areaShown = e.area; const el = $('#areaName'); el.textContent = L(AREAS[e.area]); el.classList.remove('hidden'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
-        areaMusic = AREAS[e.area].music; if (!S.sealed) A.music(areaMusic);
+        { const rr = ROOM[e.id]; areaMusic = rr && rr.special === 'save' ? 'save_room' : rr && rr.special === 'shop' ? 'shop' : AREAS[e.area].music; }
+        if (!S.sealed) A.music(areaMusic);
         break;
-      case 'boss': A.music('boss'); A.sfx('door'); break;
+      case 'boss': { const k = S.boss && S.boss.kind, B = k && BOSSES[k]; A.music(B && B.final ? 'final_boss' : k && (k.length % 2) ? 'boss2' : 'boss'); A.sfx('door'); break; }
       case 'bossdown': A.music(areaMusic); toast(L({ zh: '擊敗了 ', en: 'Defeated ' }) + L(bossName(e.id)), true); break;
       case 'dialog': openDialog(e.id); break;
       case 'toast': toast(t(e.key)); break;
@@ -269,7 +270,7 @@ function handleEvents() {
       case 'levelup': toast(`${t('levelUp')} Lv ${e.lv}`, true); break;
       case 'save': writeSave(); toast(t('saved')); break;
       case 'shop': openShop(); break;
-      case 'dead': overTimer = 1.8; A.stopMusic(); break;
+      case 'dead': overTimer = 1.8; A.music('game_over'); break;
       case 'win': winTimer = 2.2; trueWin = !!e.true; A.stopMusic(); break;
     }
   }
@@ -304,6 +305,7 @@ function advanceDialog() {
   if (dlg.shown < dlg.full.length) { dlg.shown = dlg.full.length; $('#dialog .text').textContent = dlg.full; return; }
   dlg.i++; A.sfx('menu');
   if (dlg.i >= dlg.lines.length) {
+    if (A.currentMusic() === 'prologue' && S && !S.sealed) A.music(AREAS[ROOM[S.roomId].area].music);   // the prologue's music ends with the story
     const back = dlg.back; dlg = null; $('#dialog').classList.add('hidden'); mode = back === 'dialog' ? 'play' : back; resetInput(); prevIn = { jump: 1, attack: 1 };
     if (mode === 'ending') showEnding();
     return;
@@ -685,7 +687,7 @@ function showEnding() {
   mode = 'ending'; $('#touch').classList.add('hidden');
   $('#ending').classList.remove('hidden'); $('#ending .big').textContent = trueWin ? t('trueEnd') : t('theEnd');
   $('#ending .stats').innerHTML = `${t('clearTime')}: ${fmtTime(S.playTime)}<br>Lv ${S.p.lv} · ${t('explored')} ${G.explored(S)}%<br>${t('kills')}: ${S.p.kills} · ${t('deaths')}: ${S.deaths}`;
-  A.music('ending');
+  A.music(trueWin ? 'true_ending' : 'ending');
   try { const d = G.toSave(S); d.cleared = trueWin ? 2 : Math.max(1, d.cleared || 0); d.endRoom = S.roomId; localStorage.setItem(SAVE, JSON.stringify(d)); } catch (e) { /* ignore */ } if (cloud) cloud.touch('moonshadow-castle-2', SAVE);
 }
 

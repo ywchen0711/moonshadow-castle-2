@@ -26,7 +26,7 @@ function run(S, frames, ctl) {
   return changes;
 }
 function fresh(abilities = {}) { const S = G.newState(7); Object.assign(S.p, { relics: { ...abilities }, mp: 999, mmp: 999 }); return S; }
-function place(S, id, tx, surfaceRow) { G.loadRoom(S, id, null); S.ents = []; S.p.x = tx * TILE + 3; S.p.y = surfaceRow * TILE - S.p.h; S.p.vx = S.p.vy = 0; S.p.bat = false; S.p.h = 28; S.p.w = 10; }
+function place(S, id, tx, surfaceRow) { G.loadRoom(S, id, null); S.ents = []; S.p.x = tx * TILE + 3; S.p.y = surfaceRow * TILE - S.p.h; S.p.vx = S.p.vy = 0; S.p.bat = false; S.p.h = G.PH.H; S.p.w = G.PH.W; }
 const standing = (S) => S.p.ground && Math.abs(S.p.vy) < 1;
 
 // ---- A. surfaces you can stand on whose standing centre is outside the room (the game flips to the next room)
@@ -46,6 +46,8 @@ function climb(id, cx, floorRow, targetId, targetRow, abilities, label) {
   run(S, 60 * 12, (S2, i) => {
     const p = S2.p, row = Math.floor((p.y + p.h / 2) / (CH * TILE)), inTarget = S2.roomId === targetId && row === targetRow;
     if (S2.roomId !== room) { changes++; room = S2.roomId; }
+    // climbing on past the landing, up the next stairwell of a tall room, also proves the way up
+    if (S2.roomId === targetId && row < targetRow) { S2.stop = 1; return {}; }
     if (inTarget && (standing(S2) || (abilities.swim && p.vy > -40 && p.y + p.h < G.getRoom(targetId).floorY(targetRow) * TILE + 2))) { okFrames++; if (okFrames > 20) S2.stop = 1; } else okFrames = 0;
     const lx = (wx - ROOM[S2.roomId].x * CW) * TILE + 3, dx = lx - p.x;
     const above = inTarget && p.y + p.h < G.getRoom(targetId).floorY(targetRow) * TILE - 4;    // fully above the landing
@@ -91,10 +93,15 @@ for (const r of ROOMS) for (const e of EXITS[r.id]) if (e.side === 'L' || e.side
   place(S, r.id, startX, R.floorY(e.i)); S.p.face = dir;
   let okFrames = 0;
   run(S, 60 * 5, (S2, i) => {
-    if (S2.roomId === e.to && standing(S2)) { okFrames++; if (okFrames > 20) S2.stop = 1; } else okFrames = 0;
+    if (S2.roomId === e.to && (standing(S2) || e.gate === 'deep')) { okFrames++; if (okFrames > 20) S2.stop = 1; } else okFrames = 0;   // through a flooded door you arrive swimming
     const k = { right: dir > 0 ? 1 : 0, left: dir < 0 ? 1 : 0 };
     if (e.gate === 'break' && i < 60) return { attack: i % 12 === 0 ? 1 : 0, ...(i < 3 ? k : {}) };
     if (e.gate === 'slide') return { ...k, down: 1, jump: i % 20 === 0 ? 1 : 0 };
+    // iron bars on a side door: drift through as mist, then take form again on the far side
+    if (e.gate === 'grate') { if (i === 2) return { mist: 1 }; if (S2.roomId === e.to && S2.p.mist && i % 30 === 0) return { mist: 1 }; return k; }
+    // a flooded side door: swim through it (jump strokes keep you near the top)
+    if (e.gate === 'deep') { const R2 = G.getRoom(S2.roomId), cy = S2.p.y + S2.p.h / 2, door = (R.floorY(e.i) - 2) * TILE + (S2.roomId === r.id ? 0 : 0);
+      return { ...k, down: cy < door - 6 ? 1 : 0, jump: cy > door + 10 && i % 12 < 6 ? 1 : 0 }; }
     return k;
   });
   report(S.stop, `D door ${r.id} → ${e.to}${e.gate ? ' (' + e.gate + ')' : ''}${S.stop ? '' : ` FAILED (ended in ${S.roomId} at ${Math.round(S.p.x / TILE)},${Math.round(S.p.y / TILE)})`}`);

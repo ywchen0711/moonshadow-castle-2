@@ -85,7 +85,7 @@ export function toSave(S) {
 function migrate(d) {
   const p = d.p; if (d.v >= 2) return d;
   const eq = emptyEq(), bag = [], rnd = () => 0.5;
-  const mk = (id) => { const b = I.LEGACY[id]; if (!b) return null; const it = I.makeItem(b, id === 'moonblade' ? 'u' : 'n', 5, rnd, { id: 'moonblade' }); if (id === 'luckring' || id === 'powerring' || id === 'ironring') { it.q = 'm'; it.a = [[{ luckring: 'lck', powerring: 'str', ironring: 'con' }[id], 2, 0]]; } delete it.s; return it; };
+  const mk = (id) => { const b = I.LEGACY[id]; if (!b) return null; const it = I.makeItem(b, id === 'moonblade' ? 'u' : 'n', 5, rnd, { id: 'eclipseblade' }); if (id === 'luckring' || id === 'powerring' || id === 'ironring') { it.q = 'm'; it.a = [[{ luckring: 'lck', powerring: 'str', ironring: 'con' }[id], 2, 0]]; } delete it.s; return it; };
   for (const [slot, id] of Object.entries(p.equip || {})) { if (!id) continue; const it = mk(id); if (it) eq[slot === 'acc' ? 'ring1' : slot] = it; }
   for (const [id, n] of Object.entries(p.gear || {})) { const worn = Object.values(p.equip || {}).filter((x) => x === id).length; for (let k = worn; k < n; k++) { const it = mk(id); if (it) bag.push(it); } }
   if (p.sub) eq.sub = I.makeItem(I.LEGACY_SUB[p.sub] || 'knives', 'n', 3, rnd);
@@ -119,7 +119,8 @@ export function respawnAtSave(S) {
 // ------------------------------------------------------------------ tiles & collision
 export function tileAt(S, tx, ty) {
   const R = S.R;
-  if (tx < 0 || tx >= R.W) { const yy = Math.min(R.H - 1, Math.max(0, ty)); return R.tiles[yy][tx < 0 ? 0 : R.W - 1] === T.AIR ? T.AIR : T.SOLID; }
+  // beyond the side of the room: what the edge tile is (an open door, iron bars, flooded water), else wall
+  if (tx < 0 || tx >= R.W) { const yy = Math.min(R.H - 1, Math.max(0, ty)), e = R.tiles[yy][tx < 0 ? 0 : R.W - 1]; return e === T.AIR || e === T.GRATE || e === T.DEEP || e === T.WATER ? e : T.SOLID; }
   if (ty < 0) return R.tiles[0][tx] === T.SOLID ? T.SOLID : T.AIR;
   if (ty >= R.H) return R.tiles[R.H - 1][tx] === T.SOLID ? T.SOLID : T.AIR;
   return R.tiles[ty][tx];
