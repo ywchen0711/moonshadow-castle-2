@@ -5,6 +5,8 @@ import { T } from './world.js?v=3';
 import { stats, expToNext, getRoom, subCost } from './game.js?v=6';
 import { L, t, getLang } from './i18n.js?v=6';
 import * as I from './items.js?v=3';
+import { drawSprite as drawSpr, hasSprite, animTime } from './sprites.js?v=1';
+import { envReady, wallTile, drawBackdrop } from './env.js?v=1';
 
 export const VW = CW * TILE, VH = CH * TILE;
 let ctx = null;
@@ -19,6 +21,8 @@ function shade(hex, k) { // k < 0 darker, > 0 lighter
 
 // ------------------------------------------------------------------ the room layer (prerendered once per room)
 const layerCache = {};
+// when the art packs finish loading, every room is drawn again with them
+export function clearRoomCache() { for (const k of Object.keys(layerCache)) delete layerCache[k]; }
 function roomLayer(R0) {
   if (layerCache[R0.id] && !R0.dirty) return layerCache[R0.id];
   R0.dirty = false;
@@ -29,7 +33,8 @@ function roomLayer(R0) {
   const air = (x, y) => x >= 0 && y >= 0 && x < R0.W && y < R0.H && tiles[y][x] !== T.SOLID && tiles[y][x] !== T.BREAK;
   // ---- back wall
   if (!r.outside) {
-    for (let y = 0; y < R0.H; y++) for (let x = 0; x < R0.W; x++) {
+    // (with the art packs loaded the back wall is the area's parallax backdrop, drawn behind this layer)
+    if (!envReady()) for (let y = 0; y < R0.H; y++) for (let x = 0; x < R0.W; x++) {
       const bx = x * TILE, by = y * TILE;
       R(bx, by, 16, 16, A.wall);
       // dim bricks
@@ -52,7 +57,12 @@ function roomLayer(R0) {
   // ---- solid tiles
   for (let y = 0; y < R0.H; y++) for (let x = 0; x < R0.W; x++) {
     const tt = tiles[y][x], bx = x * TILE, by = y * TILE;
-    if (tt === T.SOLID || tt === T.BREAK) {
+    const wt = (tt === T.SOLID || tt === T.BREAK) && envReady() ? wallTile(A, { u: air(x, y - 1), d: air(x, y + 1), l: air(x - 1, y), r: air(x + 1, y) }) : null;
+    if (wt) {
+      ctx.drawImage(wt.img, wt.sx, wt.sy, 16, 16, bx, by, 16, 16);
+      if (air(x, y - 1) && (A.style === 'crypt' || A.style === 'garden') && rnd() < 0.4) R(bx + rnd() * 12, by + 2, 3, 2 + rnd() * 3, A.style === 'garden' ? '#4a7a3a' : '#3e5a3a');
+      if (tt === T.BREAK) { ctx.fillStyle = '#100a08'; ctx.fillRect(bx + 4, by + 2, 1, 5); ctx.fillRect(bx + 5, by + 6, 3, 1); ctx.fillRect(bx + 8, by + 7, 1, 6); ctx.fillRect(bx + 11, by + 3, 1, 4); ctx.fillRect(bx + 9, by + 10, 4, 1); }
+    } else if (tt === T.SOLID || tt === T.BREAK) {
       R(bx, by, 16, 16, A.brick);
       ctx.fillStyle = shade(A.brick, -0.3);
       const off = (y % 2) * 8; ctx.fillRect(bx, by + 7, 16, 1); ctx.fillRect(bx, by + 15, 16, 1); ctx.fillRect(bx + off, by, 1, 7); ctx.fillRect(bx + (off + 8) % 16, by + 8, 1, 7);
@@ -98,9 +108,9 @@ function window_(x, y, w, h, frame) {
 function decorateCell(R0, cx, row, A, rnd) {
   const x0 = cx * VW, top = row * CH * TILE + 16, fy = R0.floorY(row) * TILE, area = R0.room.area;
   // pillars at the cell edges
-  for (const px of [x0 + 24, x0 + VW - 40]) { R(px, top, 16, fy - top, shade(A.wall, 0.08)); R(px + 2, top, 2, fy - top, shade(A.wall, 0.2)); R(px + 13, top, 3, fy - top, shade(A.wall, -0.3)); R(px - 3, fy - 10, 22, 10, shade(A.wall, 0.15)); R(px - 3, top, 22, 6, shade(A.wall, 0.15)); }
+  if (!envReady()) for (const px of [x0 + 24, x0 + VW - 40]) { R(px, top, 16, fy - top, shade(A.wall, 0.08)); R(px + 2, top, 2, fy - top, shade(A.wall, 0.2)); R(px + 13, top, 3, fy - top, shade(A.wall, -0.3)); R(px - 3, fy - 10, 22, 10, shade(A.wall, 0.15)); R(px - 3, top, 22, 6, shade(A.wall, 0.15)); }
   if (A.style === 'hall' || A.style === 'keep' || A.style === 'clock') {
-    if (A.moon) { window_(x0 + 76, top + 22, 30, 74, shade(A.wall, -0.4)); window_(x0 + VW - 106, top + 22, 30, 74, shade(A.wall, -0.4)); }
+    if (A.moon && !envReady()) { window_(x0 + 76, top + 22, 30, 74, shade(A.wall, -0.4)); window_(x0 + VW - 106, top + 22, 30, 74, shade(A.wall, -0.4)); }
     if (A.style === 'hall') { for (const bx of [x0 + 170]) { R(bx, top + 8, 22, 52, '#7a1424'); R(bx, top + 8, 22, 3, '#d8b060'); R(bx + 8, top + 26, 6, 10, '#d8b060'); ctx.fillStyle = '#7a1424'; ctx.beginPath(); ctx.moveTo(bx, top + 60); ctx.lineTo(bx + 11, top + 70); ctx.lineTo(bx + 22, top + 60); ctx.fill(); } }
     if (A.style === 'keep') { // stained glass tint over the windows + a chandelier
       R(x0 + 176, top, 1, 30, '#2a1a10'); ctx.fillStyle = '#d8a040'; ctx.fillRect(x0 + 160, top + 30, 34, 3); for (let k = 0; k < 5; k++) { R(x0 + 160 + k * 8, top + 26, 2, 4, '#f4e8c8'); }
@@ -164,6 +174,7 @@ function drawHero(S, p) {
   ctx.save(); ctx.translate(x, y); ctx.scale(p.face, 1);
   if (p.bat) { drawBat(S, 0, -6, 1.3, '#4a2a6a', '#b080ff', S.time * 14); ctx.restore(); return; }
   if (p.mist) { for (let i = 0; i < 7; i++) { const a = S.time * 3 + i, r2 = 4 + (i % 3) * 2; ctx.fillStyle = `rgba(220,230,255,${0.25 + (i % 2) * 0.15})`; ctx.beginPath(); ctx.arc(Math.cos(a) * r2, -6 + Math.sin(a * 1.3) * r2 * 0.7, 4 + (i % 3), 0, 7); ctx.fill(); } ctx.restore(); return; }
+  if (hasSprite('hero')) { spriteHero(S, p, st); ctx.restore(); return; }
   const H = HERO, walk = p.ground && Math.abs(p.vx) > 10 && !p.crouch, ph = walk ? Math.floor(p.anim * 10) % 4 : 0;
   const air = !p.ground, sliding = p.slideT > 0, crouch = p.crouch && !sliding, atk = p.atkT > 0, k = atk ? 1 - p.atkT / p.atkDur : 0;
   const hurt = p.hurtT > 0, dash = p.dashT > 0;
@@ -208,6 +219,28 @@ function drawHero(S, p) {
   }
   ctx.restore();
 }
+// the hero from the sprite sheet (the origin is already between the feet, facing his way)
+function spriteHero(S, p, st) {
+  const air = !p.ground, sliding = p.slideT > 0, atk = p.atkT > 0, k = atk ? 1 - p.atkT / p.atkDur : 0;
+  let name = 'idle', t = S.time;
+  if (p.hp <= 0) { name = 'hurt'; t = 9; }
+  else if (atk) { name = air ? 'jumpattack' : p.atkLow || p.crouch ? 'crouchslash' : 'attack'; t = k * animTime('hero', name); }
+  else if (p.hurtT > 0) { name = 'hurt'; t = (0.3 - p.hurtT) * 10 / 3; }
+  else if (sliding) { name = 'crouch'; t = 9; }
+  else if (p.crouch) { name = 'crouch'; t = (S.time - (p.crouchAt || 0)); }
+  else if (air) { name = 'jump'; t = (p.vy < -160 ? 0.05 : p.vy < -40 ? 0.15 : p.vy < 60 ? 0.25 : p.vy < 200 ? 0.35 : 0.45); }
+  else if (Math.abs(p.vx) > 10) { name = 'run'; t = p.anim; }
+  if (!p.crouch) p.crouchAt = S.time;
+  if (sliding) ctx.translate(0, 2);
+  drawSpr(ctx, 'hero', name, t, 0, 0);
+  // a weapon that is not a sword: its arc in its colour, so its reach shows
+  const wi = p.eq.weapon, cls = wi ? I.BASES[wi.b].c : 'fist';
+  if (atk && k > 0.1 && k < 0.55 && (cls !== 'sword' || (wi && (wi.q === 'u' || wi.q === 'set')))) {
+    const ay = p.atkLow || p.crouch ? -8 : -20, reach = st.reach - 2;
+    ctx.fillStyle = wi && wi.q === 'u' ? 'rgba(255,220,140,0.5)' : wi && wi.q === 'set' ? 'rgba(140,255,140,0.45)' : 'rgba(255,255,255,0.3)';
+    ctx.beginPath(); ctx.arc(6, ay, reach, -0.8, 0.8); ctx.arc(6, ay, Math.max(2, reach - 6), 0.8, -0.8, true); ctx.fill();
+  }
+}
 function drawBat(S, x, y, s, body, wing, phase) {
   const f = Math.sin(phase) * 5 * s;
   ctx.fillStyle = wing; ctx.beginPath(); ctx.moveTo(x - 2 * s, y); ctx.lineTo(x - 9 * s, y - 2 * s - f); ctx.lineTo(x - 7 * s, y + 2 * s); ctx.lineTo(x - 4 * s, y + 1 * s); ctx.fill();
@@ -243,6 +276,8 @@ function drawEnemy(S, e) {
   else if (e.frozen > 0) ctx.filter = 'grayscale(1) brightness(1.5) sepia(0.6) hue-rotate(170deg) saturate(3)';
   else if (e.pois && !fl) ctx.filter = 'sepia(0.6) hue-rotate(60deg) saturate(2)';
   const tm = S.time + (e.hx || 0) * 0.01;
+  const SB = ENEMIES[e.kind] || BOSSES[e.kind];
+  if (SB && SB.spr && hasSprite(SB.spr[0])) { spriteEnemy(S, e, SB, tm); ctx.restore(); ctx.filter = 'none'; ctx.shadowBlur = 0; return; }
   switch (e.kind) {
     case 'bat':
       if (e.st === 'hang') { ctx.scale(1, -1); ctx.translate(0, 10); R(-3, -8, 6, 8, '#3a2050'); R(-4, -6, 1, 5, '#2a1440'); R(3, -6, 1, 5, '#2a1440'); R(-2, -3, 1, 1, '#ff3a3a'); R(1, -3, 1, 1, '#ff3a3a'); }
@@ -356,6 +391,21 @@ function drawEnemy(S, e) {
   }
   ctx.restore();
   ctx.filter = 'none'; ctx.shadowBlur = 0;
+}
+
+// a monster or boss drawn from its sprite sheet: the animation follows what it is doing
+const ACTING = new Set(['fan', 'ring', 'charge', 'leap', 'swoop', 'summon', 'pillars', 'meteor', 'beam', 'breath', 'spikes', 'bounce', 'rain', 'dive', 'attack', 'bite']);
+function spriteEnemy(S, e, B, tm) {
+  const [key, tint, sc] = B.spr;
+  let want = Math.abs(e.vx) > 5 || (e.fly && Math.abs(e.vy) > 20) ? 'walk' : 'idle';
+  // an attack plays once from its start: casters and throwers just after a shot, bosses during a move, divers in a dive
+  const shot = (B.ai === 'caster' || B.ai === 'thrower' || B.ai === 'turret') && e.t > 1.7;
+  const acting = e.boss ? e.st && e.st !== 'idle' && e.st !== 'intro' && ACTING.has(e.st) : shot || ACTING.has(e.st);
+  if (acting) { if (!e.atkAt) e.atkAt = S.time; want = 'attack'; } else e.atkAt = 0;
+  if (e.flash > 0) want = 'hurt';
+  if (B.ai === 'mimic' && e.st === 'disguise') want = 'closed';
+  const t = want === 'attack' ? Math.min(S.time - e.atkAt, animTime(key, 'attack') - 0.01) : tm;
+  drawSpr(ctx, key, want, t, 0, 0, { scale: sc || 1, tint, alpha: e.vis ?? 1 });
 }
 
 // ------------------------------------------------------------------ props, drops, shots, fx
@@ -660,7 +710,7 @@ export function render(c, S, scale) {
   if (Math.abs(tx - S.cam.x) > VW) S.cam.x = tx;
   let cx = Math.round(S.cam.x), cy = Math.round(S.cam.y);
   if (S.shake > 0) { cx += Math.round((Math.random() - 0.5) * 6); cy += Math.round((Math.random() - 0.5) * 6); }
-  sky(S, A, cx + Rm.room.x * VW, cy);
+  if (!drawBackdrop(ctx, A, cx + Rm.room.x * VW, cy + Rm.room.y * VH, VW, VH, Rm.room.outside)) sky(S, A, cx + Rm.room.x * VW, cy);
   ctx.save(); ctx.translate(-cx, -cy);
   ctx.drawImage(roomLayer(Rm).cv, 0, 0);
   // seals and water

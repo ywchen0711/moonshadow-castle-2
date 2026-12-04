@@ -1,0 +1,139 @@
+"""Build the game's sprite sheets from the open art packs in assets/art.
+
+For every sprite (the hero, monsters, bosses) it takes the chosen animations, trims each animation to the union of its
+frames' opaque pixels, stacks the animations as rows of one PNG per sprite in assets/sprites/, and writes
+js/spritedata.js with, per animation: where its row is, the cell size, frame count, speed, and the anchor (the point
+between the feet, in cell pixels) so that every animation stands on the same spot.
+
+    python tools/build_sprites.py
+"""
+import json, os, statistics
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ART = os.path.join(ROOT, 'assets', 'art')
+OUT = os.path.join(ROOT, 'assets', 'sprites')
+
+# an animation: (file, frame_w, frame_h, row, first, count, fps[, loop])  — row/first index frames in the source sheet
+def A(file, fw, fh, n, fps=10, row=0, first=0, loop=True):
+    return dict(file=file, fw=fw, fh=fh, row=row, first=first, n=n, fps=fps, loop=loop)
+
+LM = 'luizmelo-monsters-creatures-fantasy'
+LM2 = 'luizmelo-monsters-creatures-fantasy-2'
+GP = 'gothicvania-patreon'
+AN = 'ars-notoria-bosses'
+# float: a flyer (one anchor height per animation, so its bobbing stays in the art)
+SPRITES = {
+    'hero': dict(anims={
+        'idle': A(f'{GP}/gothic-hero/idle.png', 38, 48, 4, 6),
+        'run': A(f'{GP}/gothic-hero/run.png', 66, 48, 12, 16),
+        'jump': A(f'{GP}/gothic-hero/jump.png', 61, 77, 5, 10, loop=False),
+        'attack': A(f'{GP}/gothic-hero/attack.png', 96, 48, 6, 22, loop=False),
+        'crouch': A(f'{GP}/gothic-hero/crouch.png', 48, 48, 3, 12, loop=False),
+        'crouchslash': A(f'{GP}/gothic-hero/crouch-slash.png', 80, 32, 4, 20, loop=False),
+        'hurt': A(f'{GP}/gothic-hero/hurt.png', 48, 48, 3, 10, loop=False),
+        'jumpattack': A(f'{GP}/gothic-hero/jump-attack.png', 84, 80, 6, 22, loop=False),
+    }),
+    # ---- monsters
+    'skelC': dict(anims={'walk': A('gothicvania-cemetery/skeleton-sheet.png', 44, 52, 8, 10), 'rise': A('gothicvania-cemetery/skeleton-sheet.png', 44, 52, 6, 10, row=1, loop=False)}),
+    'skelC2': dict(anims={'walk': A('gothicvania-cemetery/skeleton-clothed-sheet.png', 44, 52, 8, 10), 'rise': A('gothicvania-cemetery/skeleton-clothed-sheet.png', 44, 52, 6, 10, row=1, loop=False)}),
+    'ghostC': dict(float=True, anims={'idle': A('gothicvania-cemetery/ghost-strip.png', 37, 65, 4, 8)}),
+    'ghostH': dict(float=True, anims={'idle': A('gothicvania-cemetery/ghost-halo-strip.png', 37, 65, 4, 8)}),
+    'hellcat': dict(anims={'run': A('gothicvania-cemetery/hell-gato-strip.png', 96, 53, 4, 10)}),
+    'angel': dict(float=True, anims={'idle': A('gothicvania-church/angel-sheet.png', 122, 117, 8, 10), 'attack': A('gothicvania-church/angel-sheet.png', 122, 117, 3, 8, row=1, loop=False)}),
+    'ghoulFire': dict(anims={'walk': A('gothicvania-church/burning-ghoul-strip.png', 57, 60, 8, 10)}),
+    'skelWiz': dict(anims={'idle': A('gothicvania-church/skeleton-wizard-sheet.png', 81, 66, 5, 8), 'attack': A('gothicvania-church/skeleton-wizard-sheet.png', 81, 66, 10, 14, row=1, loop=False)}),
+    'swampGhost': dict(float=True, anims={'idle': A('gothicvania-swamp/ghost-strip.png', 31, 44, 4, 8)}),
+    'spiderS': dict(anims={'walk': A('gothicvania-swamp/spider-strip.png', 32, 21, 4, 10)}),
+    'swampThing': dict(anims={'walk': A('gothicvania-swamp/swamp-thing-strip.png', 33, 45, 4, 6)}),
+    'banshee': dict(float=True, anims={'idle': A(f'{GP}/ghost/idle.png', 64, 80, 7, 8), 'attack': A(f'{GP}/ghost/shriek.png', 64, 80, 4, 8, loop=False)}),
+    'fireSkull': dict(float=True, anims={'idle': A(f'{GP}/fire-skull/fire-skull.png', 96, 112, 8, 10)}),
+    'hellhound': dict(anims={'idle': A(f'{GP}/hell-hound/idle.png', 64, 32, 6, 8), 'walk': A(f'{GP}/hell-hound/walk.png', 64, 32, 12, 14), 'run': A(f'{GP}/hell-hound/run.png', 67, 32, 5, 12), 'jump': A(f'{GP}/hell-hound/jump.png', 65, 48, 6, 10, loop=False)}),
+    'hellbeast': dict(anims={'idle': A(f'{GP}/hell-beast/idle.png', 55, 67, 6, 8), 'attack': A(f'{GP}/hell-beast/breath.png', 64, 64, 4, 8, loop=False)}),
+    'wolf': dict(anims={'run': A(f'{GP}/wolf/run.png', 56, 32, 4, 10)}),
+    'wispGhost': dict(float=True, anims={'idle': A('ansimuz-sideview-fantasy/enemy-ghost.png', 64, 64, 6, 10)}),
+    'fireworm': dict(anims={'idle': A('luizmelo-fire-worm/worm/idle.png', 90, 90, 9, 10), 'walk': A('luizmelo-fire-worm/worm/walk.png', 90, 90, 9, 10), 'attack': A('luizmelo-fire-worm/worm/attack.png', 90, 90, 16, 18, loop=False), 'hurt': A('luizmelo-fire-worm/worm/get-hit.png', 90, 90, 3, 10, loop=False)}),
+    'flyeye': dict(float=True, anims={'idle': A(f'{LM}/flying-eye/flight.png', 150, 150, 8, 12), 'attack': A(f'{LM}/flying-eye/attack.png', 150, 150, 8, 14, loop=False), 'hurt': A(f'{LM}/flying-eye/take-hit.png', 150, 150, 4, 10, loop=False)}),
+    'goblin': dict(anims={'idle': A(f'{LM}/goblin/idle.png', 150, 150, 4, 8), 'walk': A(f'{LM}/goblin/run.png', 150, 150, 8, 12), 'attack': A(f'{LM}/goblin/attack.png', 150, 150, 8, 14, loop=False), 'hurt': A(f'{LM}/goblin/take-hit.png', 150, 150, 4, 10, loop=False)}),
+    'mushroom': dict(anims={'idle': A(f'{LM}/mushroom/idle.png', 150, 150, 4, 8), 'walk': A(f'{LM}/mushroom/run.png', 150, 150, 8, 12), 'attack': A(f'{LM}/mushroom/attack.png', 150, 150, 8, 14, loop=False), 'hurt': A(f'{LM}/mushroom/take-hit.png', 150, 150, 4, 10, loop=False)}),
+    'skelL': dict(anims={'idle': A(f'{LM}/skeleton/idle.png', 150, 150, 4, 8), 'walk': A(f'{LM}/skeleton/walk.png', 150, 150, 4, 8), 'attack': A(f'{LM}/skeleton/attack.png', 150, 150, 8, 14, loop=False), 'hurt': A(f'{LM}/skeleton/take-hit.png', 150, 150, 4, 10, loop=False)}),
+    'batL': dict(float=True, anims={'idle': A(f'{LM2}/bat/fly.png', 87, 87, 11, 16), 'attack': A(f'{LM2}/bat/attack.png', 87, 87, 11, 16, loop=False), 'hurt': A(f'{LM2}/bat/hurt.png', 87, 87, 3, 10, loop=False)}),
+    'mimic': dict(anims={'closed': A(f'{LM2}/mimic/idle_closed.png', 146, 146, 1, 1), 'idle': A(f'{LM2}/mimic/idle_transformed.png', 146, 146, 9, 10), 'walk': A(f'{LM2}/mimic/walk.png', 146, 146, 6, 10), 'attack': A(f'{LM2}/mimic/attack_1.png', 146, 146, 14, 18, loop=False), 'hurt': A(f'{LM2}/mimic/hurt.png', 146, 146, 3, 10, loop=False)}),
+    'rat': dict(anims={'idle': A(f'{LM2}/rat/idle.png', 70, 70, 10, 10), 'walk': A(f'{LM2}/rat/run.png', 70, 70, 8, 12), 'attack': A(f'{LM2}/rat/attack_bite.png', 70, 70, 12, 16, loop=False)}),
+    'slimeL': dict(anims={'idle': A(f'{LM2}/slime/idle.png', 156, 156, 14, 12), 'walk': A(f'{LM2}/slime/walk.png', 156, 156, 6, 10), 'attack': A(f'{LM2}/slime/attack.png', 156, 156, 19, 20, loop=False), 'hurt': A(f'{LM2}/slime/hurt.png', 156, 156, 3, 10, loop=False)}),
+    'iceGolem': dict(anims={'walk': A('tautomer-ice-golem/walking-ice-golem-48px.png', 48, 48, 4, 6)}),
+    'steelGolem': dict(anims={'walk': A('danyoctrome-steel-golem/steel-golem-walk.png', 32, 32, 8, 8)}),
+    'creepyGhost': dict(float=True, anims={'idle': A('zanin-creepy-ghost/fly.png', 64, 64, 4, 8), 'attack': A('zanin-creepy-ghost/attack.png', 64, 64, 4, 10, loop=False)}),
+    'disciple': dict(anims={'idle': A(f'{AN}/disciple-45x51.png', 45, 51, 4, 8), 'attack': A(f'{AN}/disciple-45x51.png', 45, 51, 4, 10, row=1, loop=False)}),
+    'minion': dict(float=True, anims={'idle': A(f'{AN}/minion-45x66.png', 45, 66, 3, 8), 'attack': A(f'{AN}/minion-45x66.png', 45, 66, 3, 8, row=1, loop=False)}),
+    # ---- bosses
+    'demon': dict(float=True, anims={'idle': A(f'{GP}/demon/idle.png', 160, 144, 6, 10), 'attack': A(f'{GP}/demon/attack.png', 176, 192, 15, 16, loop=False)}),
+    'nightmare': dict(anims={'idle': A(f'{GP}/nightmare/idle.png', 128, 96, 4, 8), 'run': A(f'{GP}/nightmare/galloping.png', 144, 96, 4, 10)}),
+    'wizard': dict(anims={'idle': A('luizmelo-evil-wizard/idle.png', 150, 150, 8, 10), 'walk': A('luizmelo-evil-wizard/move.png', 150, 150, 8, 10), 'attack': A('luizmelo-evil-wizard/attack.png', 150, 150, 8, 14, loop=False), 'hurt': A('luizmelo-evil-wizard/take-hit.png', 150, 150, 4, 10, loop=False)}),
+    'wizard2': dict(anims={'idle': A('luizmelo-evil-wizard-2/idle.png', 250, 250, 8, 10), 'walk': A('luizmelo-evil-wizard-2/run.png', 250, 250, 8, 12), 'attack': A('luizmelo-evil-wizard-2/attack1.png', 250, 250, 8, 14, loop=False), 'attack2': A('luizmelo-evil-wizard-2/attack2.png', 250, 250, 8, 14, loop=False), 'hurt': A('luizmelo-evil-wizard-2/take-hit.png', 250, 250, 3, 10, loop=False)}),
+    'mage1': dict(float=True, anims={'idle': A(f'{AN}/mage-1-85x94.png', 85, 94, 4, 8), 'attack': A(f'{AN}/mage-1-85x94.png', 85, 94, 4, 8, row=1, loop=False)}),
+    'mage2': dict(float=True, anims={'idle': A(f'{AN}/mage-2-122x110.png', 122, 110, 4, 8), 'attack': A(f'{AN}/mage-2-122x110.png', 122, 110, 4, 8, row=1, loop=False)}),
+    'mage3': dict(float=True, anims={'idle': A(f'{AN}/mage-3-87x110.png', 87, 110, 4, 8), 'attack': A(f'{AN}/mage-3-87x110.png', 87, 110, 4, 8, row=1, loop=False)}),
+    'andromalius': dict(anims={'idle': A(f'{AN}/andromalius-57x88.png', 57, 88, 8, 10), 'walk': A(f'{AN}/andromalius-57x88.png', 57, 88, 8, 10, row=1), 'attack': A(f'{AN}/andromalius-57x88.png', 57, 88, 8, 12, row=2, loop=False)}),
+    'gnu': dict(anims={'idle': A(f'{AN}/gnu-120x100.png', 120, 100, 5, 8), 'walk': A(f'{AN}/gnu-120x100.png', 120, 100, 5, 10, row=1), 'attack': A(f'{AN}/gnu-120x100.png', 120, 100, 5, 10, row=2, loop=False)}),
+}
+
+# sprites drawn facing left in their packs (the game flips them to face right by default)
+FACE_LEFT = {'skelC', 'skelC2', 'ghostC', 'ghostH', 'hellcat', 'ghoulFire', 'skelWiz', 'swampThing', 'hellhound', 'wispGhost', 'nightmare', 'creepyGhost', 'iceGolem'}
+
+def frames_of(a):
+    im = Image.open(os.path.join(ART, a['file'])).convert('RGBA')
+    cols = im.width // a['fw']
+    out = []
+    for k in range(a['first'], a['first'] + a['n']):
+        idx = a['row'] * cols + k
+        cx, cy = (idx % cols) * a['fw'], (idx // cols) * a['fh']
+        f = im.crop((cx, cy, cx + a['fw'], cy + a['fh']))
+        if f.getbbox(): out.append(f)
+    return out
+
+def leg_center(f):
+    """horizontal middle of the lowest dozen rows of opaque pixels (the feet and legs)"""
+    a = f.split()[3]; bb = a.getbbox()
+    if not bb: return f.width / 2
+    top = max(bb[1], bb[3] - 12)
+    xs = [x for y in range(top, bb[3]) for x in range(bb[0], bb[2]) if a.getpixel((x, y)) > 40]
+    return (min(xs) + max(xs)) / 2 if xs else (bb[0] + bb[2]) / 2
+
+def build():
+    os.makedirs(OUT, exist_ok=True)
+    data = {}
+    for key, S in SPRITES.items():
+        rows, meta = [], {}
+        for name, a in S['anims'].items():
+            fr = frames_of(a)
+            if not fr: raise SystemExit(f'{key}.{name}: no frames in {a["file"]}')
+            boxes = [f.getbbox() for f in fr]
+            x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+            x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+            cells = [f.crop((x0, y0, x1, y1)) for f in fr]
+            ax = statistics.median(leg_center(f) for f in fr) - x0
+            # grounded: each frame stands on its own lowest pixel; flyers keep one height so they bob as drawn
+            ay = (y1 - y0) if S.get('float') else [b[3] - y0 for b in boxes]
+            rows.append((name, cells, a))
+            meta[name] = dict(w=x1 - x0, h=y1 - y0, n=len(cells), fps=a['fps'], loop=a['loop'], ax=round(ax, 1), ay=ay)
+        W = max(len(c) * c[0].width for _, c, _ in rows)
+        H = sum(c[0].height for _, c, _ in rows)
+        sheet = Image.new('RGBA', (W, H)); y = 0
+        for name, cells, a in rows:
+            for i, c in enumerate(cells): sheet.paste(c, (i * c.width, y))
+            meta[name]['y'] = y; y += cells[0].height
+        sheet.save(os.path.join(OUT, key + '.png'), optimize=True)
+        # the size of the body: the idle (or first) animation's cell, trimmed of attack reach
+        first = meta.get('idle') or meta.get('walk') or next(iter(meta.values()))
+        data[key] = dict(src=f'assets/sprites/{key}.png', float=bool(S.get('float')), left=key in FACE_LEFT, body=[first['w'], first['h']], anims=meta)
+        print(f'{key:12s} {W}x{H}  ' + ' '.join(f'{n}:{m["n"]}' for n, m in meta.items()))
+    js = ('// Built by tools/build_sprites.py from the art packs in assets/art (see assets/art/CREDITS.md). Do not edit.\n'
+          '// Per sprite: its sheet, whether it flies, whether it faces left in the sheet, its body size, and per animation the row (y), cell size (w, h), frame\n'
+          '// count, speed, whether it loops, and the anchor between the feet (ax, and ay: one number, or one per frame).\n'
+          'export const SPRITES = ' + json.dumps(data, separators=(',', ':')) + ';\n')
+    open(os.path.join(ROOT, 'js', 'spritedata.js'), 'w', encoding='utf-8').write(js)
+    print('sprites:', len(data), ' total bytes:', sum(os.path.getsize(os.path.join(OUT, k + '.png')) for k in data))
+
+if __name__ == '__main__':
+    build()

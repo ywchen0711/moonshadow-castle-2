@@ -1,10 +1,10 @@
 // Chinese / English text and the story. ?lang=zh|en from the lobby wins, then the saved choice, then the browser.
 const q = (typeof location !== 'undefined' && location.search.match(/[?&]lang=(zh|en)(?![a-z])/)) || null;
 let lang = q ? q[1] : null;
-try { if (lang) localStorage.setItem('msc_lang', lang); else lang = localStorage.getItem('msc_lang'); } catch (e) { /* storage blocked */ }
+try { if (lang) localStorage.setItem('msc2_lang', lang); else lang = localStorage.getItem('msc2_lang'); } catch (e) { /* storage blocked */ }
 if (lang !== 'zh' && lang !== 'en') lang = typeof navigator !== 'undefined' && /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
 export const getLang = () => lang;
-export function setLang(l) { lang = l; try { localStorage.setItem('msc_lang', l); } catch (e) { /* ignore */ } }
+export function setLang(l) { lang = l; try { localStorage.setItem('msc2_lang', l); } catch (e) { /* ignore */ } }
 export const L = (o) => (o == null ? '' : typeof o === 'string' ? o : o[lang] ?? o.en);
 
 const S = {

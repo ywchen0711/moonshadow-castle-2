@@ -6,17 +6,21 @@ import { DROPS } from './drops.js?v=1';
 import { render, drawIcon, drawMap, drawSprite, VW, VH } from './render.js?v=6';
 import { t, L, STORY, getLang, setLang } from './i18n.js?v=6';
 import * as A from './audio.js?v=2';
+import { loadSprites } from './sprites.js?v=1';
+import { loadEnv } from './env.js?v=1';
+import { clearRoomCache } from './render.js?v=6';
+loadSprites(); loadEnv(clearRoomCache);
 G.setLangFn(getLang);
 
 const $ = (s) => document.querySelector(s);
 const cv = $('#cv'), cx = cv.getContext('2d');
 let S = null, scale = 2, mode = 'title', last = 0, acc = 0, dlg = null, areaShown = null, overTimer = 0, winTimer = 0;
-const SAVE = 'msc_save';
+const SAVE = 'msc2_save';
 const loadSave = () => { try { return JSON.parse(localStorage.getItem(SAVE)); } catch (e) { return null; } };
-const writeSave = () => { try { localStorage.setItem(SAVE, JSON.stringify(G.toSave(S))); } catch (e) { /* storage blocked */ } if (cloud) cloud.touch('moonshadow-castle', SAVE); };
+const writeSave = () => { try { localStorage.setItem(SAVE, JSON.stringify(G.toSave(S))); } catch (e) { /* storage blocked */ } if (cloud) cloud.touch('moonshadow-castle-2', SAVE); };
 // cloud saves (shared by every game on the site); the game keeps working if they are unavailable
 let cloud = null;
-import('/save.js').then(async (m) => { cloud = m; if (await m.pull('moonshadow-castle', SAVE) && mode === 'title') $('#bCont').disabled = !loadSave(); }).catch(() => {});
+import('/save.js').then(async (m) => { cloud = m; if (await m.pull('moonshadow-castle-2', SAVE) && mode === 'title') $('#bCont').disabled = !loadSave(); }).catch(() => {});
 const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window || /[?&]touch=1/.test(location.search);
 
 // ------------------------------------------------------------------ layout
@@ -682,7 +686,7 @@ function showEnding() {
   $('#ending').classList.remove('hidden'); $('#ending .big').textContent = trueWin ? t('trueEnd') : t('theEnd');
   $('#ending .stats').innerHTML = `${t('clearTime')}: ${fmtTime(S.playTime)}<br>Lv ${S.p.lv} · ${t('explored')} ${G.explored(S)}%<br>${t('kills')}: ${S.p.kills} · ${t('deaths')}: ${S.deaths}`;
   A.music('ending');
-  try { const d = G.toSave(S); d.cleared = trueWin ? 2 : Math.max(1, d.cleared || 0); d.endRoom = S.roomId; localStorage.setItem(SAVE, JSON.stringify(d)); } catch (e) { /* ignore */ } if (cloud) cloud.touch('moonshadow-castle', SAVE);
+  try { const d = G.toSave(S); d.cleared = trueWin ? 2 : Math.max(1, d.cleared || 0); d.endRoom = S.roomId; localStorage.setItem(SAVE, JSON.stringify(d)); } catch (e) { /* ignore */ } if (cloud) cloud.touch('moonshadow-castle-2', SAVE);
 }
 
 // ------------------------------------------------------------------ loop
@@ -709,5 +713,16 @@ requestAnimationFrame(frame);
 showTitle();
 // a demo room behind the title screen
 S = G.newState(1);
+// for tools/shots.mjs: jump into a busy room of an area (the boss room if boss is set), with every relic
+window.__skipDialog = () => { while (dlg) advanceDialog(); };
+window.__shotArea = (area, boss) => {
+  const r = ROOMS.find((x) => x.area === area && !x.id.startsWith('R:') && (boss ? x.boss : !x.special && !x.boss && !x.item && !x.relic && x.w >= 2));
+  Object.assign(S.p.relics, { leap: 1, cloak: 1, wing: 1, mist: 1, snorkel: 1 }); S.p.bhp = 9999; G.stats(S.p);
+  G.loadRoom(S, r.id, null); S.p.x = 5 * 16; S.p.y = S.R.floorY(r.h - 1) * 16 - S.p.h; S.p.inv = 99;
+  window.__skipDialog();
+  for (let i = 0; i < 90; i++) { G.update(S, 1 / 60, { left: 0, right: 0, up: 0, down: 0, jump: 0, attack: i % 30 === 0 ? 1 : 0, sub: 0, dash: 0, bat: 0, pressed: { attack: i % 30 === 0 } }); S.ev.length = 0; }
+  handleEvents(); window.__skipDialog();
+  return r.id;
+};
 window.__I = I; window.__drawIcon = drawIcon; window.__ITEMS = ITEMS; window.__RELICS = RELICS; window.__ROOM_GEAR = ROOM_GEAR; window.__warpIds = () => ROOMS.filter((r) => r.special === 'warp' && !r.id.startsWith('R:')).map((r) => r.id);
 window.__msc = { get S() { return S; }, G, I, save() { writeSave(); toast(t('saved')); }, tick(n) { for (let i = 0; i < n; i++) { pollPad(1 / 60); if (mode === 'play') { G.update(S, 1 / 60, readInput()); handleEvents(); } } }, step(n, inp = {}) { for (let i = 0; i < n; i++) { const x = { ...inp, pressed: { ...(inp.pressed || {}) } }; if (i) x.pressed = {}; G.update(S, 1 / 60, x); handleEvents(); } }, begin, openMenu, openShop, openWarp, closeOverlays, startNew, drawMenu, get mode() { return mode; }, set tabName(v) { tab = v; } };

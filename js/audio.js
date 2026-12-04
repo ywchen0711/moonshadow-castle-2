@@ -1,9 +1,9 @@
 // WebAudio synth: a small step sequencer for each area's gothic theme, and synthesized sound effects.
 let ac = null, master = null, musicGain = null, sfxGain = null, enabled = true, cur = null, timer = null, step = 0, nextT = 0;
-try { enabled = localStorage.getItem('msc_sound') !== '0'; } catch (e) { /* ignore */ }
+try { enabled = localStorage.getItem('msc2_sound') !== '0'; } catch (e) { /* ignore */ }
 export const soundOn = () => enabled;
 export function setSound(on) {
-  enabled = on; try { localStorage.setItem('msc_sound', on ? '1' : '0'); } catch (e) { /* ignore */ }
+  enabled = on; try { localStorage.setItem('msc2_sound', on ? '1' : '0'); } catch (e) { /* ignore */ }
   if (master) master.gain.value = on ? 0.8 : 0;
 }
 export function unlock() {

@@ -6,6 +6,7 @@
 // art templates: slime imp eye spider skeleton ghost armor harpy plant golem beast bat bird angel lizard fish jelly
 //   wisp chest frog skullpile wraith demon zombie book medusa gargoyle
 // proj: magic fire ice light seed venom bone pick axe gear rock
+import { SPRITES } from './spritedata.js?v=1';
 
 // archetype → [hp, atk, def, exp]
 const ARCH = { s: [13, 7, 0, 5], n: [22, 10, 1, 10], f: [18, 10, 0, 10], c: [26, 12, 1, 14], t: [46, 15, 3, 22], h: [82, 19, 6, 34] };
@@ -157,6 +158,37 @@ export const ENEMIES2 = {
   moondemon: M('月之魔', 'Moon Demon', 'charger', 'demon', ['#1a1a3a', '#c8b8ff'], 'h'),
 };
 
+// ---- sprites from the art packs: [sprite, recolour (hue°, saturation ×, lightness +) or null, scale]
+// The hitbox follows the sprite's body; species without a sprite keep their drawing template.
+const SPR = {
+  ghoul: ['swampThing', [-60, 0.4, -0.05]], willowisp: ['wispGhost', [-110, 1, 0.05]], bonesoldier: ['skelC'], moatslime: ['slimeL', [60, 0.7, -0.05]],
+  skullcrawler: ['fireSkull', [180, 0.2, 0.1]], bonearcher: ['skelC2'], cryptbat: ['batL', [-80, 1, 0], 0.7], cryptwraith: ['banshee'], corpsespider: ['spiderS'], graverpriest: ['disciple', [-90, 0.8, 0]],
+  drownednun: ['ghostC', [-20, 0.9, 0.05]], choirangel: ['angel', [0, 0.6, 0.08], 0.5],
+  inkslime: ['slimeL', [120, 0.3, -0.25]], astraleye: ['flyeye', [250, 1.2, 0]], scribe: ['skelWiz', [-30, 0.9, 0]], shelfmimic: ['mimic'],
+  mossslime: ['slimeL'], rosewisp: ['wispGhost'], mandrake: ['mushroom'], hedgewolf: ['wolf', [90, 1.6, -0.25]],
+  warhound: ['hellhound', [30, 0.5, 0.05]], arbalester: ['skelL'],
+  cogbat: ['batL', [40, 1.1, 0.12], 0.7], pendulumgolem: ['steelGolem', [40, 1.5, 0.05], 1.5],
+  homunculus: ['goblin', [-90, 0.5, 0.1]], acidslime: ['slimeL', [20, 1.4, 0.1]], brain: ['flyeye', [-20, 0.8, 0.15]], stitchhound: ['hellhound', [10, 0.3, 0.15]], alchemistghost: ['ghostH', [-80, 1, 0]],
+  minerskeleton: ['skelL', [20, 0.6, 0.05]], cavespider: ['spiderS', [-30, 1.2, -0.05]], crystalgolem: ['iceGolem', [0, 1, 0], 1.3], minebat: ['batL', [30, 0.6, 0.05], 0.7], moledemon: ['hellbeast', [30, 0.4, -0.05], 0.8],
+  chimewraith: ['banshee', [180, 0.8, 0.1]], windwisp: ['wispGhost', [160, 0.8, 0.05]], crossbowskeleton: ['skelC2', [-140, 0.8, 0]],
+  mirrorghost: ['ghostH', [0, 0.3, 0.2]], shardeye: ['flyeye', [190, 1, 0.05]], phantomlady: ['ghostC', [100, 1, 0.1]],
+  bloodbat: ['batL', null, 0.7], vampirebride: ['angel', [-30, 1.2, -0.05], 0.5], bloodslime: ['slimeL', [-110, 1.4, -0.05]],
+  frostwolf: ['wolf'], icewisp: ['wispGhost', [-140, 0.9, 0.1]], snowslime: ['slimeL', [100, 0.15, 0.3]], yeti: ['iceGolem', [0, 0.2, 0.2], 1.5],
+  magmagolem: ['steelGolem', [10, 2, -0.02], 1.5], emberslime: ['slimeL', [-80, 1.5, 0.05]], furnacedemon: ['hellbeast'], slaglizard: ['fireworm'], chainskeleton: ['skelC', [0, 0.2, 0.08]],
+  puppet: ['skelC2', [60, 1, 0.1]], operaghost: ['creepyGhost', [0, 0, 0.35]], maskeye: ['flyeye', [40, 1, 0.1]], stagedemon: ['hellbeast', [-80, 1, 0]], curtainbat: ['batL', [-20, 1.2, 0], 0.7],
+  drownedghoul: ['swampThing', [140, 0.6, -0.05]], waterwisp: ['wispGhost', [-170, 1, 0]],
+  wraithlord: ['banshee', [60, 1.3, 0.05]], demonknight: ['hellbeast', [-10, 0.8, -0.12]], bonepillar: ['fireSkull'], voideye: ['flyeye', [280, 1, -0.15]], hellhound: ['hellhound'], shade: ['creepyGhost'],
+  seraph: ['angel', [40, 1, 0.05], 0.5], darkpriest: ['skelWiz'], voidwraith: ['minion', [150, 1, 0]], chimerahound: ['hellcat'], moondemon: ['hellbeast', [-150, 1, 0.05]],
+  crow: ['batL', [0, 0, -0.1], 0.7], tickimp: ['goblin', [60, 1, 0.05]], hellimp: ['goblin', [-80, 1.2, -0.05]], fireimp: ['goblin', [-60, 1.4, 0.05]], mirrorimp: ['goblin', [150, 0.4, 0.15]],
+};
+const BOXF = { float: [0.55, 0.7], ground: [0.5, 0.88] };   // the hitbox as a share of the sprite's body
+for (const [id, [spr, tint, sc = 1]] of Object.entries(SPR)) {
+  const E = ENEMIES2[id], S = SPRITES[spr]; if (!E || !S) throw new Error('sprite for ' + id);
+  const [fw, fh] = BOXF[S.float ? 'float' : 'ground'];
+  E.spr = [spr, tint || null, sc];
+  E.w = Math.max(10, Math.round(S.body[0] * sc * fw)); E.h = Math.max(10, Math.round(S.body[1] * sc * fh));
+}
+
 // bosses: body, colours, how big, which attacks (and more of them below half health), the element of their magic
 // hp, atk, def, exp come from the area level (game.js bossStats); k scales the health
 // final: the last boss of the normal ending (speaks at half health); trueFinal: the Reversed Castle's last boss
@@ -191,6 +223,19 @@ export const BOSSES2 = {
   thousandfaces: BZ('千面魔', 'The Thousand Faces', 'knight', ['#2a2a3a', '#e8e4f8', '#ff3a8a'], 20, 38, ['charge', 'warp', 'fan', 'beam'], 'cold', 1.2),
   infernalengine: BZ('地獄熔爐', 'The Infernal Engine', 'golem', ['#2a1a1a', '#ff6a2a', '#ffe85a'], 50, 64, ['meteor', 'ring', 'beam', 'leap'], 'fire', 1.4),
   leviathan: BZ('利維坦', 'Leviathan', 'serpent', ['#1a2a4a', '#4a8ab8', '#ffe85a'], 52, 60, ['bounce', 'spikes', 'ring', 'summon'], 'cold', 1.4, { minion: 'merman' }),
-  hellhoundalpha: BZ('冥府獵犬王', 'The Hellhound Alpha', 'beast', ['#2a0a0a', '#ff4a2a', '#ffe85a'], 52, 34, ['charge', 'breath', 'leap', 'summon'], 'fire', 1.4, { minion: 'hellhound' }),
+  hellhoundalpha: BZ('夢魘戰馬', 'The Nightmare Steed', 'beast', ['#2a0a0a', '#ff4a2a', '#ffe85a'], 52, 34, ['charge', 'breath', 'leap', 'summon'], 'fire', 1.4, { minion: 'hellhound' }),
   moonless: BZ('無月之王', 'The Moonless King', 'vampire', ['#05030c', '#3a2a6a', '#f0f0ff'], 32, 54, ['meteor', 'beam', 'pillars', 'ring', 'warp', 'fan', 'summon'], 'holy', 2.6, { minion: 'voidwraith', final: true, trueFinal: true }),
 };
+
+// bosses drawn from the art packs: [sprite, recolour, scale]; the box follows the sprite
+const BSPR = {
+  gatewarden: ['steelGolem', [220, 0.6, 0.05], 2], magus: ['wizard'], mordain: ['wizard2', [40, 1, 0]], moonless: ['mage3', null, 1.2], bonereaper: ['mage1'],
+  bonedragon: ['demon', [20, 0.4, 0.12]], hellhoundalpha: ['nightmare'], infernalengine: ['hellbeast', null, 2], rockworm: ['fireworm', [60, 0.3, 0.05], 1.6],
+  behemoth: ['hellhound', [10, 0.3, 0.15], 2], abbess: ['ghostH', [-30, 0.9, 0.05], 2], crystalwitch: ['angel', [-170, 0.8, 0.1]], countess: ['angel', [-40, 1.3, -0.05]],
+  hourkeeper: ['mage2', [30, 1, 0.05]], thousandfaces: ['andromalius'], crocking: ['gnu', [60, 0.6, 0]], colossus: ['iceGolem', [180, 0.6, 0], 2.4], diva: ['wizard', [120, 1, 0.05]],
+};
+for (const [id, [spr, tint, sc = 1]] of Object.entries(BSPR)) {
+  const B = BOSSES2[id], S = SPRITES[spr]; if (!B || !S) throw new Error('sprite for boss ' + id);
+  B.spr = [spr, tint || null, sc];
+  B.w = Math.max(16, Math.round(S.body[0] * sc * (S.float ? 0.55 : 0.5))); B.h = Math.max(24, Math.round(S.body[1] * sc * (S.float ? 0.75 : 0.88)));
+}
