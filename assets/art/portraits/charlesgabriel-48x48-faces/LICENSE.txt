@@ -1,0 +1,11 @@
+Pack: charlesgabriel-48x48-faces
+Author / credit: Charles Gabriel (CharlesGabriel); grid repack by Jorhlok
+Licence: CC-BY 3.0
+Source:
+  https://opengameart.org/content/48x48-faces-1st-sheet
+  https://opengameart.org/content/48x48-faces-2nd-sheet
+  https://opengameart.org/content/48x48-faces-3rd-sheet
+  https://opengameart.org/content/48x48-faces-4th-sheet
+  https://opengameart.org/content/mostly-16x18-characters-and-48x48-portraits-repack
+
+Author asks: "You must give credit to author CharlesGabriel" and a link back to OpenGameArt.org. CGabrielFaces48x48.png is Jorhlok's 8x8 grid repack (48x48 cells) of the same faces.

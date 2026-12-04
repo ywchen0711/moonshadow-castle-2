@@ -35,7 +35,7 @@ Everything you meet is new:
   - Eye of the Eclipse (opens the Reversed Castle).
 - **109 monster species and 30 bosses**, each boss with its own entrance line and attack pattern. 75 species and 18 bosses are drawn from open pixel-art packs, with recoloured variants; the others use the engine's drawn templates.
 - **134 uniques and 8 sets.** Every species' elite form drops a unique of its own.
-- **The look.** A new hand-drawn portrait of Rowan in the HUD (`tools/build_portrait.py`).
+- **The look.** Rowan's HUD portrait is Charles Gabriel's young warrior with his hair recoloured silver (`tools/build_portrait_cg.py`).
   - **Hero:** an animated, white-haired, red-cloaked swordsman.
   - **Monsters and bosses:** animated sprites.
   - **Walls:** brick and cave autotiles.
@@ -91,6 +91,7 @@ All under the licences in each pack's `LICENSE.txt` in `assets/art/`. The full l
 - **Gothicvania packs** (Cemetery, Church, Town, Swamp, Patreon Collection) and the caverns, by **Luis Zuno (@ansimuz)**, CC0: the hero, skeletons, ghosts, the fallen angel, burning ghoul, skeleton wizard, hell hound, hell beast, fire skull, wolf, the flying demon and the Nightmare, and the backdrops and cave tiles. "Artwork created by Luis Zuno (@ansimuz)", https://ansimuz.com. The hell hound is also published by ansimuz under CC-BY 3.0.
 - **LuizMelo**, CC0: flying eye, goblin, mushroom, skeleton, bat, mimic, rat, slime, fire worm, and the Evil Wizards. https://luizmelo.itch.io
 - **Ars Notoria bosses and monsters** by **Balmer**, from original sprites by **Stephen Challener (Redshrike)**, CC-BY 3.0: the three mages, Andromalius, the gnu, the disciple and the minion. https://opengameart.org/content/bosses-and-monsters-spritesheets-ars-notoria
+- **Charles Gabriel (CharlesGabriel)**, CC-BY 3.0: the hero's portrait, from his 48x48 faces (hair recoloured), https://opengameart.org/content/48x48-faces-1st-sheet
 - **MoikMellah**, CC0: dungeon bricks. **tautomer**, CC0: ice golem. **DanyOctrome**, CC0: steel golem. **ZaninDevelopers**, CC0: creepy ghost.
 
 ### Music
