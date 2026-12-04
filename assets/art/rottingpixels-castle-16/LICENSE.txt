@@ -1,0 +1,5 @@
+OpenGameArt licence: CC0. By Rotting Pixels.
+
+Author: Rotting Pixels
+Licence: CC0
+Source: https://opengameart.org/content/2d-castle-platformer-tileset-16x16

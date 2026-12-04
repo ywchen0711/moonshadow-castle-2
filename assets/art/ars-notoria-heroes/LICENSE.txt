@@ -1,0 +1,5 @@
+OpenGameArt licence: CC0. DB32 palette. Layered hero spritemaps with equipment overlays, plus icons.
+
+Author: Balmer
+Licence: CC0
+Source: https://opengameart.org/content/hero-spritesheets-ars-notoria

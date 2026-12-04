@@ -1,0 +1,5 @@
+OpenGameArt licence: OGA-BY 3.0. "Credit me if you use it." - Chipmunk.
+
+Author: Chipmunk
+Licence: OGA-BY 3.0
+Source: https://opengameart.org/content/castle-platformer-assets

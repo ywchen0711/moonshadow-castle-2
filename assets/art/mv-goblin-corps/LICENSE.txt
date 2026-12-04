@@ -1,0 +1,5 @@
+OpenGameArt licence: CC0. Goblin variant of the MV platformer layout (base + outfits + hats + weapons).
+
+Author: MoikMellah
+Licence: CC0
+Source: https://opengameart.org/content/goblin-corps-mv-platformer-set

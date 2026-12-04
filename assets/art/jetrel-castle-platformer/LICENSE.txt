@@ -1,0 +1,5 @@
+OpenGameArt licence: CC0. NOTE: images have an opaque background colour (no alpha) - colour-key it out.
+
+Author: Jetrel
+Licence: CC0
+Source: https://opengameart.org/content/castle-platformer

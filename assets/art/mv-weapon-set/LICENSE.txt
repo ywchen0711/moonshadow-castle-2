@@ -1,0 +1,5 @@
+OpenGameArt licence: CC0. Animated weapon overlays for MV platformer characters (dirks, daggers, whips, rapiers, shortswords, cudgels, spears, greatswords, hammers).
+
+Author: MoikMellah
+Licence: CC0
+Source: https://opengameart.org/content/mv-platformer-weapon-set-animated

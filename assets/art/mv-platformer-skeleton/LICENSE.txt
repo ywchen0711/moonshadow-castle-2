@@ -1,0 +1,5 @@
+OpenGameArt licence: CC0. Same 32x64 frame layout as MV Platformer Male (see mv-platformer-male/frameGuide.png).
+
+Author: MoikMellah
+Licence: CC0
+Source: https://opengameart.org/content/mv-platformer-skeleton

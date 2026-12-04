@@ -1,0 +1,5 @@
+OpenGameArt licence: CC0 ("you do not have to credit me"). Sheets were exported upscaled; they have been reduced back to native pixel size (nearest-neighbour, lossless).
+
+Author: ZaninDevelopers
+Licence: CC0
+Source: https://opengameart.org/content/animated-creepy-ghost-sprite
