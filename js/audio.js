@@ -51,7 +51,7 @@ export function music(id) {
   if (old) fade(old, 0, 900, () => { old.pause(); });
   const a = new Audio('assets/music/' + TRACKS[id]);
   a.loop = !ONCE.has(id); a.volume = 0; a.preload = 'auto';
-  deck = a;
+  deck = a; if (typeof window !== 'undefined') window.__music = a;
   if (enabled) a.play().then(() => fade(a, MUSIC_VOL, 1200)).catch(() => { /* waits for a tap: unlock() starts it */ });
 }
 export const currentMusic = () => cur;

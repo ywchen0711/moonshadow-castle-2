@@ -7,6 +7,7 @@ import { render, drawIcon, drawMap, drawSprite, VW, VH } from './render.js?v=6';
 import { t, L, STORY, getLang, setLang } from './i18n.js?v=6';
 import * as A from './audio.js?v=2';
 import { loadSprites } from './sprites.js?v=1';
+import { CREDIT_ART, CREDIT_MUSIC } from './credits.js?v=1';
 import { loadEnv } from './env.js?v=1';
 import { clearRoomCache } from './render.js?v=6';
 loadSprites(); loadEnv(clearRoomCache);
@@ -114,7 +115,7 @@ addEventListener('gamepadconnected', () => { A.unlock(); toast(t('padOn')); });
 addEventListener('gamepaddisconnected', () => { gp.held = {}; toast(t('padOff')); });
 // menus: the d-pad moves a highlight over the visible buttons / list rows, A clicks, B goes back
 function uiRoot() {
-  for (const id of ['#confirm', '#how', '#dex', '#warp', '#shop', '#menu', '#over', '#ending', '#title']) { const e = $(id); if (!e.classList.contains('hidden')) return e; }
+  for (const id of ['#confirm', '#how', '#cred', '#dex', '#warp', '#shop', '#menu', '#over', '#ending', '#title']) { const e = $(id); if (!e.classList.contains('hidden')) return e; }
   return null;
 }
 function uiItems() { const r = uiRoot(); return r ? [...r.querySelectorAll('button:not([disabled]), .it, .dx')].filter((e) => e.offsetParent !== null && !e.closest('#touch')) : []; }
@@ -232,6 +233,15 @@ $('#bYes').onclick = () => { $('#confirm').classList.add('hidden'); startNew(); 
 $('#bNo').onclick = () => $('#confirm').classList.add('hidden');
 $('#bCont').onclick = () => { A.unlock(); const d = loadSave(); if (!d) return; S = G.fromSave(d); begin(); };
 $('#bHow').onclick = () => $('#how').classList.remove('hidden');
+// credits: every piece of art and music in the game, with its licence and a link
+$('#bCred').onclick = () => {
+  const box = $('#cred .credbody'); box.innerHTML = '';
+  const list = (head, rows) => { box.appendChild(el('h3', '', head)); for (const [ti, au, li, url] of rows) { const d = el('div', 'credrow'); const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ti; d.append(a, el('span', 'cl sm', ` — ${au} · ${li}`)); box.appendChild(d); } };
+  list(L({ zh: '美術', en: 'Art' }), CREDIT_ART); list(L({ zh: '音樂', en: 'Music' }), CREDIT_MUSIC);
+  box.appendChild(el('p', 'cl sm', L({ zh: '感謝所有以開放授權分享作品的創作者。', en: 'Thank you to everyone who shares their work under open licences.' })));
+  $('#cred').classList.remove('hidden');
+};
+$('#cred .closeBtn').onclick = () => $('#cred').classList.add('hidden');
 $('#how .closeBtn').onclick = () => $('#how').classList.add('hidden');
 $('#bZh').onclick = () => { setLang('zh'); applyText(); };
 $('#bEn').onclick = () => { setLang('en'); applyText(); };
@@ -722,6 +732,7 @@ window.__shotArea = (area, boss) => {
   Object.assign(S.p.relics, { leap: 1, cloak: 1, wing: 1, mist: 1, snorkel: 1 }); S.p.bhp = 9999; G.stats(S.p);
   G.loadRoom(S, r.id, null); S.p.x = 5 * 16; S.p.y = S.R.floorY(r.h - 1) * 16 - S.p.h; S.p.inv = 99;
   window.__skipDialog();
+  if (boss && S.boss) S.p.x = Math.max(16, S.boss.x - 150);
   for (let i = 0; i < 90; i++) { G.update(S, 1 / 60, { left: 0, right: 0, up: 0, down: 0, jump: 0, attack: i % 30 === 0 ? 1 : 0, sub: 0, dash: 0, bat: 0, pressed: { attack: i % 30 === 0 } }); S.ev.length = 0; }
   handleEvents(); window.__skipDialog();
   return r.id;

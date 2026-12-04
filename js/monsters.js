@@ -162,24 +162,24 @@ export const ENEMIES2 = {
 // The hitbox follows the sprite's body; species without a sprite keep their drawing template.
 const SPR = {
   ghoul: ['swampThing', [-60, 0.4, -0.05]], willowisp: ['wispGhost', [-110, 1, 0.05]], bonesoldier: ['skelC'], moatslime: ['slimeL', [60, 0.7, -0.05]],
-  skullcrawler: ['fireSkull', [180, 0.2, 0.1]], bonearcher: ['skelC2'], cryptbat: ['batL', [-80, 1, 0], 0.7], cryptwraith: ['banshee'], corpsespider: ['spiderS'], graverpriest: ['disciple', [-90, 0.8, 0]],
+  skullcrawler: ['fireSkull', [180, 0.2, 0.1]], bonearcher: ['skelC2'], cryptbat: ['batL', [-80, 1, 0], 0.5], cryptwraith: ['banshee'], corpsespider: ['spiderS'], graverpriest: ['disciple', [-90, 0.8, 0]],
   drownednun: ['ghostC', [-20, 0.9, 0.05]], choirangel: ['angel', [0, 0.6, 0.08], 0.5],
   inkslime: ['slimeL', [120, 0.3, -0.25]], astraleye: ['flyeye', [250, 1.2, 0]], scribe: ['skelWiz', [-30, 0.9, 0]], shelfmimic: ['mimic'],
   mossslime: ['slimeL'], rosewisp: ['wispGhost'], mandrake: ['mushroom'], hedgewolf: ['wolf', [90, 1.6, -0.25]],
   warhound: ['hellhound', [30, 0.5, 0.05]], arbalester: ['skelL'],
-  cogbat: ['batL', [40, 1.1, 0.12], 0.7], pendulumgolem: ['steelGolem', [40, 1.5, 0.05], 1.5],
+  cogbat: ['batL', [40, 1.1, 0.12], 0.5], pendulumgolem: ['steelGolem', [40, 1.5, 0.05], 2],
   homunculus: ['goblin', [-90, 0.5, 0.1]], acidslime: ['slimeL', [20, 1.4, 0.1]], brain: ['flyeye', [-20, 0.8, 0.15]], stitchhound: ['hellhound', [10, 0.3, 0.15]], alchemistghost: ['ghostH', [-80, 1, 0]],
-  minerskeleton: ['skelL', [20, 0.6, 0.05]], cavespider: ['spiderS', [-30, 1.2, -0.05]], crystalgolem: ['iceGolem', [0, 1, 0], 1.3], minebat: ['batL', [30, 0.6, 0.05], 0.7], moledemon: ['hellbeast', [30, 0.4, -0.05], 0.8],
+  minerskeleton: ['skelL', [20, 0.6, 0.05]], cavespider: ['spiderS', [-30, 1.2, -0.05]], crystalgolem: ['iceGolem'], minebat: ['batL', [30, 0.6, 0.05], 0.5], moledemon: ['hellbeast', [30, 0.4, -0.05], 0.8],
   chimewraith: ['banshee', [180, 0.8, 0.1]], windwisp: ['wispGhost', [160, 0.8, 0.05]], crossbowskeleton: ['skelC2', [-140, 0.8, 0]],
   mirrorghost: ['ghostH', [0, 0.3, 0.2]], shardeye: ['flyeye', [190, 1, 0.05]], phantomlady: ['ghostC', [100, 1, 0.1]],
-  bloodbat: ['batL', null, 0.7], vampirebride: ['angel', [-30, 1.2, -0.05], 0.5], bloodslime: ['slimeL', [-110, 1.4, -0.05]],
-  frostwolf: ['wolf'], icewisp: ['wispGhost', [-140, 0.9, 0.1]], snowslime: ['slimeL', [100, 0.15, 0.3]], yeti: ['iceGolem', [0, 0.2, 0.2], 1.5],
-  magmagolem: ['steelGolem', [10, 2, -0.02], 1.5], emberslime: ['slimeL', [-80, 1.5, 0.05]], furnacedemon: ['hellbeast'], slaglizard: ['fireworm'], chainskeleton: ['skelC', [0, 0.2, 0.08]],
-  puppet: ['skelC2', [60, 1, 0.1]], operaghost: ['creepyGhost', [0, 0, 0.35]], maskeye: ['flyeye', [40, 1, 0.1]], stagedemon: ['hellbeast', [-80, 1, 0]], curtainbat: ['batL', [-20, 1.2, 0], 0.7],
+  bloodbat: ['batL', null, 0.5], vampirebride: ['angel', [-30, 1.2, -0.05], 0.5], bloodslime: ['slimeL', [-110, 1.4, -0.05]],
+  frostwolf: ['wolf'], icewisp: ['wispGhost', [-140, 0.9, 0.1]], snowslime: ['slimeL', [100, 0.15, 0.3]], yeti: ['iceGolem', [0, 0.2, 0.2]],
+  magmagolem: ['steelGolem', [10, 2, -0.02], 2], emberslime: ['slimeL', [-80, 1.5, 0.05]], furnacedemon: ['hellbeast'], slaglizard: ['fireworm'], chainskeleton: ['skelC', [0, 0.2, 0.08]],
+  puppet: ['skelC2', [60, 1, 0.1]], operaghost: ['creepyGhost', [0, 0, 0.35]], maskeye: ['flyeye', [40, 1, 0.1]], stagedemon: ['hellbeast', [-80, 1, 0]], curtainbat: ['batL', [-20, 1.2, 0], 0.5],
   drownedghoul: ['swampThing', [140, 0.6, -0.05]], waterwisp: ['wispGhost', [-170, 1, 0]],
   wraithlord: ['banshee', [60, 1.3, 0.05]], demonknight: ['hellbeast', [-10, 0.8, -0.12]], bonepillar: ['fireSkull'], voideye: ['flyeye', [280, 1, -0.15]], hellhound: ['hellhound'], shade: ['creepyGhost'],
   seraph: ['angel', [40, 1, 0.05], 0.5], darkpriest: ['skelWiz'], voidwraith: ['minion', [150, 1, 0]], chimerahound: ['hellcat'], moondemon: ['hellbeast', [-150, 1, 0.05]],
-  crow: ['batL', [0, 0, -0.1], 0.7], tickimp: ['goblin', [60, 1, 0.05]], hellimp: ['goblin', [-80, 1.2, -0.05]], fireimp: ['goblin', [-60, 1.4, 0.05]], mirrorimp: ['goblin', [150, 0.4, 0.15]],
+  crow: ['batL', [0, 0, -0.1], 0.5], tickimp: ['goblin', [60, 1, 0.05]], hellimp: ['goblin', [-80, 1.2, -0.05]], fireimp: ['goblin', [-60, 1.4, 0.05]], mirrorimp: ['goblin', [150, 0.4, 0.15]],
 };
 const BOXF = { float: [0.55, 0.7], ground: [0.5, 0.88] };   // the hitbox as a share of the sprite's body
 for (const [id, [spr, tint, sc = 1]] of Object.entries(SPR)) {
@@ -229,10 +229,10 @@ export const BOSSES2 = {
 
 // bosses drawn from the art packs: [sprite, recolour, scale]; the box follows the sprite
 const BSPR = {
-  gatewarden: ['steelGolem', [220, 0.6, 0.05], 2], magus: ['wizard'], mordain: ['wizard2', [40, 1, 0]], moonless: ['mage3', null, 1.2], bonereaper: ['mage1'],
-  bonedragon: ['demon', [20, 0.4, 0.12]], hellhoundalpha: ['nightmare'], infernalengine: ['hellbeast', null, 2], rockworm: ['fireworm', [60, 0.3, 0.05], 1.6],
+  gatewarden: ['steelGolem', [220, 0.6, 0.05], 2], magus: ['wizard'], mordain: ['wizard2', [40, 1, 0]], moonless: ['mage3'], bonereaper: ['mage1'],
+  bonedragon: ['demon', [20, 0.4, 0.12]], hellhoundalpha: ['nightmare'], infernalengine: ['hellbeast', null, 2], rockworm: ['fireworm', [60, 0.3, 0.05], 2],
   behemoth: ['hellhound', [10, 0.3, 0.15], 2], abbess: ['ghostH', [-30, 0.9, 0.05], 2], crystalwitch: ['angel', [-170, 0.8, 0.1]], countess: ['angel', [-40, 1.3, -0.05]],
-  hourkeeper: ['mage2', [30, 1, 0.05]], thousandfaces: ['andromalius'], crocking: ['gnu', [60, 0.6, 0]], colossus: ['iceGolem', [180, 0.6, 0], 2.4], diva: ['wizard', [120, 1, 0.05]],
+  hourkeeper: ['mage2', [30, 1, 0.05]], thousandfaces: ['andromalius'], crocking: ['gnu', [60, 0.6, 0]], colossus: ['steelGolem', [40, 1.5, 0.08], 3], diva: ['wizard', [120, 1, 0.05]],
 };
 for (const [id, [spr, tint, sc = 1]] of Object.entries(BSPR)) {
   const B = BOSSES2[id], S = SPRITES[spr]; if (!B || !S) throw new Error('sprite for boss ' + id);

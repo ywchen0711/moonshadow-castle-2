@@ -133,3 +133,9 @@ button { font: inherit; cursor: pointer; }
 .elt { color: #ff6a5a; font-weight: normal; font-size: 13px; }
 
 .sttag { font-style: normal; font-size: .8em; color: #fff; padding: 0 .3em; border-radius: 3px; background: #6a3aa8; } .sttag.psn { background: #3a8a2a; }
+
+/* credits */
+#cred .credbody { max-height: 62vh; overflow: auto; text-align: left; padding: 0 6px; }
+#cred h3 { margin: 10px 0 4px; color: #e8d090; }
+.credrow { margin: 3px 0; font-size: 13px; line-height: 1.35; }
+.credrow a { color: #c8b8ff; }
