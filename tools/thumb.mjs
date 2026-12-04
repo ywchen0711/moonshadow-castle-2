@@ -15,7 +15,7 @@ await p.setRequestInterception(true);
 p.on('request', (r) => { const u = new URL(r.url()); if (u.host === 'msc.test') { const f = join(ROOT, decodeURIComponent(u.pathname === '/' ? 'index.html' : u.pathname)); return existsSync(f) ? r.respond({ body: readFileSync(f), contentType: TYPES[extname(f)] || 'application/octet-stream' }) : r.respond({ status: 404, body: '' }); } r.abort(); });
 await p.goto('http://msc.test/index.html', { waitUntil: 'load' }); await sleep(1500);
 await p.evaluate(() => window.__msc.startNew()); await sleep(800);
-await p.evaluate((a) => { window.__shotArea(a, 'boss'); const S = window.__msc.S; S.p.lv = 24; Object.assign(S.p, { mhp: 420, hp: 376, mmp: 120, mp: 96, gold: 12840, hearts: 46, inv: 0 }); document.querySelector('#areaName').classList.add('hidden'); }, process.argv[2] || 'crimson');
+await p.evaluate((a) => { window.__shotArea(a, 'boss'); const S = window.__msc.S; S.p.lv = 24; Object.assign(S.p, { bhp: 340, mhp: 420, hp: 376, mmp: 120, mp: 96, gold: 12840, hearts: 46, inv: 0 }); document.querySelector('#areaName').classList.add('hidden'); }, process.argv[2] || 'crimson');
 let found = false;
 for (let i = 0; i < 120; i++) {
   const ok = await p.evaluate(() => { const S = window.__msc.S, e = S.boss; if (!e) return false; const dx = e.x - S.p.x; S.p.inv = 0; S.p.hp = 376; S.p.mhp = 420; return (e.vis ?? 1) > 0.95 && dx > 40 && dx < 240; });
