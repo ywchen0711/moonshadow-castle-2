@@ -35,7 +35,7 @@ Everything you meet is new:
   - Eye of the Eclipse (opens the Reversed Castle).
 - **109 monster species and 30 bosses**, each boss with its own entrance line and attack pattern. 75 species and 18 bosses are drawn from open pixel-art packs, with recoloured variants; the others use the engine's drawn templates.
 - **134 uniques and 8 sets.** Every species' elite form drops a unique of its own.
-- **The look.**
+- **The look.** A new hand-drawn portrait of Rowan in the HUD (`tools/build_portrait.py`).
   - **Hero:** an animated, white-haired, red-cloaked swordsman.
   - **Monsters and bosses:** animated sprites.
   - **Walls:** brick and cave autotiles.

@@ -15,8 +15,8 @@ ART = os.path.join(ROOT, 'assets', 'art')
 OUT = os.path.join(ROOT, 'assets', 'sprites')
 
 # an animation: (file, frame_w, frame_h, row, first, count, fps[, loop])  — row/first index frames in the source sheet
-def A(file, fw, fh, n, fps=10, row=0, first=0, loop=True):
-    return dict(file=file, fw=fw, fh=fh, row=row, first=first, n=n, fps=fps, loop=loop)
+def A(file, fw, fh, n, fps=10, row=0, first=0, loop=True, upright=0):
+    return dict(file=file, fw=fw, fh=fh, row=row, first=first, n=n, fps=fps, loop=loop, upright=upright)
 
 LM = 'luizmelo-monsters-creatures-fantasy'
 LM2 = 'luizmelo-monsters-creatures-fantasy-2'
@@ -25,14 +25,14 @@ AN = 'ars-notoria-bosses'
 # float: a flyer (one anchor height per animation, so its bobbing stays in the art)
 SPRITES = {
     'hero': dict(anims={
-        'idle': A(f'{GP}/gothic-hero/idle.png', 38, 48, 4, 6),
-        'run': A(f'{GP}/gothic-hero/run.png', 66, 48, 12, 16),
-        'jump': A(f'{GP}/gothic-hero/jump.png', 61, 77, 5, 10, loop=False),
-        'attack': A(f'{GP}/gothic-hero/attack.png', 96, 48, 6, 22, loop=False),
+        'idle': A(f'{GP}/gothic-hero/idle.png', 38, 48, 4, 6, upright=0.34),
+        'run': A(f'{GP}/gothic-hero/run.png', 66, 48, 12, 16, upright=0.16),
+        'jump': A(f'{GP}/gothic-hero/jump.png', 61, 77, 5, 10, loop=False, upright=0.12),
+        'attack': A(f'{GP}/gothic-hero/attack.png', 96, 48, 6, 22, loop=False, upright=0.16),
         'crouch': A(f'{GP}/gothic-hero/crouch.png', 48, 48, 3, 12, loop=False),
         'crouchslash': A(f'{GP}/gothic-hero/crouch-slash.png', 80, 32, 4, 20, loop=False),
-        'hurt': A(f'{GP}/gothic-hero/hurt.png', 48, 48, 3, 10, loop=False),
-        'jumpattack': A(f'{GP}/gothic-hero/jump-attack.png', 84, 80, 6, 22, loop=False),
+        'hurt': A(f'{GP}/gothic-hero/hurt.png', 48, 48, 3, 10, loop=False, upright=0.22),
+        'jumpattack': A(f'{GP}/gothic-hero/jump-attack.png', 84, 80, 6, 22, loop=False, upright=0.1),
     }),
     # ---- monsters
     'skelC': dict(anims={'walk': A('gothicvania-cemetery/skeleton-sheet.png', 44, 52, 8, 10), 'rise': A('gothicvania-cemetery/skeleton-sheet.png', 44, 52, 6, 10, row=1, loop=False)}),
@@ -81,6 +81,51 @@ SPRITES = {
 # sprites drawn facing left in their packs (the game flips them to face right by default)
 FACE_LEFT = {'skelC', 'skelC2', 'ghostC', 'ghostH', 'hellcat', 'ghoulFire', 'skelWiz', 'swampThing', 'hellhound', 'wispGhost', 'nightmare', 'creepyGhost', 'iceGolem'}
 
+def head_box(f, top):
+    """the head of the gothic hero: the columns of its white hair, from the top down to the red scarf under the chin"""
+    px = f.load(); w, h = f.size
+    hair = [(x, y) for y in range(top, min(h, top + 8)) for x in range(w) if px[x, y][3] > 0 and min(px[x, y][:3]) > 175]
+    if not hair: return None
+    x0, x1 = min(x for x, _ in hair) - 1, max(x for x, _ in hair) + 2
+    for y in range(top + 6, min(h, top + 20)):   # the scarf: strong red across the head's columns
+        reds = sum(1 for x in range(max(0, x0), min(w, x1)) if px[x, y][3] > 0 and px[x, y][0] > 170 and px[x, y][1] < 90 and px[x, y][2] < 110)
+        if reds >= 3: return max(0, x0), min(w, x1), y
+    return None
+
+def straighten(f, k):
+    """stand a hunched figure up. The rows above the hips lean back (to the left: the figure faces right), more the
+    higher they are; then the head (its hair columns, down to the scarf) is lifted clear of the shoulders, and the gap
+    under the chin becomes neck"""
+    bb = f.getbbox()
+    if not bb or k <= 0: return f
+    top, bottom = bb[1], bb[3]
+    hip = top + round((bottom - top) * 0.56)
+    neck = top + round((bottom - top) * 0.27)
+    pad = round(k * (hip - top)) + 2
+    lean = Image.new('RGBA', (f.width + pad, f.height))
+    for y in range(f.height):
+        sh = 0 if y >= hip else round(k * (hip - max(y, neck)))
+        lean.paste(f.crop((0, y, f.width, y + 1)), (pad - sh, y))
+    hb = head_box(lean, top)
+    if not hb: return lean
+    x0, x1, scarf = hb
+    lift = 2
+    # everything one notch lower, except the head, which stays: so the head stands `lift` pixels higher
+    out = Image.new('RGBA', (lean.width, lean.height + lift))
+    out.paste(lean, (0, lift))
+    out.paste(Image.new('RGBA', (x1 - x0, scarf - top + lift)), (x0, top))          # take the lowered head away
+    body = lean.crop((x0, scarf, x1, lean.height)); out.paste(body, (x0, scarf + lift))
+    head = lean.crop((x0, top, x1, scarf)); out.paste(head, (x0, top), head)
+    # under the chin: the chin's row again, its skin in shadow (a neck), anything else (hair locks) as it was
+    po = out.load()
+    for j in range(lift):
+        for x in range(x0, x1):
+            c = lean.getpixel((x, scarf - 1))
+            if not c[3]: continue
+            skin = c[0] > 150 and c[1] > 90 and c[2] < 150 and c[0] - c[2] > 50
+            po[x, scarf + j] = (int(c[0] * 0.75), int(c[1] * 0.66), int(c[2] * 0.66), 255) if skin else c
+    return out
+
 def frames_of(a):
     im = Image.open(os.path.join(ART, a['file'])).convert('RGBA')
     cols = im.width // a['fw']
@@ -89,7 +134,7 @@ def frames_of(a):
         idx = a['row'] * cols + k
         cx, cy = (idx % cols) * a['fw'], (idx // cols) * a['fh']
         f = im.crop((cx, cy, cx + a['fw'], cy + a['fh']))
-        if f.getbbox(): out.append(f)
+        if f.getbbox(): out.append(straighten(f, a.get('upright', 0)))
     return out
 
 def leg_center(f):

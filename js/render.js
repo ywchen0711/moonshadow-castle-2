@@ -733,26 +733,29 @@ export function render(c, S, scale) {
 }
 
 function bar(x, y, w, h, k, col, back) { R(x - 1, y - 1, w + 2, h + 2, '#000000'); R(x, y, w, h, back); R(x, y, Math.max(0, Math.round(w * k)), h, col); R(x, y, Math.max(0, Math.round(w * k)), 1, 'rgba(255,255,255,0.4)'); }
+const PORTRAIT = typeof Image !== 'undefined' ? Object.assign(new Image(), { src: 'assets/sprites/portrait.png' }) : {};
 function hud(S) {
   const p = S.p;
   // portrait frame
-  R(4, 4, 24, 24, '#1a1428'); R(5, 5, 22, 22, '#2a2440'); ctx.strokeStyle = '#d8b060'; ctx.lineWidth = 1; ctx.strokeRect(4.5, 4.5, 23, 23);
-  ctx.save(); ctx.beginPath(); ctx.rect(5, 5, 22, 22); ctx.clip(); ctx.translate(16, 6); ctx.scale(1.6, 1.6);
-  R(-3, 3, 7, 7, HERO.skin); R(2, 5, 1, 2, '#3a1a3a'); R(-4, 1, 8, 3, HERO.hair); R(-5, 2, 3, 10, HERO.hair); R(-2, 10, 5, 2, HERO.trim); ctx.restore();
+  // the hero's portrait (assets/sprites/portrait.png, drawn smoothly: it has more pixels than its box)
+  R(3, 3, 34, 34, '#1a1428'); ctx.strokeStyle = '#d8b060'; ctx.lineWidth = 1; ctx.strokeRect(3.5, 3.5, 33, 33);
+  if (PORTRAIT.complete && PORTRAIT.naturalWidth) { ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(PORTRAIT, 4, 4, 32, 32); ctx.restore(); }
+  else { ctx.save(); ctx.beginPath(); ctx.rect(4, 4, 32, 32); ctx.clip(); ctx.translate(20, 7); ctx.scale(2.2, 2.2); R(-3, 3, 7, 7, HERO.skin); R(2, 5, 1, 2, '#3a1a3a'); R(-4, 1, 8, 3, HERO.hair); R(-5, 2, 3, 10, HERO.hair); R(-2, 10, 5, 2, HERO.trim); ctx.restore(); }
+  ctx.strokeStyle = 'rgba(255,230,160,0.5)'; ctx.strokeRect(4.5, 4.5, 31, 31);
   ctx.font = 'bold 7px "Trebuchet MS", sans-serif'; ctx.textAlign = 'left';
-  bar(32, 6, 90, 5, p.hp / p.mhp, p.hp / p.mhp < 0.3 ? '#ff5050' : '#e8304a', '#3a0a14');
-  bar(32, 14, 60, 3, p.mp / p.mmp, '#4a8aff', '#0a1a3a');
-  ctx.fillStyle = '#000'; ctx.fillText(`${Math.ceil(p.hp)}/${p.mhp}`, 127, 12); ctx.fillStyle = '#ffffff'; ctx.fillText(`${Math.ceil(p.hp)}/${p.mhp}`, 126, 11);
-  heart(36, 23, 0.9, '#ff3a5a'); ctx.fillStyle = '#fff'; ctx.fillText(String(p.hearts), 42, 26);
-  if (p.eq.sub) { R(60, 19, 12, 10, 'rgba(0,0,0,0.5)'); drawIcon(ctx, I.BASES[p.eq.sub.b].k ? p.eq.sub.b : p.eq.sub, 66, 24, 0.8); }
-  ctx.fillStyle = '#d8b060'; ctx.fillText('Lv ' + p.lv + (p.points ? ' ✦' : ''), 76, 26);
+  bar(42, 6, 90, 5, p.hp / p.mhp, p.hp / p.mhp < 0.3 ? '#ff5050' : '#e8304a', '#3a0a14');
+  bar(42, 14, 60, 3, p.mp / p.mmp, '#4a8aff', '#0a1a3a');
+  ctx.fillStyle = '#000'; ctx.fillText(`${Math.ceil(p.hp)}/${p.mhp}`, 137, 12); ctx.fillStyle = '#ffffff'; ctx.fillText(`${Math.ceil(p.hp)}/${p.mhp}`, 136, 11);
+  heart(46, 23, 0.9, '#ff3a5a'); ctx.fillStyle = '#fff'; ctx.fillText(String(p.hearts), 52, 26);
+  if (p.eq.sub) { R(70, 19, 12, 10, 'rgba(0,0,0,0.5)'); drawIcon(ctx, I.BASES[p.eq.sub.b].k ? p.eq.sub.b : p.eq.sub, 76, 24, 0.8); }
+  ctx.fillStyle = '#d8b060'; ctx.fillText('Lv ' + p.lv + (p.points ? ' ✦' : ''), 86, 26);
   // what the hero is under right now: poison, a stopped clock, bat or mist form
   const zh = getLang() === 'zh', tags = [];
   if (p.poisoned > 0) tags.push([(zh ? '毒 ' : 'PSN ') + Math.ceil(p.poisoned), '#3a8a2a']);
   if (S.freeze > 0) tags.push([(zh ? '時停 ' : 'STOP ') + Math.ceil(S.freeze), '#3a6aa8']);
   if (p.bat) tags.push([zh ? '蝙蝠' : 'BAT', '#6a3aa8']);
   if (p.mist) tags.push([zh ? '霧化' : 'MIST', '#5a7088']);
-  stTags(tags, 4, 31, 'left');
+  stTags(tags, 4, 41, 'left');
   if (S.world === 'rev') { ctx.textAlign = 'right'; ctx.fillStyle = '#c8a0ff'; ctx.fillText(getLang() === 'zh' ? '逆轉城' : 'REVERSED', VW - 6, 21); ctx.textAlign = 'left'; }
   ctx.textAlign = 'right'; ctx.fillStyle = '#ffd76a'; ctx.fillText(p.gold + ' G', VW - 6, 11);
   // boss bar
