@@ -8,13 +8,13 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = {
-    'bg0': (22, 16, 38), 'bg1': (44, 30, 70), 'moon': (70, 54, 104),
+    'bg0': (26, 22, 48), 'bg1': (58, 48, 96), 'moon': (132, 118, 186), 'moon2': (96, 82, 150),
     'armor': (30, 24, 44), 'armor2': (52, 42, 72), 'armorhi': (86, 74, 112),
     'gold': (232, 176, 72), 'gold2': (176, 116, 40), 'goldhi': (255, 226, 140),
     'scarf': (206, 32, 58), 'scarf2': (128, 16, 40), 'scarfhi': (240, 84, 96),
-    'skin': (242, 206, 176), 'skin2': (214, 164, 134), 'skin3': (170, 118, 96),
+    'skin': (250, 218, 190), 'skin2': (228, 180, 150), 'skin3': (190, 130, 108), 'blush': (244, 176, 160),
     'hair': (240, 238, 232), 'hair2': (196, 194, 212), 'hair3': (138, 132, 164), 'hairhi': (255, 255, 255),
-    'eye': (226, 36, 66), 'eye2': (120, 12, 36), 'lash': (40, 24, 40), 'brow': (150, 144, 170), 'mouth': (164, 92, 86),
+    'eye': (78, 160, 236), 'eye2': (30, 72, 150), 'white': (250, 250, 255), 'lash': (78, 50, 52), 'brow': (196, 192, 214), 'mouth': (200, 120, 112),
 }
 
 def draw():
@@ -27,8 +27,8 @@ def draw():
     for y in range(64):
         k = y / 63
         d.line((0, y, 63, y), fill=tuple(int(C['bg1'][i] * (1 - k) + C['bg0'][i] * k) for i in range(3)) + (255,))
-    d.ellipse((34, -10, 74, 30), fill=C['moon'] + (255,))
-    d.ellipse((38, -8, 76, 30), fill=C['bg1'] + (255,))
+    d.ellipse((24, -14, 72, 34), fill=C['moon2'] + (255,))
+    d.ellipse((28, -10, 68, 30), fill=C['moon'] + (255,))
     # shoulders: dark armour, the gold pauldron on the near shoulder, the red cape's collar behind
     P([(0, 64), (0, 50), (10, 44), (24, 42), (44, 43), (58, 48), (64, 54), (64, 64)], 'armor')
     P([(14, 48), (40, 47), (52, 52), (54, 64), (12, 64)], 'armor2')
@@ -55,28 +55,17 @@ def draw():
     P([(37, 38), (44, 32), (45, 33), (39, 40), (35, 42)], 'skin2')                   # under the jaw
     P([(43, 22), (46, 21), (46, 26), (44, 27)], 'skin2')                             # the near temple
     rect(41, 29, 44, 29, 'skin'); px(45, 28, 'hairhi')                               # cheekbone light
-    # eyes: narrow and slanted, red irises with a glint; the far eye narrower
-    for x in range(38, 45): px(x, 24 - (1 if x > 42 else 0), 'lash')                # near upper lid, flicked up at the end
-    rect(39, 25, 43, 26, 'eye'); rect(40, 25, 41, 26, 'eye2'); px(42, 25, 'hairhi'); px(39, 27, 'skin2'); rect(40, 27, 42, 27, 'skin3')
-    for x in range(29, 34): px(x, 24 - (1 if x < 30 else 0), 'lash')
-    rect(30, 25, 33, 26, 'eye'); rect(31, 25, 31, 26, 'eye2'); px(32, 25, 'hairhi'); rect(30, 27, 32, 27, 'skin3')
-    # brows: straight and angled down toward the nose (a determined look)
-    for x in range(38, 46): px(x, 21 - (1 if x > 41 else 0), 'brow'); px(x, 22 - (1 if x > 43 else 0), 'hair3')
-    for x in range(28, 34): px(x, 21 + (1 if x > 31 else 0), 'brow')
-    # nose: a shadow down the bridge and a lit tip
-    for y in range(24, 31): px(36 + (y - 24) // 3, y, 'skin2')
-    px(38, 31, 'skin3'); px(39, 31, 'skin3'); px(40, 30, 'skin')
-    # mouth: a short line, the corner turned up a little
-    rect(35, 35, 39, 35, 'mouth'); px(40, 34, 'mouth'); rect(36, 36, 38, 36, 'skin2')
+    # (the eyes, brows, nose and mouth are drawn after the hair, so no strand falls across them)
     # hair: silver-white, swept back, spiky, long locks down the far side
     P([(20, 32), (17, 18), (21, 8), (29, 2), (41, 1), (51, 5), (56, 13), (54, 22), (49, 15), (42, 11), (31, 13), (27, 18), (25, 32)], 'hair')
     P([(17, 18), (21, 8), (27, 5), (23, 14), (22, 30), (21, 40), (16, 44), (16, 32)], 'hair2')
     P([(16, 44), (21, 30), (26, 28), (27, 36), (23, 42), (19, 46)], 'hair3')
     P([(24, 26), (28, 24), (29, 34), (26, 38)], 'hair2')                               # a lock down over the far cheek
     # fringe: sharp strands falling over the forehead, one between the eyes
-    for pts in ([(27, 12), (33, 10), (29, 21)], [(32, 11), (38, 10), (35, 22)], [(37, 10), (43, 11), (40, 19)], [(42, 11), (49, 13), (46, 21)], [(46, 14), (53, 19), (48, 25)], [(34, 12), (37, 12), (36, 25)]):
+    # fringe: strands swept to the side, ending above the brows so the eyes stay clear
+    for pts in ([(27, 12), (33, 10), (29, 18)], [(32, 11), (38, 10), (34, 17)], [(37, 10), (43, 11), (39, 16)], [(42, 11), (49, 13), (45, 17)], [(46, 14), (53, 18), (49, 21)]):
         P(pts, 'hair')
-    for pts in ([(29, 13), (31, 12), (30, 18)], [(35, 13), (36, 13), (35, 20)], [(43, 13), (45, 14), (44, 18)], [(48, 17), (50, 19), (49, 22)]):
+    for pts in ([(29, 13), (31, 12), (30, 16)], [(35, 12), (36, 12), (35, 15)], [(43, 13), (45, 14), (44, 16)]):
         P(pts, 'hair2')
     # spikes on top and the moonlight on the near edge
     for pts in ([(38, 2), (41, -2), (45, 2)], [(48, 4), (56, 2), (52, 9)], [(53, 10), (61, 11), (55, 16)]):
@@ -84,7 +73,21 @@ def draw():
     P([(33, 2), (44, 2), (40, 5), (33, 6)], 'hairhi'); P([(49, 6), (54, 9), (51, 11)], 'hairhi')
     for y in range(12, 22): px(55 - (y - 12) // 3, y, 'hairhi')
     P([(52, 14), (59, 18), (55, 21), (53, 23)], 'hair'); P([(53, 18), (57, 19), (54, 21)], 'hair2')
-    # armour collar under the scarf
+    # eyes: open and clear, blue with two glints, a white at each corner; the far eye narrower
+    for x in range(38, 45): px(x, 23 - (1 if x == 44 else 0), 'lash')
+    rect(39, 24, 43, 26, 'eye'); rect(40, 25, 41, 26, 'eye2'); px(39, 24, 'white'); px(43, 25, 'white'); px(42, 24, 'white'); px(40, 26, 'eye')
+    rect(40, 27, 42, 27, 'skin2')
+    for x in range(29, 34): px(x, 23, 'lash')
+    rect(30, 24, 33, 26, 'eye'); rect(31, 25, 32, 26, 'eye2'); px(30, 24, 'white'); px(33, 24, 'white'); rect(30, 27, 32, 27, 'skin2')
+    # brows: silver, gently arched, level (calm, not a scowl)
+    for x in range(38, 46): px(x, 20 if 40 <= x <= 43 else 21, 'brow')
+    for x in range(29, 34): px(x, 20 if 30 <= x <= 32 else 21, 'brow')
+    # nose: a soft shadow down one side of the bridge and a lit tip
+    for y in range(25, 31): px(36 + (y - 25) // 3, y, 'skin2')
+    px(38, 31, 'skin2'); px(39, 31, 'skin3'); px(40, 30, 'skin')
+    # a light blush on the near cheek, and a calm, gentle mouth
+    rect(42, 29, 44, 29, 'blush')
+    rect(36, 35, 39, 35, 'mouth'); px(35, 34, 'skin2'); px(40, 34, 'mouth'); rect(37, 36, 38, 36, 'skin2')
     # a thin dark outline round the head and shoulders, as on the sprite
     a = im.split()[3]
     out = im.copy()
@@ -93,7 +96,7 @@ def draw():
 def outline(im):
     """darken the edge between the figure and the background"""
     px = im.load()
-    bgs = {C['bg0'], C['bg1'], C['moon']}
+    bgs = {C['bg0'], C['bg1'], C['moon'], C['moon2']}
     w, h = im.size
     isbg = lambda c: any(abs(c[0] - b[0]) + abs(c[1] - b[1]) + abs(c[2] - b[2]) < 40 for b in bgs) or (c[0] < 60 and c[1] < 50 and c[2] < 90 and c not in (C['armor'], C['lash']))
     edge = []
