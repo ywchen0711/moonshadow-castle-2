@@ -15,8 +15,8 @@ ART = os.path.join(ROOT, 'assets', 'art')
 OUT = os.path.join(ROOT, 'assets', 'sprites')
 
 # an animation: (file, frame_w, frame_h, row, first, count, fps[, loop])  — row/first index frames in the source sheet
-def A(file, fw, fh, n, fps=10, row=0, first=0, loop=True, upright=0, hit=None):
-    return dict(file=file, fw=fw, fh=fh, row=row, first=first, n=n, fps=fps, loop=loop, upright=upright, hit=hit)
+def A(file, fw, fh, n, fps=10, row=0, first=0, loop=True, upright=0, hit=None, rects=None, key=None):
+    return dict(file=file, fw=fw, fh=fh, row=row, first=first, n=n, fps=fps, loop=loop, upright=upright, hit=hit, rects=rects, key=key)
 
 LM = 'luizmelo-monsters-creatures-fantasy'
 LM2 = 'luizmelo-monsters-creatures-fantasy-2'
@@ -81,7 +81,7 @@ SPRITES = {
 # ---- added with the monster and boss art upgrade (also in Moonshadow Castle): packs from OpenGameArt, recoloured at
 # build time where a hue shift cannot do it (grey stone and steel)
 BONE = ['#1a120c', '#4a3c2c', '#8a7a5c', '#cfc2a0', '#f6efdc']
-def R(op, h=None, s=0.0, l=None): return dict(op=op, h=h, s=s, l=l)
+def R(op, h=None, s=0.0, l=None, rgb=None): return dict(op=op, h=h, s=s, l=l, rgb=rgb)
 SPRITES.update({
     'lpcGolemBone': dict(col=[R(('ramp', BONE, 1.0))], anims={
         'walk': A('redshrike-lpc-golem/golem-walk.png', 64, 64, 7, 7, row=3),
@@ -147,6 +147,7 @@ def recolour(img, rules):
             if key not in cache:
                 r, g, b = (v / 255 for v in key); hh, ll, ss = colorsys.rgb_to_hls(r, g, b); deg = hh * 360; out = key
                 for rule in rules:
+                    if rule.get('rgb') is not None and key not in rule['rgb']: continue
                     if rule['h'] is not None and (ss < 0.08 or not in_hue(deg, rule['h'])): continue
                     if ss < rule['s']: continue
                     if rule['l'] is not None and not (rule['l'][0] <= ll <= rule['l'][1]): continue
@@ -159,6 +160,52 @@ def recolour(img, rules):
                 cache[key] = out
             q = cache[key]; px[x, y] = (q[0], q[1], q[2], p_[3])
     return img
+
+# ---- Knight of Finlandia (Master484, CC-BY 3.0): the armoured knights, one palette each. The sheet's frames sit in 50x50
+# boxes on a blue background; armour greys, the white tabard and the violet trim are recoloured separately.
+KOF = 'master484-knight-of-finlandia/KnightOfFinlandia.png'
+KOF_KEY = [(112, 146, 190), (163, 73, 164)]
+def kbox(x, y): return (x + 1, y + 1, 50, 50)
+KOF_ANIMS = lambda armed: {
+    'idle': A(KOF, 50, 50, 2, 3, rects=[kbox(27, 51), kbox(81, 51)] if not armed else [kbox(822, 357)], key=KOF_KEY),
+    'walk': A(KOF, 50, 50, 6, 10, rects=[kbox(27 + 54 * i, 152) for i in range(6)], key=KOF_KEY),
+    'attack': A(KOF, 50, 50, 3, 7, rects=[kbox(822, 357), kbox(876, 357), kbox(930, 357)], key=KOF_KEY, loop=False, hit=2) if armed else
+              A(KOF, 50, 50, 2, 6, rects=[kbox(27, 308), kbox(81, 308)], key=KOF_KEY, loop=False, hit=1),
+    'hurt': A(KOF, 50, 50, 1, 8, rects=[kbox(81, 711)], key=KOF_KEY, loop=False),
+    'death': A(KOF, 50, 50, 5, 9, rects=[kbox(27 + 54 * i, 806) for i in range(5)], key=KOF_KEY, loop=False)}
+WHITE = [(255, 255, 255)]
+def kof(metal, tabard, trim, armed=False):
+    """metal: a 5-colour ramp for the armour; tabard: the white surcoat's new colour (hex); trim: the violet's new hue"""
+    t = hx(tabard); dk = '#%02x%02x%02x' % tuple(int(c * 255 * 0.45) for c in t)
+    trule = R(('ramp', metal, 1.0), h=(200, 290), s=0.3) if trim == 'steel' else R(('hue', trim[0], trim[1], trim[2]), h=(200, 290), s=0.3)
+    return dict(col=[R(('ramp', [dk, tabard, tabard], 1.0), l=(0.9, 1.0)), trule, R(('ramp', metal, 1.0))], anims=KOF_ANIMS(armed))
+STEEL = ['#16181e', '#3e4250', '#70768a', '#a8aec0', '#e4e8f0']
+SPRITES.update({
+    'kofAxe': kof(['#0e1016', '#262a36', '#464c5e', '#7a8296', '#c8d0e4'], '#6a1418', 'steel', armed=True),   # the axe head is the sheet's violet: steel here   # the axe armour: dark steel, an axe
+    'kofLiving': kof(STEEL, '#e8e8f0', (215, 1.0, 0.0)),
+    'kofRaven': kof(['#06060a', '#16161e', '#2a2a36', '#4a4a5a', '#7a7a8e'], '#3a1a3a', (330, 1.0, -0.05)),
+    'kofDancing': kof(['#2a1a2e', '#5a3e60', '#9a78a0', '#d0b0d8', '#f4e8f8'], '#ff8ac8', (48, 1.0, 0.05)),
+    'kofEclipse': kof(['#0a0614', '#1e1636', '#3a2c66', '#6a58a8', '#a898e0'], '#2a1a4a', (48, 1.0, 0.1)),
+    'kofSpear': kof(STEEL, '#2a4aa8', (45, 1.0, 0.05)),
+    'kofCrimson': kof(['#140406', '#3a0c12', '#6a1a24', '#a83a44', '#e0848c'], '#ffd84a', (45, 1.0, 0.05)),
+    'kofFrozen': kof(['#0a1a2a', '#24486a', '#5a8ab8', '#9ac8e8', '#e8f8ff'], '#d0f0ff', (195, 1.0, 0.1)),
+    'kofGlass': kof(['#2a3e5a', '#5a7ea8', '#94c0e4', '#c8e8fa', '#ffffff'], '#a8d8f8', (190, 0.6, 0.15)),
+    'kofClock': kof(['#1a1206', '#4a3414', '#8a6a2a', '#c8a050', '#f4e0a0'], '#6a4a20', (35, 1.0, 0.0)),
+})
+# ---- the gargoyles: Redshrike's bat-winged creature (from Emcee Flesher's bestiary, CC-BY), recoloured to stone; its red
+# eyes kept. idle: the wings beating (front view), attack: the swoop (side view)
+def garg(ramp):
+    return dict(float=True, col=[R(('hue', 0, 1.1, 0.0), h=(330, 20), s=0.45), R(('ramp', ramp, 1.0))], anims={
+        'idle': A('emceeflesher-bestiary/blatty.png', 64, 64, 4, 10, row=1),
+        'attack': A('emceeflesher-bestiary/blatty.png', 64, 64, 2, 6, row=0, first=2, loop=False, hit=1)})
+SPRITES.update({
+    'gargStone': garg(['#141418', '#3a3a44', '#6a6a78', '#a0a0ae', '#dcdce6']),
+    'gargSlate': garg(['#0e1018', '#262c3a', '#465064', '#7a8498', '#c8a050']),
+    'gargRed': garg(['#160606', '#401414', '#7a2a26', '#b05a4a', '#e8b098']),
+    # the Bell Gargoyle (the boss): ansimuz's flying demon, in stone, its skull glowing orange
+    'demonStone': dict(float=True, col=[R(('hue', 24, 1.0, 0.0), h=(165, 215), s=0.3), R(('ramp', ['#2c2c34', '#5c5c68', '#8e8e9c', '#bcbcc8', '#e6e6ee'], 1.0), h=(330, 40), s=0.15), R(('ramp', ['#101016', '#34343e', '#5e5e6a', '#9a9aa8', '#d6d6e0'], 0.92))], anims={
+        'idle': A('gothicvania-patreon/demon/idle.png', 160, 144, 6, 10), 'attack': A('gothicvania-patreon/demon/attack.png', 176, 192, 15, 18, loop=False, hit=8)}),
+})
 
 # sprites drawn facing left in their packs (the game flips them to face right by default)
 FACE_LEFT = {'skelC', 'skelC2', 'ghostC', 'ghostH', 'hellcat', 'ghoulFire', 'skelWiz', 'swampThing', 'hellhound', 'wispGhost', 'nightmare', 'creepyGhost', 'iceGolem'}
@@ -210,6 +257,13 @@ def straighten(f, k):
 
 def frames_of(a, col=None):
     im = Image.open(os.path.join(ART, a['file'])).convert('RGBA')
+    if a.get('key'):   # a sheet on a coloured background with box outlines: those colours become transparent
+        px_ = im.load(); keys = set(a['key'])
+        for y_ in range(im.height):
+            for x_ in range(im.width):
+                if px_[x_, y_][:3] in keys: px_[x_, y_] = (0, 0, 0, 0)
+    if a.get('rects'):   # frames given as boxes (x, y, w, h), all the same size
+        return [recolour(im.crop((x_, y_, x_ + w_, y_ + h_)), col) for x_, y_, w_, h_ in a['rects']]
     cols = im.width // a['fw']
     out = []
     for k in range(a['first'], a['first'] + a['n']):

@@ -8,6 +8,9 @@ Author: Emcee Flesher (assembled and modified), from:
   - eyewasp.png (redshrike-emceeflesher-eyewasp-alpha): by Stephen "Redshrike" Challener (OGA-BY / CC-BY:
     https://opengameart.org/content/10-basic-rpg-enemies, https://opengameart.org/content/a-load-of-overworld-34-rpg-sprites),
     animated and modified by Emcee Flesher
+  - blatty.png (redshrike-blatty-alpha): a bat-winged creature by Stephen "Redshrike" Challener, CC-BY,
+    from https://opengameart.org/content/10-basic-rpg-enemies / https://opengameart.org/content/a-load-of-overworld-34-rpg-sprites,
+    animated by Emcee Flesher - recoloured to stone (the gargoyles) by this game
   - frogman.png (redshrike-evert-pufalotti-frogman-pal2-alpha): LPC Frogman by Stephen "Redshrike" Challener, Evert and
     Puffalotti, CC-BY, https://opengameart.org/content/lpc-frogman - recoloured by Emcee Flesher
 Licence: CC-BY 4.0 - https://creativecommons.org/licenses/by/4.0/ (the sources: CC0, CC-BY 3.0, OGA-BY 3.0)

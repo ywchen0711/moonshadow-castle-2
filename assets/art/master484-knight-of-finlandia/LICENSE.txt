@@ -1,0 +1,7 @@
+OpenGameArt licences: CC-BY 3.0, OGA-BY 3.0 (used here under CC-BY 3.0; the sheet itself says "MADE BY: MASTER484, LICENSE: CC-BY 3.0").
+
+Title: Knight of Finlandia
+Author: Master484
+Licence: CC-BY 3.0 - https://creativecommons.org/licenses/by/3.0/
+Source: https://opengameart.org/content/knight-of-finlandia
+Files: KnightOfFinlandia.png (the frames are cut from its 50x50 boxes and recoloured at build time: one palette per armour)

@@ -33,7 +33,7 @@ Everything you meet is new:
   - Chalice of Mist (mist form, passes iron bars);
   - Mermaid Scale (swim in deep water);
   - Eye of the Eclipse (opens the Reversed Castle).
-- **109 monster species and 30 bosses**, each boss with its own entrance line and attack pattern. Every monster and boss is an animated sprite. Most come from open pixel-art packs with recoloured variants. The rest are pixel art drawn for the game (`tools/draw_monsters.py`, CC0, each species its own palette): the armours, gargoyles, harpies, owls, frogs, jellies and bats, and bosses such as the Forbidden Codex and the Storm Griffin. All are drawn at whole-pixel scales, and bosses time their attack frames so the wind-up is the warning.
+- **109 monster species and 30 bosses**, each boss with its own entrance line and attack pattern. Every monster and boss is an animated sprite. Most come from open pixel-art packs with recoloured variants. The rest are pixel art drawn for the game (`tools/draw_monsters.py`, CC0, each species its own palette): the harpies, owls, frogs, jellies and bats, and bosses such as the Forbidden Codex and the Storm Griffin. All are drawn at whole-pixel scales, and bosses time their attack frames so the wind-up is the warning.
 - **134 uniques and 8 sets.** Every species' elite form drops a unique of its own.
 - **The look.** Rowan's HUD portrait is Charles Gabriel's young warrior with his hair recoloured silver (`tools/build_portrait_cg.py`).
   - **Hero:** an animated, white-haired, red-cloaked swordsman.
@@ -94,6 +94,7 @@ node tools/stalecache.mjs <old-rev> [.] | --live <url>           # an update on 
 
 - `stamp.mjs` versions every module and the stylesheet by content hash through an import map. Each sprite sheet's URL carries its hash. A returning player can never mix new code with old cached sheets.
 - The game waits for the sheets before play starts. A sheet that fails is retried once, then reported in the console.
+- The armoured knights are Master484's Knight of Finlandia (CC-BY 3.0), one baked palette each; the Axe Armor uses its axe-raise and throw frames. The gargoyles are Redshrike's bat-winged creature (CC-BY, via Emcee Flesher's bestiary) in stone, slate and red; the Bell Gargoyle is ansimuz's flying demon in stone. Credits: `assets/art/CREDITS.md` and the in-game credits screen.
 - `tools/test.mjs` also checks that every monster (elites too) spawns in open space in every room it lives in, that no ground monster ends up in a wall or out of its room, and that regular monsters look smaller than bosses.
 
 ## Credits

@@ -188,6 +188,10 @@ for (const k of ['tomeswarm', 'stonemedusa', 'shieldgargoyle', 'belfrygargoyle',
   'sageowl', 'brassowl', 'wareagle', 'crow', 'thornplant', 'mothharpy', 'bellharpy', 'stormharpy', 'frostharpy', 'livingarmor', 'spearknight', 'axearmor', 'clocksoldier',
   'ravenknight', 'glassarmor', 'crimsonknight', 'frozenknight', 'dancingarmor', 'eclipseknight', 'rocklizard', 'crocman', 'skyknight', 'choirangel', 'vampirebride', 'seraph',
   'cryptbat', 'cogbat', 'minebat', 'bloodbat', 'curtainbat', 'moledemon', 'magmagolem', 'pendulumgolem', 'yeti']) SPR[k] = ['hd_' + k];
+// the armoured knights: Master484's Knight of Finlandia, a palette each (the axe armour holds and throws an axe); the
+// gargoyles: Redshrike's bat-winged creature in stone
+Object.assign(SPR, { axearmor: ['kofAxe'], livingarmor: ['kofLiving'], ravenknight: ['kofRaven'], dancingarmor: ['kofDancing'], eclipseknight: ['kofEclipse'], spearknight: ['kofSpear'],
+  crimsonknight: ['kofCrimson'], frozenknight: ['kofFrozen'], glassarmor: ['kofGlass'], clocksoldier: ['kofClock'], shieldgargoyle: ['gargStone'], belfrygargoyle: ['gargSlate'], redgargoyle: ['gargRed'] });
 SPR.skullcrawler = ['hd_skullcrawler']; SPR.bonepillar = ['hd_bonepillar'];   // (the bone pillar was a fire skull the size of a boss)
 SPR.eelman = ['frogmanEB', [60, 1, 0.02]]; SPR.merman = ['frogmanEB', [105, 1.1, 0.06]];   // Emcee Flesher's bestiary frogman (Redshrike, Evert, Puffalotti)
 const BOXF = { float: [0.55, 0.7], ground: [0.5, 0.88] };   // the hitbox as a share of the sprite's body
@@ -245,7 +249,7 @@ const BSPR = {
 };
 // the bosses that were drawing templates: open sprites (at whole-pixel scales) or pixel art drawn for the game
 Object.assign(BSPR, {
-  ossuaryking: ['lpcGolemBone', null, 2], thornqueen: ['hd_thornqueen', null, 3], bladearmor: ['heroKnight2', [-50, 0.22, 0.06], 2], bellgargoyle: ['hd_bellgargoyle', null, 3],
+  ossuaryking: ['lpcGolemBone', null, 2], thornqueen: ['hd_thornqueen', null, 3], bladearmor: ['heroKnight2', [-50, 0.22, 0.06], 2], bellgargoyle: ['demonStone'],
   griffin: ['hd_griffin', null, 2], mirrorshade: ['heroKnight', [200, 1.5, 0.25], 2], irontitan: ['hd_magmagolem', null, 2], siren: ['andromalius', [-110, 1.2, 0.05]],
   codex: ['hd_codex', null, 2], gatewarden: ['lpcGolemStone', null, 2], colossus: ['hd_colossus', null, 3],
   // bosses that were no bigger than the larger monsters: at 2x (3x for the low, wide behemoth)

@@ -101,7 +101,7 @@ function shaft(gate, toArea) {
   ok(S.p.exp + S.p.lv * 1000 > exp0, 'killing gives experience');
   const S2 = G.newState(8); const lv = S2.p.lv; G.update(S2, DT, blank());
   for (let i = 0; i < 40; i++) { const z = G.spawnEnemy(S2, 'livingarmor', 0, 0, 5); z.hp = 1; z.def = 0; }
-  for (const z of S2.ents) { z.x = S2.p.x + 12; z.y = S2.p.y; }
+  for (const z of S2.ents) { z.x = S2.p.x + S2.p.w + 2; z.y = S2.p.y + S2.p.h - z.h; }   // in reach, not touching
   run(S2, 0.6, (S3, i) => ({ attack: i === 0 ? 1 : 0 }));
   ok(S2.p.lv > lv, `levelling up (lv ${lv} -> ${S2.p.lv})`);
   ok(S2.p.hp > 0, 'still alive');

@@ -765,21 +765,7 @@ KNIGHT_A, AXE_A, CLOCK_A = dict(idle=4, walk=6, attack=4), dict(idle=4, attack=3
 
 SHEETS = {
     # armour (10 species, each its own palette)
-    'livingarmor': (28, 38, ARMOR('#8a90a8', '#5a6078', '#d8b060', '#3a5ac8'), KNIGHT_A, KN),
-    'ravenknight': (28, 38, ARMOR('#3a3a4e', '#22222e', '#8a6ab0', '#8a2a4a'), KNIGHT_A, KN),
-    'dancingarmor': (28, 38, ARMOR('#b08ab8', '#7a5a88', '#ffd84a', '#ff8ac8'), KNIGHT_A, KN),
-    'eclipseknight': (28, 38, ARMOR('#3e2e6a', '#241a44', '#ffe8a0', '#8a6ad8'), KNIGHT_A, KN),
-    'spearknight': (28, 40, ARMOR('#7a8098', '#4e5468', '#d8b040', '#3a6ad8'), KNIGHT_A, KG),
-    'crimsonknight': (28, 40, ARMOR('#8a2430', '#5a141c', '#ffd84a', '#ff4a4a'), KNIGHT_A, KG),
-    'frozenknight': (28, 40, ARMOR('#8ab8d8', '#4a7aa8', '#e0f4ff', '#2a6aa8'), KNIGHT_A, KI),
-    'glassarmor': (28, 40, ARM(('#b8e0f8', 'a80'), ('#78a8d8', 'a85'), '#ffffff', '#6a8ad8'), KNIGHT_A, KI),
-    'axearmor': (32, 40, ARMOR('#8a90a8', '#5a6078', '#c89a40', '#a82a2a'), AXE_A, KA),
-    'clocksoldier': (28, 40, dict(ARMOR('#b8904a', '#7a5a28', '#e8d090', '#6a4a20'), g='#e8c060'), CLOCK_A, KC),
     # gargoyles (they were plain squares)
-    'shieldgargoyle': (38, 28, GARG('#6a6a78', '#3e3e4a', '#8a8a98', '#5e5e6c', '#a8a8b4', '#d0d0d8', '#ff6a2a'), dict(idle=6, attack=2), draw_gargoyle3),
-    'belfrygargoyle': (38, 28, GARG('#4a4e5e', '#2a2e3a', '#646a7a', '#40444f', '#8a90a0', '#c8a050', '#ffd84a'), dict(idle=6, attack=2), draw_gargoyle3),
-    'redgargoyle': (38, 28, GARG('#7a3030', '#4a1818', '#a84a40', '#6a2a26', '#c87a6a', '#e8d0b0', '#ffb040'), dict(idle=6, attack=2), draw_gargoyle3),
-    'bellgargoyle': (38, 28, GARG('#7a6a48', '#4a3e26', '#9a8a60', '#6a5a3a', '#c8b888', '#ffd84a', '#ffe85a'), dict(idle=6, attack=2), draw_gargoyle3),   # the boss, at 3x
     # harpies
     'mothharpy': (36, 28, HARPY('#b8a8d8', '#7a6aa0', '#f0e0f0', '#a890c8', '#5a4a8a'), dict(idle=6, attack=2), draw_harpy3),
     'bellharpy': (36, 28, HARPY('#c8945a', '#7a5430', '#f0d0b0', '#a87040', '#7a2a18'), dict(idle=6, attack=2), draw_harpy3),

@@ -19,7 +19,8 @@ CC0 packs need no credit but are credited anyway; **CC-BY / OGA-BY packs must ke
 - **redshrike-lpc-spider**: [LPC] Spider by Stephen "Redshrike" Challener (graphic artist) and William.Thompsonj (contributor) - CC-BY 3.0 - <https://opengameart.org/content/lpc-spider> (the Crystal Scorpion, recoloured)
 - **reemax-treant**: Treant Monster, "Treant made by Tuomo Untinen" - CC-BY 3.0 - <https://opengameart.org/content/treant-monster> (the Blight Treant)
 - **zapaper-red-dragon**: Red Dragon by ZaPaper (commissioned by Buko Studios) - CC-BY 3.0 - <https://opengameart.org/content/red-dragon> (Leviathan, recoloured sea blue)
-- **emceeflesher-bestiary**: Dark Fantasy Platformer Bestiary by Emcee Flesher, its frogman from LPC Frogman by Redshrike, Evert and Puffalotti - CC-BY 4.0 - <https://opengameart.org/content/dark-fantasy-platformer-bestiary> (eel men and mermen)
+- **emceeflesher-bestiary**: Dark Fantasy Platformer Bestiary by Emcee Flesher, its frogman from LPC Frogman by Redshrike, Evert and Puffalotti - CC-BY 4.0 - <https://opengameart.org/content/dark-fantasy-platformer-bestiary> (eel men and mermen); its blatty.png, Redshrike's bat-winged creature (CC-BY, from Redshrike's RPG enemy sprites), recoloured to stone for the shield, belfry and red gargoyles
+- **master484-knight-of-finlandia**: Knight of Finlandia by Master484 - CC-BY 3.0 (also OGA-BY 3.0) - <https://opengameart.org/content/knight-of-finlandia> (every armoured knight: living, raven, dancing, eclipse, spear, crimson, frozen, glass, clockwork soldier and the axe armour, frames cut from its 50x50 boxes and recoloured at build time)
 
 Licence texts: CC-BY 3.0 <https://creativecommons.org/licenses/by/3.0/>, OGA-BY 3.0 <https://static.opengameart.org/OGA-BY-3.0.txt>.
 
