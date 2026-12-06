@@ -1,9 +1,9 @@
 // Moonshadow Castle game logic: player physics and abilities, combat, enemies, bosses, drops, levels, rooms.
 // No DOM here: main.js feeds input and reads S; tools/test.mjs drives it headless.
-import { TILE, CW, CH, AREAS, ROOM, ROOMS, RELICS, ENEMIES, BOSSES, ITEMS, SUB_SPOTS, LEVEL_EXP, ROOM_GEAR, STORY_ROOMS, FINAL_BOSS, FINAL_ROOM } from './data.js?v=2';
-import { T, buildRoom, roomAt } from './world.js?v=3';
-import * as I from './items.js?v=3';
-import { DROPS } from './drops.js?v=1';
+import { TILE, CW, CH, AREAS, ROOM, ROOMS, RELICS, ENEMIES, BOSSES, ITEMS, SUB_SPOTS, LEVEL_EXP, ROOM_GEAR, STORY_ROOMS, FINAL_BOSS, FINAL_ROOM } from './data.js';
+import { T, buildRoom, roomAt } from './world.js';
+import * as I from './items.js';
+import { DROPS } from './drops.js';
 
 export const PH = { G: 900, JUMP: 335, DJUMP: 300, WALK: 112, FALL: 400, SLIDE: 230, DASH: 210, BAT: 125, MIST: 80, SWIM: 170, W: 12, H: 38, HC: 14 };   // the hero sprite is about 40 px tall (2.4 tiles)
 const roomCache = {};
@@ -840,7 +840,7 @@ function updateEnemies(S, dt0) {
     e.t -= dt;
     const ex = e.x + e.w / 2, ey = e.y + e.h / 2, dx = px - ex, dy = py - ey, dist = Math.hypot(dx, dy);
     if (e.kb > 0 && !e.boss) { e.kb -= dt; e.vx = e.kbv; if (e.fly) { e.x += e.vx * dt; } else ground(S, e, dt); continue; }
-    if (e.boss) { bossAI(S, e, dt, px, py); }
+    if (e.boss) { bossAI(S, e, dt, px, py); if (e.st !== e.stWas) { e.stWas = e.st; e.stAt = S.time; } }   // when a move began (the sprite times its attack frames from it)
     else switch (e.kind) {
       case 'bat':
         if (e.st === 'hang') { if (Math.abs(dx) < 110 && dy > -10) { e.st = 'fly'; e.t = 0; sfx(S, 'squeak'); } break; }
@@ -886,6 +886,7 @@ function updateEnemies(S, dt0) {
       default: genericAI(S, e, dt, px, py, dx, dy, dist);
     }
     // keep flyers inside the room
+    if (!e.fly && !e.boss && (e.x < 0 || e.x + e.w > S.R.W * TILE)) { e.x = Math.max(0, Math.min(S.R.W * TILE - e.w, e.x)); if (e.st === 'dash') { e.st = 'idle'; e.t = 1; } e.vx = 0; e.face = e.x < TILE ? 1 : -1; }   // no running out through a doorway
     if (e.fly && !e.boss) { e.x = Math.max(0, Math.min(S.R.W * TILE - e.w, e.x)); e.y = Math.max(TILE * 0.5, Math.min(S.R.H * TILE - e.h - TILE, e.y)); }
     // contact damage
     if (e.st !== 'under' && e.st !== 'hang' && !(e.boss && (e.vis === 0 || e.st === 'intro')) && overlap(e, p)) {

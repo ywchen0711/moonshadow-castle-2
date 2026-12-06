@@ -1,12 +1,13 @@
 // All drawing: procedural gothic pixel art for rooms, the hero, enemies, bosses, effects and the HUD.
 // The canvas is scaled so that one unit = one game pixel; positions are rounded to whole pixels.
-import { TILE, CW, CH, AREAS, ITEMS, BOSSES, RELICS, ROOMS, ENEMIES, ROOM_GEAR, FINAL_ROOM } from './data.js?v=2';
-import { T } from './world.js?v=3';
-import { stats, expToNext, getRoom, subCost } from './game.js?v=6';
-import { L, t, getLang } from './i18n.js?v=6';
-import * as I from './items.js?v=3';
-import { drawSprite as drawSpr, hasSprite, animTime } from './sprites.js?v=1';
-import { envReady, wallTile, drawBackdrop } from './env.js?v=1';
+import { TILE, CW, CH, AREAS, ITEMS, BOSSES, RELICS, ROOMS, ENEMIES, ROOM_GEAR, FINAL_ROOM } from './data.js';
+import { T } from './world.js';
+import { stats, expToNext, getRoom, subCost } from './game.js';
+import { L, t, getLang } from './i18n.js';
+import * as I from './items.js';
+import { drawSprite as drawSpr, hasSprite, animTime, SPRITES } from './sprites.js';
+import { PORTRAIT_SRC } from './spritedata.js';
+import { envReady, wallTile, drawBackdrop } from './env.js';
 
 export const VW = CW * TILE, VH = CH * TILE;
 let ctx = null;
@@ -20,11 +21,18 @@ function shade(hex, k) { // k < 0 darker, > 0 lighter
 }
 
 // ------------------------------------------------------------------ the room layer (prerendered once per room)
-const layerCache = {};
+// only the last few rooms are kept (each room canvas is about 340 KB a screen; keeping all of both castles can run into the
+// browser's canvas memory limit on long sessions, which blanks or garbles backgrounds on phones)
+const layerCache = {}, layerOrder = [], LAYER_KEEP = 10;
+export const layerCount = () => layerOrder.length;
 // when the art packs finish loading, every room is drawn again with them
-export function clearRoomCache() { for (const k of Object.keys(layerCache)) delete layerCache[k]; }
+export function clearRoomCache() { for (const k of Object.keys(layerCache)) delete layerCache[k]; layerOrder.length = 0; }
 function roomLayer(R0) {
+  const li = layerOrder.indexOf(R0.id);
+  if (li >= 0) { layerOrder.splice(li, 1); layerOrder.push(R0.id); }
   if (layerCache[R0.id] && !R0.dirty) return layerCache[R0.id];
+  if (li < 0) layerOrder.push(R0.id);
+  while (layerOrder.length > LAYER_KEEP) { const old = layerOrder.shift(), L0 = layerCache[old]; if (L0) { L0.cv.width = L0.cv.height = 0; delete layerCache[old]; } }
   R0.dirty = false;
   const cv = layerCache[R0.id]?.cv || document.createElement('canvas');
   cv.width = R0.W * TILE; cv.height = R0.H * TILE;
@@ -394,6 +402,8 @@ function drawEnemy(S, e) {
 }
 
 // a monster or boss drawn from its sprite sheet: the animation follows what it is doing
+// seconds from the start of a boss move to the moment it fires (game.js: the move's length minus its trigger time)
+const HIT_AT = { fan: 0.4, ring: 0.4, bounce: 0.3, breath: 0.3, pillars: 0.8, spikes: 0.7, meteor: 0.4, beam: 0.9, summon: 0.25, rain: 0.3, swoop: 0.65, charge: 0.6, leap: 0.5 };
 const ACTING = new Set(['fan', 'ring', 'charge', 'leap', 'swoop', 'summon', 'pillars', 'meteor', 'beam', 'breath', 'spikes', 'bounce', 'rain', 'dive', 'attack', 'bite']);
 function spriteEnemy(S, e, B, tm) {
   const [key, tint, sc] = B.spr;
@@ -402,10 +412,29 @@ function spriteEnemy(S, e, B, tm) {
   const shot = (B.ai === 'caster' || B.ai === 'thrower' || B.ai === 'turret') && e.t > 1.7;
   const acting = e.boss ? e.st && e.st !== 'idle' && e.st !== 'intro' && ACTING.has(e.st) : shot || ACTING.has(e.st);
   if (acting) { if (!e.atkAt) e.atkAt = S.time; want = 'attack'; } else e.atkAt = 0;
-  if (e.flash > 0) want = 'hurt';
+  if (e.flash > 0 && !(e.boss && acting)) want = 'hurt';   // a boss's wind-up is its warning: a hit does not interrupt it
   if (B.ai === 'mimic' && e.st === 'disguise') want = 'closed';
-  const t = want === 'attack' ? Math.min(S.time - e.atkAt, animTime(key, 'attack') - 0.01) : tm;
+  const SA = SPRITES[key].anims;
+  if (e.st === 'hang' && SA.hang) want = 'hang';
+  if (!e.boss && B.ai === 'jumper' && !e.onG && SA.jump) want = 'jump';
+  if (!e.boss && B.ai === 'jumper' && e.onG && SA.attack && Math.abs(S.p.x + S.p.w / 2 - (e.x + e.w / 2)) < 48) { want = 'attack'; e.atkAt = e.atkAt || S.time; if (S.time - e.atkAt > animTime(key, 'attack')) e.atkAt = S.time; }   // a frog's tongue
+  let t = want === 'attack' ? Math.min(S.time - e.atkAt, animTime(key, 'attack') - 0.01) : tm;
+  // a boss's attack is timed so that the frame where the blow lands (the sheet's hit frame) shows when the move fires
+  if (e.boss && want === 'attack' && SA.attack && SA.attack.hit != null) {
+    const A = SA.attack, el = S.time - (e.stAt ?? e.atkAt), at = HIT_AT[e.st] ?? 0.4, tHit = A.hit / A.fps;
+    t = Math.min(el < at ? el * (tHit / at) : tHit + (el - at), A.n / A.fps - 0.01);
+  }
   drawSpr(ctx, key, want, t, 0, 0, { scale: sc || 1, tint, alpha: e.vis ?? 1 });
+}
+
+// a boulder thrown or shaken loose: an irregular 11 px chunk, outlined, lit from the top left, tumbling
+function drawRock(x, y, t) {
+  const rot = Math.floor(t * 12) % 8 * Math.PI / 4;
+  for (let r = -5; r <= 5; r++) for (let c = -5; c <= 5; c++) {
+    const a = Math.atan2(r, c) - rot, rad = 4.2 + Math.sin(a * 3) * 0.7 + Math.cos(a * 5) * 0.4, d = Math.hypot(c, r);
+    if (d > rad + 1) continue;
+    R(x + c, y + r, 1, 1, d > rad ? '#1a140e' : (c + r < -3 ? '#eadfc4' : c + r > 3 ? '#76664c' : (c * 7 + r * 3 + 40) % 9 === 0 ? '#988866' : '#b8a888'));
+  }
 }
 
 // ------------------------------------------------------------------ props, drops, shots, fx
@@ -527,7 +556,7 @@ function drawShots(S) {
       case 'fire': case 'orb': { const g = ctx.createRadialGradient(x, y, 1, x, y, r + 3); g.addColorStop(0, '#fff6c0'); g.addColorStop(0.5, '#ff8a20'); g.addColorStop(1, 'rgba(255,40,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r + 3, 0, 7); ctx.fill(); break; }
       case 'magic': { ctx.fillStyle = 'rgba(200,100,255,0.5)'; ctx.beginPath(); ctx.arc(x, y, r + 2, 0, 7); ctx.fill(); ctx.fillStyle = '#f0d0ff'; ctx.beginPath(); ctx.arc(x, y, r - 1, 0, 7); ctx.fill(); break; }
       case 'bone': ctx.save(); ctx.translate(x, y); ctx.rotate(s.t * 12); R(-5, -1, 10, 2, '#e8e0cc'); R(-6, -2, 2, 4, '#e8e0cc'); R(4, -2, 2, 4, '#e8e0cc'); ctx.restore(); break;
-      case 'rock': ctx.save(); ctx.translate(x, y); ctx.rotate(s.t * 6); R(-5, -5, 10, 10, '#b8ac90'); R(-5, -5, 10, 2, '#d8ccb0'); ctx.restore(); break;
+      case 'rock': drawRock(x, y, s.t); break;   // a tumbling chunk of stone (was a plain square)
       case 'wave': { ctx.fillStyle = 'rgba(220,200,160,0.85)'; ctx.beginPath(); ctx.moveTo(s.x - 4, s.y + s.h); ctx.lineTo(x, s.y - 6 + Math.sin(s.t * 30) * 2); ctx.lineTo(s.x + s.w + 4, s.y + s.h); ctx.fill(); break; }
       case 'gear': ctx.save(); gearArt(x, y, r + 1, s.t * 10, '#b8a070'); ctx.restore(); break;
       case 'pillar': { const a = Math.min(1, s.life * 4); ctx.fillStyle = `rgba(200,180,255,${a})`; ctx.fillRect(s.x, s.y, s.w, s.h); ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillRect(s.x + 5, s.y, 6, s.h); break; }
@@ -712,6 +741,9 @@ export function render(c, S, scale) {
   if (S.shake > 0) { cx += Math.round((Math.random() - 0.5) * 6); cy += Math.round((Math.random() - 0.5) * 6); }
   if (!drawBackdrop(ctx, A, cx + Rm.room.x * VW, cy + Rm.room.y * VH, VW, VH, Rm.room.outside)) sky(S, A, cx + Rm.room.x * VW, cy);
   ctx.save(); ctx.translate(-cx, -cy);
+  // around the room: solid wall, so that a screen shake at a ceiling or wall never shows the sky behind it (drawn first and
+  // reaching 1 px under the room, so no seam opens at fractional screen scales)
+  { const W = Rm.W * TILE, H = Rm.H * TILE, m = 8, col = shade(A.brick, -0.35); if (!Rm.room.outside) R(-m, -m, W + 2 * m, m + 1, col); R(-m, H - 1, W + 2 * m, m + 1, col); R(-m, 0, m + 1, H, col); R(W - 1, 0, m + 1, H, col); }
   ctx.drawImage(roomLayer(Rm).cv, 0, 0);
   // seals and water
   if (S.sealed) for (let y = 0; y < Rm.H; y++) for (let x = 0; x < Rm.W; x++) if (Rm.tiles[y][x] === T.SEAL) { R(x * TILE, y * TILE, 16, 16, 'rgba(20,10,30,0.6)'); for (let k = 2; k < 16; k += 5) R(x * TILE + k, y * TILE, 2, 16, '#8a8a9a'); R(x * TILE, y * TILE + 2, 16, 2, '#6a6a7a'); }
@@ -733,7 +765,7 @@ export function render(c, S, scale) {
 }
 
 function bar(x, y, w, h, k, col, back) { R(x - 1, y - 1, w + 2, h + 2, '#000000'); R(x, y, w, h, back); R(x, y, Math.max(0, Math.round(w * k)), h, col); R(x, y, Math.max(0, Math.round(w * k)), 1, 'rgba(255,255,255,0.4)'); }
-const PORTRAIT = typeof Image !== 'undefined' ? Object.assign(new Image(), { src: 'assets/sprites/portrait.png' }) : {};
+const PORTRAIT = typeof Image !== 'undefined' ? Object.assign(new Image(), { src: PORTRAIT_SRC }) : {};
 function hud(S) {
   const p = S.p;
   // portrait frame

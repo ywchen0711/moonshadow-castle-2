@@ -6,7 +6,7 @@
 // art templates: slime imp eye spider skeleton ghost armor harpy plant golem beast bat bird angel lizard fish jelly
 //   wisp chest frog skullpile wraith demon zombie book medusa gargoyle
 // proj: magic fire ice light seed venom bone pick axe gear rock
-import { SPRITES } from './spritedata.js?v=1';
+import { SPRITES } from './spritedata.js';
 
 // archetype → [hp, atk, def, exp]
 const ARCH = { s: [13, 7, 0, 5], n: [22, 10, 1, 10], f: [18, 10, 0, 10], c: [26, 12, 1, 14], t: [46, 15, 3, 22], h: [82, 19, 6, 34] };
@@ -181,6 +181,15 @@ const SPR = {
   seraph: ['angel', [40, 1, 0.05], 0.5], darkpriest: ['skelWiz'], voidwraith: ['minion', [150, 1, 0]], chimerahound: ['hellcat'], moondemon: ['hellbeast', [-150, 1, 0.05]],
   crow: ['batL', [0, 0, -0.1], 0.5], tickimp: ['goblin', [60, 1, 0.05]], hellimp: ['goblin', [-80, 1.2, -0.05]], fireimp: ['goblin', [-60, 1.4, 0.05]], mirrorimp: ['goblin', [150, 0.4, 0.15]],
 };
+// the species that were drawing templates (some plain squares: book, medusa and gargoyle had no template at all), sprites
+// shrunk to a fractional scale (blotchy), and the stretched steel/ice golems: now open sprites or pixel art drawn for the
+// game (tools/draw_monsters.py: hd_*, each species its own palette)
+for (const k of ['tomeswarm', 'stonemedusa', 'shieldgargoyle', 'belfrygargoyle', 'redgargoyle', 'mudfrog', 'springfrog', 'sewerfrog', 'chapeljelly', 'vatjelly', 'eeljelly',
+  'sageowl', 'brassowl', 'wareagle', 'crow', 'thornplant', 'mothharpy', 'bellharpy', 'stormharpy', 'frostharpy', 'livingarmor', 'spearknight', 'axearmor', 'clocksoldier',
+  'ravenknight', 'glassarmor', 'crimsonknight', 'frozenknight', 'dancingarmor', 'eclipseknight', 'rocklizard', 'crocman', 'skyknight', 'choirangel', 'vampirebride', 'seraph',
+  'cryptbat', 'cogbat', 'minebat', 'bloodbat', 'curtainbat', 'moledemon', 'magmagolem', 'pendulumgolem', 'yeti']) SPR[k] = ['hd_' + k];
+SPR.skullcrawler = ['hd_skullcrawler']; SPR.bonepillar = ['hd_bonepillar'];   // (the bone pillar was a fire skull the size of a boss)
+SPR.eelman = ['frogmanEB', [60, 1, 0.02]]; SPR.merman = ['frogmanEB', [105, 1.1, 0.06]];   // Emcee Flesher's bestiary frogman (Redshrike, Evert, Puffalotti)
 const BOXF = { float: [0.55, 0.7], ground: [0.5, 0.88] };   // the hitbox as a share of the sprite's body
 for (const [id, [spr, tint, sc = 1]] of Object.entries(SPR)) {
   const E = ENEMIES2[id], S = SPRITES[spr]; if (!E || !S) throw new Error('sprite for ' + id);
@@ -234,6 +243,14 @@ const BSPR = {
   behemoth: ['hellhound', [10, 0.3, 0.15], 2], abbess: ['ghostH', [-30, 0.9, 0.05], 2], crystalwitch: ['angel', [-170, 0.8, 0.1]], countess: ['angel', [-40, 1.3, -0.05]],
   hourkeeper: ['mage2', [30, 1, 0.05]], thousandfaces: ['andromalius'], crocking: ['gnu', [60, 0.6, 0]], colossus: ['steelGolem', [40, 1.5, 0.08], 3], diva: ['wizard', [120, 1, 0.05]],
 };
+// the bosses that were drawing templates: open sprites (at whole-pixel scales) or pixel art drawn for the game
+Object.assign(BSPR, {
+  ossuaryking: ['lpcGolemBone', null, 2], thornqueen: ['hd_thornqueen', null, 3], bladearmor: ['heroKnight2', [-50, 0.22, 0.06], 2], bellgargoyle: ['hd_bellgargoyle', null, 3],
+  griffin: ['hd_griffin', null, 2], mirrorshade: ['heroKnight', [200, 1.5, 0.25], 2], irontitan: ['hd_magmagolem', null, 2], siren: ['andromalius', [-110, 1.2, 0.05]],
+  codex: ['hd_codex', null, 2], gatewarden: ['lpcGolemStone', null, 2], colossus: ['hd_colossus', null, 3],
+  // bosses that were no bigger than the larger monsters: at 2x (3x for the low, wide behemoth)
+  magus: ['wizard', null, 2], diva: ['wizard', [120, 1, 0.05], 2], behemoth: ['hellhound', [10, 0.3, 0.15], 3], blighttreant: ['treant', [-50, 0.8, -0.08], 2], scorpionking: ['lpcSpiderCrystal', null, 3], leviathan: ['redDragon', [200, 0.9, 0]],
+});
 for (const [id, [spr, tint, sc = 1]] of Object.entries(BSPR)) {
   const B = BOSSES2[id], S = SPRITES[spr]; if (!B || !S) throw new Error('sprite for boss ' + id);
   B.spr = [spr, tint || null, sc];

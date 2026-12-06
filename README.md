@@ -33,7 +33,7 @@ Everything you meet is new:
   - Chalice of Mist (mist form, passes iron bars);
   - Mermaid Scale (swim in deep water);
   - Eye of the Eclipse (opens the Reversed Castle).
-- **109 monster species and 30 bosses**, each boss with its own entrance line and attack pattern. 75 species and 18 bosses are drawn from open pixel-art packs, with recoloured variants; the others use the engine's drawn templates.
+- **109 monster species and 30 bosses**, each boss with its own entrance line and attack pattern. Every monster and boss is an animated sprite. Most come from open pixel-art packs with recoloured variants. The rest are pixel art drawn for the game (`tools/draw_monsters.py`, CC0, each species its own palette): the armours, gargoyles, harpies, owls, frogs, jellies and bats, and bosses such as the Forbidden Codex and the Storm Griffin. All are drawn at whole-pixel scales, and bosses time their attack frames so the wind-up is the warning.
 - **134 uniques and 8 sets.** Every species' elite form drops a unique of its own.
 - **The look.** Rowan's HUD portrait is Charles Gabriel's young warrior with his hair recoloured silver (`tools/build_portrait_cg.py`).
   - **Hero:** an animated, white-haired, red-cloaked swordsman.
@@ -81,6 +81,20 @@ The first game's engine is the base. The sequel changes:
 - the hero's hitbox (38 px, for the new sprite);
 - side doors with iron bars or deep water, which now work;
 - flying spellcasters, which drift close after casting.
+
+### Art, caching and checks
+
+```
+python tools/draw_monsters.py && python tools/build_sprites.py   # hand-drawn sheets, then every sprite sheet (+ js/spritedata.js)
+node tools/stamp.mjs                                             # before every commit: content-hash versions (npm test checks)
+node tools/ingameshots.mjs <tag>      # every monster, boss, summon and projectile as the game draws it, at 1x in a real room
+node tools/rendercheck.mjs            # every room, both castles, desktop and phone: no sky past a ceiling/wall when shaking, canvas state, room cache
+node tools/stalecache.mjs <old-rev> [.] | --live <url>           # an update on a warm browser cache
+```
+
+- `stamp.mjs` versions every module and the stylesheet by content hash through an import map. Each sprite sheet's URL carries its hash. A returning player can never mix new code with old cached sheets.
+- The game waits for the sheets before play starts. A sheet that fails is retried once, then reported in the console.
+- `tools/test.mjs` also checks that every monster (elites too) spawns in open space in every room it lives in, that no ground monster ends up in a wall or out of its room, and that regular monsters look smaller than bosses.
 
 ## Credits
 

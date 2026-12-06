@@ -1,15 +1,18 @@
 // Sprite sheets from the art packs (built by tools/build_sprites.py into assets/sprites and js/spritedata.js):
 // loading, animation frames, flipping, and recoloured copies for monsters that share a sprite.
-import { SPRITES } from './spritedata.js?v=1';
+import { SPRITES } from './spritedata.js';
 
 const imgs = {};
 const sheetCache = new Map();
 export const hasSprite = (key) => !!(key && imgs[key]);
+// every sheet once; a sheet that fails is tried again once, then reported (its monster falls back to its drawing template)
+let loading = null;
 export function loadSprites() {
   if (typeof Image === 'undefined') return Promise.resolve();
-  return Promise.all(Object.entries(SPRITES).map(([k, s]) => new Promise((res) => {
-    const im = new Image(); im.onload = () => { imgs[k] = im; res(); }; im.onerror = () => res(); im.src = s.src;
-  })));
+  return loading || (loading = Promise.all(Object.entries(SPRITES).map(([k, s]) => new Promise((res) => {
+    const get = (src, again) => { const im = new Image(); im.onload = () => { imgs[k] = im; res(); }; im.onerror = () => { if (again) get(src + (src.includes('?') ? '&' : '?') + 'retry=' + Date.now(), false); else { console.error('sprite sheet failed to load:', s.src); res(); } }; im.src = src; };
+    get(s.src, true);
+  }))));
 }
 // the animation to use: the wanted one, or the closest the sheet has
 const FALLBACK = { walk: ['run', 'idle'], run: ['walk', 'idle'], attack: ['idle', 'walk'], hurt: ['idle', 'walk'], jump: ['run', 'idle'], idle: ['walk', 'run'] };

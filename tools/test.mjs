@@ -1,9 +1,10 @@
 // Headless tests of the real game logic: physics against the reachability assumptions, gates, combat, items, saves.
-import { TILE, CW, CH, ROOMS, ROOM, ITEMS, BOSSES, ENEMIES, AREAS, FINAL_ROOM } from '../js/data.js?v=2';
-import { T } from '../js/world.js?v=3';
-import * as G from '../js/game.js?v=6';
-import * as I from '../js/items.js?v=3';
-import { DROPS } from '../js/drops.js?v=1';
+import { TILE, CW, CH, ROOMS, ROOM, ITEMS, BOSSES, ENEMIES, AREAS, FINAL_ROOM } from '../js/data.js';
+import { T } from '../js/world.js';
+import { SPRITES } from '../js/spritedata.js';
+import * as G from '../js/game.js';
+import * as I from '../js/items.js';
+import { DROPS } from '../js/drops.js';
 
 let fail = 0;
 const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
@@ -236,5 +237,38 @@ for (const kind of Object.keys(BOSSES)) {
   ok(elites > 10 && elites < 70, `elites appear now and then (${elites} of 300 visits)`);
 }
 console.log('explored after a short walk:', G.explored(G.newState(1)) + '%');
+// monster hitboxes fit where they live: in every room with monsters (both castles, a few visits each, elites included),
+// no monster starts inside a wall, floor or ceiling or outside its room, and after 2 seconds of moving no ground monster is
+// inside one and no flyer has left the room (flyers pass through walls by design: bats, books, medusa heads, gargoyles)
+{
+  const solidAt = (S, e) => {
+    if (e.st === 'under' || e.st === 'hang') return false;
+    const x0 = Math.floor((e.x + 1) / TILE), x1 = Math.floor((e.x + e.w - 2) / TILE), y0 = Math.floor((e.y + 1) / TILE), y1 = Math.floor((e.y + e.h - 2) / TILE);
+    for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) { const t = G.tileAt(S, tx, ty); if (t === T.SOLID || t === T.BREAK) return true; }
+    return false;
+  };
+  const outside = (S, e) => e.x < -2 || e.x + e.w > S.R.W * TILE + 2 || e.y + e.h < 0 || e.y > S.R.H * TILE;
+  let n = 0, elites = 0; const badStart = new Set(), badEnd = new Set();
+  for (const r of ROOMS) {
+    if (r.boss || r.special) continue;
+    for (let v = 0; v < 2; v++) {
+      const S = G.newState(900 + v * 7 + r.x * 3 + r.y);
+      G.loadRoom(S, r.id, null);
+      if (!S.ents.length) continue;
+      if (v === 1) for (const e of S.ents) if (!e.boss) G.promote(S, e, 'elite');   // the elite size too
+      for (const e of S.ents) { n++; if (e.tier === 'elite') elites++; if (solidAt(S, e) || outside(S, e)) badStart.add(`${r.id}:${e.kind}${e.tier === 'elite' ? '*' : ''}`); }
+      run(S, 2, (S2) => { S2.p.inv = 9; S2.p.hp = S2.p.mhp; return {}; });
+      for (const e of S.ents) if (!e.dead && ((!e.fly && solidAt(S, e)) || outside(S, e))) badEnd.add(`${r.id}:${e.kind}${e.tier === 'elite' ? '*' : ''}`);
+    }
+  }
+  ok(badStart.size === 0, `every monster spawns in open space (${n} spawns, ${elites} as elites)${badStart.size ? ': ' + [...badStart].slice(0, 12).join(' ') : ''}`);
+  ok(badEnd.size === 0, `no monster ends up inside a wall or outside its room after 2 s${badEnd.size ? ': ' + [...badEnd].slice(0, 12).join(' ') : ''}`);
+  // and they look smaller than the bosses: every monster's sprite as drawn covers less than the smallest boss's (elites,
+  // 25% bigger and marked red, may come close) (by area: bosses come tall, like the wizards, and wide, like the griffin)
+  const drawn = (b) => { const S0 = b.spr && SPRITES[b.spr[0]]; return S0 ? S0.body[0] * S0.body[1] * (b.spr[2] || 1) ** 2 : b.w * b.h; };
+  const mons = Object.keys(ENEMIES).filter((k) => !BOSSES[k]);
+  const bigM = mons.reduce((a, k) => (drawn(ENEMIES[k]) > drawn(ENEMIES[a]) ? k : a)), smallB = Object.keys(BOSSES).reduce((a, k) => (drawn(BOSSES[k]) < drawn(BOSSES[a]) ? k : a));
+  ok(drawn(ENEMIES[bigM]) < drawn(BOSSES[smallB]), `regular monsters look smaller than bosses (largest ${bigM} ${Math.round(drawn(ENEMIES[bigM]))} px² < smallest boss ${smallB} ${drawn(BOSSES[smallB])} px²)`);
+}
 console.log(fail ? `${fail} FAILED` : 'all passed');
 process.exit(fail ? 1 : 0);

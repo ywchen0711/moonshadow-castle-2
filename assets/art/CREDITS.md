@@ -15,9 +15,17 @@ CC0 packs need no credit but are credited anyway; **CC-BY / OGA-BY packs must ke
 - **darkage-stained-glass** by DarkAgeGames - CC-BY 3.0 - <https://opengameart.org/content/10-pixel-art-stained-glass-windows>
 - **indiesquid-full-moon** by IndieSquid - CC-BY 3.0 - <https://opengameart.org/content/dark-night-full-moon-background>
 
+- **redshrike-lpc-golem**: [LPC] Golem by Stephen "Redshrike" Challener, submitted by William.Thompsonj - CC-BY 3.0 (also CC-BY 4.0, OGA-BY 3.0, GPL) - <https://opengameart.org/content/lpc-golem> (the Ossuary King in bone, the Gate Warden in stone; recoloured at build time)
+- **redshrike-lpc-spider**: [LPC] Spider by Stephen "Redshrike" Challener (graphic artist) and William.Thompsonj (contributor) - CC-BY 3.0 - <https://opengameart.org/content/lpc-spider> (the Crystal Scorpion, recoloured)
+- **reemax-treant**: Treant Monster, "Treant made by Tuomo Untinen" - CC-BY 3.0 - <https://opengameart.org/content/treant-monster> (the Blight Treant)
+- **zapaper-red-dragon**: Red Dragon by ZaPaper (commissioned by Buko Studios) - CC-BY 3.0 - <https://opengameart.org/content/red-dragon> (Leviathan, recoloured sea blue)
+- **emceeflesher-bestiary**: Dark Fantasy Platformer Bestiary by Emcee Flesher, its frogman from LPC Frogman by Redshrike, Evert and Puffalotti - CC-BY 4.0 - <https://opengameart.org/content/dark-fantasy-platformer-bestiary> (eel men and mermen)
+
 Licence texts: CC-BY 3.0 <https://creativecommons.org/licenses/by/3.0/>, OGA-BY 3.0 <https://static.opengameart.org/OGA-BY-3.0.txt>.
 
 ## CC0 / public domain (credit appreciated, not required)
+
+- **handdrawn**: pixel art drawn for this game and for Moonshadow Castle by `tools/draw_monsters.py` (CC0): the 34 species that used drawing templates (living armour and nine other armours, the gargoyles, harpies, owls, a crow and an eagle, frogs, jellies, the flying tome, the thorn flower, lizards, the stone medusa, the sky knight), the five bats and three angels that were shrunk sprites, the mole demon, the magma, pendulum and yeti golems, the skull crawler and bone pillar, and the bosses: the Thorn Queen, the Bell Gargoyle, the Storm Griffin, the Iron Titan, the Forbidden Codex and the Clockwork Colossus. The open packs here were the style reference only.
 
 - **gothicvania-cemetery** by Luis Zuno (ansimuz) - CC0 - <https://opengameart.org/content/gothicvania-cemetery-pack>
 - **gothicvania-church** by Luis Zuno (ansimuz) - CC0 - <https://opengameart.org/content/gothicvania-church-pack>

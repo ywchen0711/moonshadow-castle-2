@@ -7,7 +7,7 @@ between the feet, in cell pixels) so that every animation stands on the same spo
 
     python tools/build_sprites.py
 """
-import json, os, statistics
+import colorsys, hashlib, json, os, statistics
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,8 +15,8 @@ ART = os.path.join(ROOT, 'assets', 'art')
 OUT = os.path.join(ROOT, 'assets', 'sprites')
 
 # an animation: (file, frame_w, frame_h, row, first, count, fps[, loop])  — row/first index frames in the source sheet
-def A(file, fw, fh, n, fps=10, row=0, first=0, loop=True, upright=0):
-    return dict(file=file, fw=fw, fh=fh, row=row, first=first, n=n, fps=fps, loop=loop, upright=upright)
+def A(file, fw, fh, n, fps=10, row=0, first=0, loop=True, upright=0, hit=None):
+    return dict(file=file, fw=fw, fh=fh, row=row, first=first, n=n, fps=fps, loop=loop, upright=upright, hit=hit)
 
 LM = 'luizmelo-monsters-creatures-fantasy'
 LM2 = 'luizmelo-monsters-creatures-fantasy-2'
@@ -78,6 +78,88 @@ SPRITES = {
     'gnu': dict(anims={'idle': A(f'{AN}/gnu-120x100.png', 120, 100, 5, 8), 'walk': A(f'{AN}/gnu-120x100.png', 120, 100, 5, 10, row=1), 'attack': A(f'{AN}/gnu-120x100.png', 120, 100, 5, 10, row=2, loop=False)}),
 }
 
+# ---- added with the monster and boss art upgrade (also in Moonshadow Castle): packs from OpenGameArt, recoloured at
+# build time where a hue shift cannot do it (grey stone and steel)
+BONE = ['#1a120c', '#4a3c2c', '#8a7a5c', '#cfc2a0', '#f6efdc']
+def R(op, h=None, s=0.0, l=None): return dict(op=op, h=h, s=s, l=l)
+SPRITES.update({
+    'lpcGolemBone': dict(col=[R(('ramp', BONE, 1.0))], anims={
+        'walk': A('redshrike-lpc-golem/golem-walk.png', 64, 64, 7, 7, row=3),
+        'attack': A('redshrike-lpc-golem/golem-atk.png', 64, 96, 7, 8, row=3, loop=False, hit=4),
+        'death': A('redshrike-lpc-golem/golem-die.png', 64, 64, 7, 8, row=0, loop=False)}),
+    'lpcGolemStone': dict(col=[R(('ramp', ['#121216', '#36363e', '#626270', '#9c9caa', '#d8d8e2'], 1.0))], anims={
+        'walk': A('redshrike-lpc-golem/golem-walk.png', 64, 64, 7, 7, row=3),
+        'attack': A('redshrike-lpc-golem/golem-atk.png', 64, 96, 7, 9, row=3, loop=False, hit=4),
+        'death': A('redshrike-lpc-golem/golem-die.png', 64, 64, 7, 8, row=0, loop=False)}),
+    'lpcSpiderCrystal': dict(col=[R(('hue', 196, 0.9, 0.08), h=(330, 25), s=0.2), R(('hue', 180, 0.5, 0.2), h=(30, 80), s=0.2)], anims={
+        'idle': A('redshrike-lpc-spider/spider04.png', 64, 64, 1, 4, row=3),
+        'walk': A('redshrike-lpc-spider/spider04.png', 64, 64, 5, 12, row=3, first=5),
+        'attack': A('redshrike-lpc-spider/spider04.png', 64, 64, 4, 9, row=3, first=1, loop=False, hit=3),
+        'hurt': A('redshrike-lpc-spider/spider04.png', 64, 64, 1, 8, row=3, first=1, loop=False)}),
+    'treant': dict(anims={
+        'walk': A('reemax-treant/treant.png', 32, 64, 3, 5, row=0),
+        'attack': A('reemax-treant/treant.png', 32, 64, 3, 6, row=0, first=6, loop=False, hit=2)}),
+    'redDragon': dict(float=True, anims={
+        'idle': A('zapaper-red-dragon/reddragonfly.png', 205, 161, 4, 9, row=0),
+        'attack': A('zapaper-red-dragon/reddragonfly.png', 205, 161, 4, 8, row=3, loop=False, hit=1),
+        'hurt': A('zapaper-red-dragon/reddragonfly.png', 205, 161, 3, 10, row=2, first=1, loop=False)}),
+    'frogmanEB': dict(anims={
+        'walk': A('emceeflesher-bestiary/frogman.png', 80, 40, 6, 10, row=0), 'attack': A('emceeflesher-bestiary/frogman.png', 80, 40, 4, 10, row=1, loop=False, hit=2)}),
+    'heroKnight': dict(anims={
+        'idle': A('luizmelo-hero-knight/idle.png', 180, 180, 11, 10), 'walk': A('luizmelo-hero-knight/run.png', 180, 180, 8, 14),
+        'attack': A('luizmelo-hero-knight/attack1.png', 180, 180, 7, 16, loop=False, hit=4), 'hurt': A('luizmelo-hero-knight/take-hit.png', 180, 180, 4, 12, loop=False)}),
+    'heroKnight2': dict(anims={
+        'idle': A('luizmelo-hero-knight-2/idle.png', 140, 140, 11, 10), 'walk': A('luizmelo-hero-knight-2/run.png', 140, 140, 8, 12),
+        'attack': A('luizmelo-hero-knight-2/attack.png', 140, 140, 6, 12, loop=False, hit=3), 'hurt': A('luizmelo-hero-knight-2/take-hit.png', 140, 140, 4, 12, loop=False)}),
+})
+# ---- the hand-drawn monsters and bosses (tools/draw_monsters.py -> assets/art/handdrawn): key hd_<name>
+import draw_monsters as DM
+HD_FLY = {'shieldgargoyle', 'belfrygargoyle', 'redgargoyle', 'bellgargoyle', 'mothharpy', 'bellharpy', 'stormharpy', 'frostharpy', 'sageowl', 'brassowl', 'crow', 'wareagle',
+          'chapeljelly', 'vatjelly', 'eeljelly', 'tomeswarm', 'stonemedusa', 'skyknight', 'choirangel', 'vampirebride', 'seraph', 'cryptbat', 'cogbat', 'minebat', 'bloodbat', 'curtainbat', 'codex', 'griffin'}
+HD_HIT = {'attack': 2}
+for name, (w, h, mats, anims, fn) in DM.SHEETS.items():
+    A_ = {}
+    for r, (an, n) in enumerate(anims.items()):
+        fps = {'idle': 7, 'walk': 9, 'attack': 9, 'closed': 2, 'jump': 1, 'hang': 1}.get(an, 8)
+        if an == 'idle' and ('bat' in name or 'owl' in name or name in ('crow', 'wareagle', 'tomeswarm') or 'gargoyle' in name or 'harpy' in name): fps *= 2
+        A_[an] = A(f'handdrawn/{name}.png', w, h, n, fps, row=r, loop=an not in ('attack', 'jump', 'hang'), hit=(1 if n <= 2 else 2) if an == 'attack' else None)
+    SPRITES['hd_' + name] = dict(float=name in HD_FLY, anims=A_)
+
+def hx(c):
+    c = c.lstrip('#'); return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
+def ramp_at(cols, t):
+    t = max(0.0, min(1.0, t)) * (len(cols) - 1); i = min(int(t), len(cols) - 2); f = t - i
+    a, b = cols[i], cols[i + 1]
+    return tuple(a[k] + (b[k] - a[k]) * f for k in range(3))
+def in_hue(h, rng):
+    lo, hi = rng
+    return lo <= h <= hi if lo <= hi else (h >= lo or h <= hi)
+def recolour(img, rules):
+    """build-time palette rules: the first rule whose hue/saturation/lightness test matches a pixel recolours it"""
+    if not rules: return img
+    rules = [dict(r, op=('ramp', [hx(c) for c in r['op'][1]], r['op'][2]) if r['op'][0] == 'ramp' else r['op']) for r in rules]
+    px = img.load(); cache = {}
+    for y in range(img.height):
+        for x in range(img.width):
+            p_ = px[x, y]
+            if p_[3] == 0: continue
+            key = p_[:3]
+            if key not in cache:
+                r, g, b = (v / 255 for v in key); hh, ll, ss = colorsys.rgb_to_hls(r, g, b); deg = hh * 360; out = key
+                for rule in rules:
+                    if rule['h'] is not None and (ss < 0.08 or not in_hue(deg, rule['h'])): continue
+                    if ss < rule['s']: continue
+                    if rule['l'] is not None and not (rule['l'][0] <= ll <= rule['l'][1]): continue
+                    op = rule['op']
+                    if op[0] == 'hue': nr, ng, nb = colorsys.hls_to_rgb((op[1] % 360) / 360, max(0, min(1, ll + op[3])), max(0, min(1, ss * op[2])))
+                    else:
+                        lum = 0.3 * r + 0.59 * g + 0.11 * b; cr, cg, cb = ramp_at(op[1], lum * 1.15); k = op[2]
+                        nr, ng, nb = r + (cr - r) * k, g + (cg - g) * k, b + (cb - b) * k
+                    out = (round(nr * 255), round(ng * 255), round(nb * 255)); break
+                cache[key] = out
+            q = cache[key]; px[x, y] = (q[0], q[1], q[2], p_[3])
+    return img
+
 # sprites drawn facing left in their packs (the game flips them to face right by default)
 FACE_LEFT = {'skelC', 'skelC2', 'ghostC', 'ghostH', 'hellcat', 'ghoulFire', 'skelWiz', 'swampThing', 'hellhound', 'wispGhost', 'nightmare', 'creepyGhost', 'iceGolem'}
 
@@ -126,7 +208,7 @@ def straighten(f, k):
             po[x, scarf + j] = (int(c[0] * 0.75), int(c[1] * 0.66), int(c[2] * 0.66), 255) if skin else c
     return out
 
-def frames_of(a):
+def frames_of(a, col=None):
     im = Image.open(os.path.join(ART, a['file'])).convert('RGBA')
     cols = im.width // a['fw']
     out = []
@@ -134,7 +216,7 @@ def frames_of(a):
         idx = a['row'] * cols + k
         cx, cy = (idx % cols) * a['fw'], (idx // cols) * a['fh']
         f = im.crop((cx, cy, cx + a['fw'], cy + a['fh']))
-        if f.getbbox(): out.append(straighten(f, a.get('upright', 0)))
+        if f.getbbox(): out.append(recolour(straighten(f, a.get('upright', 0)), col))
     return out
 
 def leg_center(f):
@@ -151,7 +233,7 @@ def build():
     for key, S in SPRITES.items():
         rows, meta = [], {}
         for name, a in S['anims'].items():
-            fr = frames_of(a)
+            fr = frames_of(a, S.get('col'))
             if not fr: raise SystemExit(f'{key}.{name}: no frames in {a["file"]}')
             boxes = [f.getbbox() for f in fr]
             x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
@@ -162,6 +244,7 @@ def build():
             ay = (y1 - y0) if S.get('float') else [b[3] - y0 for b in boxes]
             rows.append((name, cells, a))
             meta[name] = dict(w=x1 - x0, h=y1 - y0, n=len(cells), fps=a['fps'], loop=a['loop'], ax=round(ax, 1), ay=ay)
+            if a.get('hit') is not None: meta[name]['hit'] = a['hit']
         W = max(len(c) * c[0].width for _, c, _ in rows)
         H = sum(c[0].height for _, c, _ in rows)
         sheet = Image.new('RGBA', (W, H)); y = 0
@@ -171,12 +254,14 @@ def build():
         sheet.save(os.path.join(OUT, key + '.png'), optimize=True)
         # the size of the body: the idle (or first) animation's cell, trimmed of attack reach
         first = meta.get('idle') or meta.get('walk') or next(iter(meta.values()))
-        data[key] = dict(src=f'assets/sprites/{key}.png', float=bool(S.get('float')), left=key in FACE_LEFT, body=[first['w'], first['h']], anims=meta)
+        h_ = hashlib.sha1(open(os.path.join(OUT, key + '.png'), 'rb').read()).hexdigest()[:10]   # the URL changes with the art: never a stale cached sheet
+        data[key] = dict(src=f'assets/sprites/{key}.png?h={h_}', float=bool(S.get('float')), left=key in FACE_LEFT, body=[first['w'], first['h']], anims=meta)
         print(f'{key:12s} {W}x{H}  ' + ' '.join(f'{n}:{m["n"]}' for n, m in meta.items()))
     js = ('// Built by tools/build_sprites.py from the art packs in assets/art (see assets/art/CREDITS.md). Do not edit.\n'
           '// Per sprite: its sheet, whether it flies, whether it faces left in the sheet, its body size, and per animation the row (y), cell size (w, h), frame\n'
           '// count, speed, whether it loops, and the anchor between the feet (ax, and ay: one number, or one per frame).\n'
-          'export const SPRITES = ' + json.dumps(data, separators=(',', ':')) + ';\n')
+          'export const SPRITES = ' + json.dumps(data, separators=(',', ':')) + ';\n'
+          + "export const PORTRAIT_SRC = 'assets/sprites/portrait.png?h=" + hashlib.sha1(open(os.path.join(OUT, 'portrait.png'), 'rb').read()).hexdigest()[:10] + "';   // made by tools/build_portrait_cg.py\n")
     open(os.path.join(ROOT, 'js', 'spritedata.js'), 'w', encoding='utf-8').write(js)
     print('sprites:', len(data), ' total bytes:', sum(os.path.getsize(os.path.join(OUT, k + '.png')) for k in data))
 

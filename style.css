@@ -139,3 +139,5 @@ button { font: inherit; cursor: pointer; }
 #cred h3 { margin: 10px 0 4px; color: #e8d090; }
 .credrow { margin: 3px 0; font-size: 13px; line-height: 1.35; }
 .credrow a { color: #c8b8ff; }
+
+body.artwait #title .tmenu button { cursor: progress; opacity: .7; }
