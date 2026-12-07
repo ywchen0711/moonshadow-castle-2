@@ -158,48 +158,37 @@ export const ENEMIES2 = {
   moondemon: M('月之魔', 'Moon Demon', 'charger', 'demon', ['#1a1a3a', '#c8b8ff'], 'h'),
 };
 
-// ---- sprites from the art packs: [sprite, recolour (hue°, saturation ×, lightness +) or null, scale]
-// The hitbox follows the sprite's body; species without a sprite keep their drawing template.
-const SPR = {
-  ghoul: ['swampThing', [-60, 0.4, -0.05]], willowisp: ['wispGhost', [-110, 1, 0.05]], bonesoldier: ['skelC'], moatslime: ['slimeL', [60, 0.7, -0.05]],
-  skullcrawler: ['fireSkull', [180, 0.2, 0.1]], bonearcher: ['skelC2'], cryptbat: ['batL', [-80, 1, 0], 0.5], cryptwraith: ['banshee'], corpsespider: ['spiderS'], graverpriest: ['disciple', [-90, 0.8, 0]],
-  drownednun: ['ghostC', [-20, 0.9, 0.05]], choirangel: ['angel', [0, 0.6, 0.08], 0.5],
-  inkslime: ['slimeL', [120, 0.3, -0.25]], astraleye: ['flyeye', [250, 1.2, 0]], scribe: ['skelWiz', [-30, 0.9, 0]], shelfmimic: ['mimic'],
-  mossslime: ['slimeL'], rosewisp: ['wispGhost'], mandrake: ['mushroom'], hedgewolf: ['wolf', [90, 1.6, -0.25]],
-  warhound: ['hellhound', [30, 0.5, 0.05]], arbalester: ['skelL'],
-  cogbat: ['batL', [40, 1.1, 0.12], 0.5], pendulumgolem: ['steelGolem', [40, 1.5, 0.05], 2],
-  homunculus: ['goblin', [-90, 0.5, 0.1]], acidslime: ['slimeL', [20, 1.4, 0.1]], brain: ['flyeye', [-20, 0.8, 0.15]], stitchhound: ['hellhound', [10, 0.3, 0.15]], alchemistghost: ['ghostH', [-80, 1, 0]],
-  minerskeleton: ['skelL', [20, 0.6, 0.05]], cavespider: ['spiderS', [-30, 1.2, -0.05]], crystalgolem: ['iceGolem'], minebat: ['batL', [30, 0.6, 0.05], 0.5], moledemon: ['hellbeast', [30, 0.4, -0.05], 0.8],
-  chimewraith: ['banshee', [180, 0.8, 0.1]], windwisp: ['wispGhost', [160, 0.8, 0.05]], crossbowskeleton: ['skelC2', [-140, 0.8, 0]],
-  mirrorghost: ['ghostH', [0, 0.3, 0.2]], shardeye: ['flyeye', [190, 1, 0.05]], phantomlady: ['ghostC', [100, 1, 0.1]],
-  bloodbat: ['batL', null, 0.5], vampirebride: ['angel', [-30, 1.2, -0.05], 0.5], bloodslime: ['slimeL', [-110, 1.4, -0.05]],
-  frostwolf: ['wolf'], icewisp: ['wispGhost', [-140, 0.9, 0.1]], snowslime: ['slimeL', [100, 0.15, 0.3]], yeti: ['iceGolem', [0, 0.2, 0.2]],
-  magmagolem: ['steelGolem', [10, 2, -0.02], 2], emberslime: ['slimeL', [-80, 1.5, 0.05]], furnacedemon: ['hellbeast'], slaglizard: ['fireworm'], chainskeleton: ['skelC', [0, 0.2, 0.08]],
-  puppet: ['skelC2', [60, 1, 0.1]], operaghost: ['creepyGhost', [0, 0, 0.35]], maskeye: ['flyeye', [40, 1, 0.1]], stagedemon: ['hellbeast', [-80, 1, 0]], curtainbat: ['batL', [-20, 1.2, 0], 0.5],
-  drownedghoul: ['swampThing', [140, 0.6, -0.05]], waterwisp: ['wispGhost', [-170, 1, 0]],
-  wraithlord: ['banshee', [60, 1.3, 0.05]], demonknight: ['hellbeast', [-10, 0.8, -0.12]], bonepillar: ['fireSkull'], voideye: ['flyeye', [280, 1, -0.15]], hellhound: ['hellhound'], shade: ['creepyGhost'],
-  seraph: ['angel', [40, 1, 0.05], 0.5], darkpriest: ['skelWiz'], voidwraith: ['minion', [150, 1, 0]], chimerahound: ['hellcat'], moondemon: ['hellbeast', [-150, 1, 0.05]],
-  crow: ['batL', [0, 0, -0.1], 0.5], tickimp: ['goblin', [60, 1, 0.05]], hellimp: ['goblin', [-80, 1.2, -0.05]], fireimp: ['goblin', [-60, 1.4, 0.05]], mirrorimp: ['goblin', [150, 0.4, 0.15]],
-};
-// the species that were drawing templates (some plain squares: book, medusa and gargoyle had no template at all), sprites
-// shrunk to a fractional scale (blotchy), and the stretched steel/ice golems: now open sprites or pixel art drawn for the
-// game (tools/draw_monsters.py: hd_*, each species its own palette)
-for (const k of ['tomeswarm', 'stonemedusa', 'shieldgargoyle', 'belfrygargoyle', 'redgargoyle', 'mudfrog', 'springfrog', 'sewerfrog', 'chapeljelly', 'vatjelly', 'eeljelly',
-  'sageowl', 'brassowl', 'wareagle', 'crow', 'thornplant', 'mothharpy', 'bellharpy', 'stormharpy', 'frostharpy', 'livingarmor', 'spearknight', 'axearmor', 'clocksoldier',
-  'ravenknight', 'glassarmor', 'crimsonknight', 'frozenknight', 'dancingarmor', 'eclipseknight', 'rocklizard', 'crocman', 'skyknight', 'choirangel', 'vampirebride', 'seraph',
-  'cryptbat', 'cogbat', 'minebat', 'bloodbat', 'curtainbat', 'moledemon', 'magmagolem', 'pendulumgolem', 'yeti']) SPR[k] = ['hd_' + k];
-// the armoured knights: Master484's Knight of Finlandia, a palette each (the axe armour holds and throws an axe); the
-// gargoyles: Redshrike's bat-winged creature in stone
-Object.assign(SPR, { axearmor: ['kofAxe'], livingarmor: ['kofLiving'], ravenknight: ['kofRaven'], dancingarmor: ['kofDancing'], eclipseknight: ['kofEclipse'], spearknight: ['kofSpear'],
-  crimsonknight: ['kofCrimson'], frozenknight: ['kofFrozen'], glassarmor: ['kofGlass'], clocksoldier: ['kofClock'], shieldgargoyle: ['gargStone'], belfrygargoyle: ['gargSlate'], redgargoyle: ['gargRed'] });
-SPR.skullcrawler = ['hd_skullcrawler']; SPR.bonepillar = ['hd_bonepillar'];   // (the bone pillar was a fire skull the size of a boss)
-SPR.eelman = ['frogmanEB', [60, 1, 0.02]]; SPR.merman = ['frogmanEB', [105, 1.1, 0.06]];   // Emcee Flesher's bestiary frogman (Redshrike, Evert, Puffalotti)
+// ---- sprites: every species draws its own PixelLab sheet, pl_<id> (tools/pixellab -> tools/build_sprites.py), at 1x,
+// facing right, no recolour. The hitboxes [w, h] are the ones the old art-pack sprites gave (their body x 0.5 x 0.88 on
+// the ground, 0.55 x 0.7 in the air), kept as numbers so the new art changes nothing in play; except where the new art
+// stands more than twice as tall as that box (a slime that was a flat puddle is now a tall blob): there the box follows
+// the new art by the same rule, so nothing you can see is out of reach of the sword.
 const BOXF = { float: [0.55, 0.7], ground: [0.5, 0.88] };   // the hitbox as a share of the sprite's body
-for (const [id, [spr, tint, sc = 1]] of Object.entries(SPR)) {
-  const E = ENEMIES2[id], S = SPRITES[spr]; if (!E || !S) throw new Error('sprite for ' + id);
-  const [fw, fh] = BOXF[S.float ? 'float' : 'ground'];
-  E.spr = [spr, tint || null, sc];
-  E.w = Math.max(10, Math.round(S.body[0] * sc * fw)); E.h = Math.max(10, Math.round(S.body[1] * sc * fh));
+const HITBOX = {
+  crow: [15, 11], ghoul: [12, 33], willowisp: [15, 25], bonesoldier: [16, 40], moatslime: [22, 18], skullcrawler: [10, 30], bonearcher: [16, 40],
+  cryptbat: [15, 10], cryptwraith: [15, 33], corpsespider: [15, 17], graverpriest: [17, 43], drownednun: [16, 34], choirangel: [14, 20],
+  mudfrog: [10, 18], eelman: [17, 31], chapeljelly: [10, 18], tomeswarm: [14, 14], inkslime: [22, 18], astraleye: [23, 23], scribe: [18, 37],
+  sageowl: [17, 16], shelfmimic: [22, 26], thornplant: [13, 27], mothharpy: [19, 20], mossslime: [22, 18], rosewisp: [15, 25], mandrake: [12, 33],
+  hedgewolf: [23, 18], livingarmor: [18, 40], spearknight: [18, 40], axearmor: [20, 44], shieldgargoyle: [28, 28], warhound: [21, 21],
+  arbalester: [23, 45], clocksoldier: [18, 40], cogbat: [15, 10], brassowl: [17, 16], springfrog: [10, 18], tickimp: [17, 32],
+  pendulumgolem: [16, 34], homunculus: [17, 32], acidslime: [22, 18], brain: [23, 23], stitchhound: [21, 21], vatjelly: [10, 18],
+  alchemistghost: [19, 41], minerskeleton: [23, 45], cavespider: [15, 17], crystalgolem: [18, 40], rocklizard: [15, 30], minebat: [15, 10],
+  moledemon: [13, 32], belfrygargoyle: [28, 28], bellharpy: [19, 20], ravenknight: [18, 40], chimewraith: [15, 33], stonemedusa: [14, 15],
+  stormharpy: [19, 20], skyknight: [14, 20], windwisp: [15, 25], crossbowskeleton: [16, 40], wareagle: [15, 11], mirrorghost: [19, 41],
+  glassarmor: [18, 40], shardeye: [23, 23], phantomlady: [16, 34], mirrorimp: [17, 32], bloodbat: [15, 10], vampirebride: [14, 20],
+  crimsonknight: [18, 40], bloodslime: [22, 18], redgargoyle: [28, 28], hellimp: [17, 32], frostwolf: [23, 18], icewisp: [15, 25],
+  frozenknight: [18, 40], snowslime: [22, 18], yeti: [16, 34], frostharpy: [19, 20], magmagolem: [16, 34], fireimp: [17, 32], emberslime: [22, 18],
+  furnacedemon: [25, 57], slaglizard: [26, 40], chainskeleton: [16, 40], puppet: [16, 40], operaghost: [25, 32], maskeye: [23, 23],
+  dancingarmor: [18, 40], stagedemon: [25, 57], curtainbat: [15, 10], merman: [17, 31], sewerfrog: [10, 18], eeljelly: [10, 18], crocman: [15, 30],
+  drownedghoul: [12, 33], waterwisp: [15, 25], wraithlord: [15, 33], demonknight: [25, 57], bonepillar: [10, 30], voideye: [23, 23],
+  hellhound: [21, 21], shade: [25, 32], eclipseknight: [18, 40], seraph: [14, 20], darkpriest: [18, 37], voidwraith: [24, 46],
+  chimerahound: [43, 32], moondemon: [25, 57],
+};
+for (const [id, E] of Object.entries(ENEMIES2)) {
+  const key = 'pl_' + id; if (!SPRITES[key]) throw new Error('sprite for ' + id);
+  E.spr = [key, null, 1];
+  const [bw, bh] = SPRITES[key].body, [fw, fh] = BOXF[SPRITES[key].float ? 'float' : 'ground'];
+  [E.w, E.h] = HITBOX[id] && HITBOX[id][1] * 2 >= bh ? HITBOX[id] : [Math.max(10, Math.round(bw * fw)), Math.max(10, Math.round(bh * fh))];
 }
 
 // bosses: body, colours, how big, which attacks (and more of them below half health), the element of their magic
@@ -240,23 +229,17 @@ export const BOSSES2 = {
   moonless: BZ('無月之王', 'The Moonless King', 'vampire', ['#05030c', '#3a2a6a', '#f0f0ff'], 32, 54, ['meteor', 'beam', 'pillars', 'ring', 'warp', 'fan', 'summon'], 'holy', 2.6, { minion: 'voidwraith', final: true, trueFinal: true }),
 };
 
-// bosses drawn from the art packs: [sprite, recolour, scale]; the box follows the sprite
-const BSPR = {
-  gatewarden: ['steelGolem', [220, 0.6, 0.05], 2], magus: ['wizard'], mordain: ['wizard2', [40, 1, 0]], moonless: ['mage3'], bonereaper: ['mage1'],
-  bonedragon: ['demon', [20, 0.4, 0.12]], hellhoundalpha: ['nightmare'], infernalengine: ['hellbeast', null, 2], rockworm: ['fireworm', [60, 0.3, 0.05], 2],
-  behemoth: ['hellhound', [10, 0.3, 0.15], 2], abbess: ['ghostH', [-30, 0.9, 0.05], 2], crystalwitch: ['angel', [-170, 0.8, 0.1]], countess: ['angel', [-40, 1.3, -0.05]],
-  hourkeeper: ['mage2', [30, 1, 0.05]], thousandfaces: ['andromalius'], crocking: ['gnu', [60, 0.6, 0]], colossus: ['steelGolem', [40, 1.5, 0.08], 3], diva: ['wizard', [120, 1, 0.05]],
+// bosses: their own PixelLab sheets, pl_<id>, at 1x (the art is drawn at boss size, 96-128 px); the hitboxes are the
+// ones the old art-pack sprites gave (body x scale x 0.5 x 0.88, or 0.55 x 0.75 for flyers), so the fights play the same
+const BHITBOX = {
+  gatewarden: [46, 104], ossuaryking: [46, 104], abbess: [39, 87], magus: [35, 102], thornqueen: [38, 82], bladearmor: [32, 69], colossus: [47, 103],
+  behemoth: [63, 63], rockworm: [52, 79], bellgargoyle: [86, 94], griffin: [53, 53], mirrorshade: [47, 90], countess: [53, 85],
+  crystalwitch: [53, 85], irontitan: [31, 69], diva: [35, 102], crocking: [30, 75], bonereaper: [47, 71], mordain: [29, 92], bonedragon: [86, 94],
+  siren: [27, 77], codex: [69, 68], blighttreant: [32, 104], hourkeeper: [67, 77], scorpionking: [47, 95], thousandfaces: [27, 77],
+  infernalengine: [49, 114], leviathan: [85, 92], hellhoundalpha: [50, 78], moonless: [48, 83],
 };
-// the bosses that were drawing templates: open sprites (at whole-pixel scales) or pixel art drawn for the game
-Object.assign(BSPR, {
-  ossuaryking: ['lpcGolemBone', null, 2], thornqueen: ['hd_thornqueen', null, 3], bladearmor: ['heroKnight2', [-50, 0.22, 0.06], 2], bellgargoyle: ['demonStone'],
-  griffin: ['hd_griffin', null, 2], mirrorshade: ['heroKnight', [200, 1.5, 0.25], 2], irontitan: ['hd_magmagolem', null, 2], siren: ['andromalius', [-110, 1.2, 0.05]],
-  codex: ['hd_codex', null, 2], gatewarden: ['lpcGolemStone', null, 2], colossus: ['hd_colossus', null, 3],
-  // bosses that were no bigger than the larger monsters: at 2x (3x for the low, wide behemoth)
-  magus: ['wizard', null, 2], diva: ['wizard', [120, 1, 0.05], 2], behemoth: ['hellhound', [10, 0.3, 0.15], 3], blighttreant: ['treant', [-50, 0.8, -0.08], 2], scorpionking: ['lpcSpiderCrystal', null, 3], leviathan: ['redDragon', [200, 0.9, 0]],
-});
-for (const [id, [spr, tint, sc = 1]] of Object.entries(BSPR)) {
-  const B = BOSSES2[id], S = SPRITES[spr]; if (!B || !S) throw new Error('sprite for boss ' + id);
-  B.spr = [spr, tint || null, sc];
-  B.w = Math.max(16, Math.round(S.body[0] * sc * (S.float ? 0.55 : 0.5))); B.h = Math.max(24, Math.round(S.body[1] * sc * (S.float ? 0.75 : 0.88)));
+for (const [id, B] of Object.entries(BOSSES2)) {
+  const key = 'pl_' + id; if (!SPRITES[key]) throw new Error('sprite for boss ' + id);
+  B.spr = [key, null, 1];
+  if (BHITBOX[id]) [B.w, B.h] = BHITBOX[id];
 }

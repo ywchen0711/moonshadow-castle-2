@@ -1,0 +1,4151 @@
+{
+"abbess": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 118,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 96
+},
+"hurt": {
+"fps": 10,
+"h": 117,
+"loop": false,
+"n": 5,
+"w": 95
+},
+"idle": {
+"fps": 7,
+"h": 118,
+"loop": true,
+"n": 5,
+"w": 104
+},
+"walk": {
+"fps": 10,
+"h": 117,
+"loop": true,
+"n": 7,
+"w": 99
+}
+},
+"float": true
+},
+"acidslime": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 39,
+"loop": false,
+"n": 5,
+"w": 45
+},
+"idle": {
+"fps": 7,
+"h": 35,
+"loop": true,
+"n": 5,
+"w": 45
+},
+"walk": {
+"fps": 10,
+"h": 40,
+"loop": true,
+"n": 7,
+"w": 45
+}
+},
+"float": false
+},
+"alchemistghost": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 60,
+"loop": false,
+"n": 7,
+"w": 59
+},
+"hurt": {
+"fps": 10,
+"h": 62,
+"loop": false,
+"n": 5,
+"w": 53
+},
+"idle": {
+"fps": 7,
+"h": 61,
+"loop": true,
+"n": 5,
+"w": 52
+}
+},
+"float": true
+},
+"arbalester": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 62,
+"loop": false,
+"n": 7,
+"w": 61
+},
+"hurt": {
+"fps": 10,
+"h": 62,
+"loop": false,
+"n": 5,
+"w": 62
+},
+"idle": {
+"fps": 7,
+"h": 63,
+"loop": true,
+"n": 5,
+"w": 54
+}
+},
+"float": false
+},
+"astraleye": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 34,
+"loop": false,
+"n": 7,
+"w": 43
+},
+"hurt": {
+"fps": 10,
+"h": 33,
+"loop": false,
+"n": 5,
+"w": 43
+},
+"idle": {
+"fps": 7,
+"h": 33,
+"loop": true,
+"n": 5,
+"w": 43
+}
+},
+"float": true
+},
+"axearmor": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 64,
+"loop": false,
+"n": 7,
+"w": 64
+},
+"hurt": {
+"fps": 10,
+"h": 63,
+"loop": false,
+"n": 5,
+"w": 64
+},
+"idle": {
+"fps": 7,
+"h": 64,
+"loop": true,
+"n": 5,
+"w": 63
+}
+},
+"float": false
+},
+"behemoth": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 120,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 118
+},
+"hurt": {
+"fps": 10,
+"h": 121,
+"loop": false,
+"n": 5,
+"w": 118
+},
+"idle": {
+"fps": 7,
+"h": 126,
+"loop": true,
+"n": 5,
+"w": 118
+},
+"walk": {
+"fps": 10,
+"h": 123,
+"loop": true,
+"n": 7,
+"w": 118
+}
+},
+"float": false
+},
+"belfrygargoyle": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 63,
+"loop": false,
+"n": 7,
+"w": 64
+},
+"hurt": {
+"fps": 10,
+"h": 63,
+"loop": false,
+"n": 5,
+"w": 62
+},
+"idle": {
+"fps": 7,
+"h": 64,
+"loop": true,
+"n": 5,
+"w": 62
+},
+"walk": {
+"fps": 10,
+"h": 64,
+"loop": true,
+"n": 7,
+"w": 64
+}
+},
+"float": true
+},
+"bellgargoyle": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 118,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 117
+},
+"hurt": {
+"fps": 10,
+"h": 115,
+"loop": false,
+"n": 5,
+"w": 113
+},
+"idle": {
+"fps": 7,
+"h": 115,
+"loop": true,
+"n": 5,
+"w": 113
+},
+"walk": {
+"fps": 10,
+"h": 115,
+"loop": true,
+"n": 7,
+"w": 113
+}
+},
+"float": true
+},
+"bellharpy": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 44,
+"loop": false,
+"n": 7,
+"w": 45
+},
+"hurt": {
+"fps": 10,
+"h": 44,
+"loop": false,
+"n": 5,
+"w": 45
+},
+"idle": {
+"fps": 7,
+"h": 45,
+"loop": true,
+"n": 5,
+"w": 44
+},
+"walk": {
+"fps": 10,
+"h": 44,
+"loop": true,
+"n": 7,
+"w": 45
+}
+},
+"float": true
+},
+"bladearmor": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 87,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 86
+},
+"hurt": {
+"fps": 10,
+"h": 86,
+"loop": false,
+"n": 5,
+"w": 87
+},
+"idle": {
+"fps": 7,
+"h": 84,
+"loop": true,
+"n": 5,
+"w": 81
+},
+"walk": {
+"fps": 10,
+"h": 85,
+"loop": true,
+"n": 7,
+"w": 85
+}
+},
+"float": false
+},
+"blighttreant": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 120,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 119
+},
+"hurt": {
+"fps": 10,
+"h": 119,
+"loop": false,
+"n": 5,
+"w": 119
+},
+"idle": {
+"fps": 7,
+"h": 119,
+"loop": true,
+"n": 5,
+"w": 117
+},
+"walk": {
+"fps": 10,
+"h": 120,
+"loop": true,
+"n": 7,
+"w": 117
+}
+},
+"float": false
+},
+"bloodbat": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 22,
+"loop": false,
+"n": 5,
+"w": 30
+},
+"idle": {
+"fps": 7,
+"h": 22,
+"loop": true,
+"n": 5,
+"w": 30
+},
+"walk": {
+"fps": 10,
+"h": 24,
+"loop": true,
+"n": 7,
+"w": 32
+}
+},
+"float": true
+},
+"bloodslime": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 45
+},
+"idle": {
+"fps": 7,
+"h": 37,
+"loop": true,
+"n": 5,
+"w": 45
+},
+"walk": {
+"fps": 10,
+"h": 45,
+"loop": true,
+"n": 7,
+"w": 44
+}
+},
+"float": false
+},
+"bonearcher": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 47,
+"loop": false,
+"n": 7,
+"w": 45
+},
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 45
+}
+},
+"float": false
+},
+"bonedragon": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 120,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 126
+},
+"hurt": {
+"fps": 10,
+"h": 122,
+"loop": false,
+"n": 5,
+"w": 124
+},
+"idle": {
+"fps": 7,
+"h": 121,
+"loop": true,
+"n": 5,
+"w": 123
+},
+"walk": {
+"fps": 10,
+"h": 124,
+"loop": true,
+"n": 7,
+"w": 123
+}
+},
+"float": true
+},
+"bonepillar": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 45,
+"loop": false,
+"n": 7,
+"w": 46
+},
+"hurt": {
+"fps": 10,
+"h": 45,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"idle": {
+"fps": 7,
+"h": 45,
+"loop": true,
+"n": 5,
+"w": 45
+}
+},
+"float": false
+},
+"bonereaper": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 83,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 88
+},
+"hurt": {
+"fps": 10,
+"h": 85,
+"loop": false,
+"n": 5,
+"w": 86
+},
+"idle": {
+"fps": 7,
+"h": 82,
+"loop": true,
+"n": 5,
+"w": 84
+},
+"walk": {
+"fps": 10,
+"h": 84,
+"loop": true,
+"n": 7,
+"w": 86
+}
+},
+"float": true
+},
+"bonesoldier": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 48,
+"loop": false,
+"n": 5,
+"w": 42
+},
+"idle": {
+"fps": 7,
+"h": 48,
+"loop": true,
+"n": 5,
+"w": 37
+},
+"walk": {
+"fps": 10,
+"h": 48,
+"loop": true,
+"n": 7,
+"w": 38
+}
+},
+"float": false
+},
+"brain": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 42,
+"loop": false,
+"n": 7,
+"w": 35
+},
+"hurt": {
+"fps": 10,
+"h": 41,
+"loop": false,
+"n": 5,
+"w": 35
+},
+"idle": {
+"fps": 7,
+"h": 40,
+"loop": true,
+"n": 5,
+"w": 31
+}
+},
+"float": true
+},
+"brassowl": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 30,
+"loop": false,
+"n": 7,
+"w": 25
+},
+"hurt": {
+"fps": 10,
+"h": 29,
+"loop": false,
+"n": 5,
+"w": 23
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 22
+},
+"walk": {
+"fps": 10,
+"h": 31,
+"loop": true,
+"n": 7,
+"w": 26
+}
+},
+"float": true
+},
+"cavespider": {
+"anims": {
+"hang": {
+"fps": 4,
+"h": 29,
+"loop": true,
+"n": 5,
+"w": 31
+},
+"hurt": {
+"fps": 10,
+"h": 30,
+"loop": false,
+"n": 5,
+"w": 31
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 31
+},
+"walk": {
+"fps": 10,
+"h": 30,
+"loop": true,
+"n": 7,
+"w": 31
+}
+},
+"float": false
+},
+"chainskeleton": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 47,
+"loop": false,
+"n": 7,
+"w": 44
+},
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 36
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 31
+}
+},
+"float": false
+},
+"chapeljelly": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 29,
+"loop": false,
+"n": 5,
+"w": 29
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 26
+},
+"walk": {
+"fps": 10,
+"h": 30,
+"loop": true,
+"n": 7,
+"w": 29
+}
+},
+"float": true
+},
+"chimerahound": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 72,
+"loop": false,
+"n": 5,
+"w": 92
+},
+"idle": {
+"fps": 7,
+"h": 72,
+"loop": true,
+"n": 5,
+"w": 92
+},
+"walk": {
+"fps": 10,
+"h": 71,
+"loop": true,
+"n": 7,
+"w": 92
+}
+},
+"float": false
+},
+"chimewraith": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 44
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 43
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 43
+}
+},
+"float": true
+},
+"choirangel": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 30,
+"loop": false,
+"n": 7,
+"w": 27
+},
+"hurt": {
+"fps": 10,
+"h": 30,
+"loop": false,
+"n": 5,
+"w": 28
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 27
+}
+},
+"float": true
+},
+"clocksoldier": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 45,
+"loop": false,
+"n": 7,
+"w": 40
+},
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 42
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 40
+}
+},
+"float": false
+},
+"codex": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 101,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 98
+},
+"hurt": {
+"fps": 10,
+"h": 94,
+"loop": false,
+"n": 5,
+"w": 101
+},
+"idle": {
+"fps": 7,
+"h": 101,
+"loop": true,
+"n": 5,
+"w": 101
+},
+"walk": {
+"fps": 10,
+"h": 96,
+"loop": true,
+"n": 7,
+"w": 101
+}
+},
+"float": false
+},
+"cogbat": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 31,
+"loop": false,
+"n": 5,
+"w": 32
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 32
+},
+"walk": {
+"fps": 10,
+"h": 31,
+"loop": true,
+"n": 7,
+"w": 32
+}
+},
+"float": true
+},
+"colossus": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 123,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 105
+},
+"hurt": {
+"fps": 10,
+"h": 124,
+"loop": false,
+"n": 5,
+"w": 118
+},
+"idle": {
+"fps": 7,
+"h": 124,
+"loop": true,
+"n": 5,
+"w": 102
+},
+"walk": {
+"fps": 10,
+"h": 124,
+"loop": true,
+"n": 7,
+"w": 103
+}
+},
+"float": false
+},
+"corpsespider": {
+"anims": {
+"hang": {
+"fps": 4,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 31
+},
+"hurt": {
+"fps": 10,
+"h": 30,
+"loop": false,
+"n": 5,
+"w": 32
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 31
+},
+"walk": {
+"fps": 10,
+"h": 30,
+"loop": true,
+"n": 7,
+"w": 31
+}
+},
+"float": false
+},
+"countess": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 113,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 109
+},
+"hurt": {
+"fps": 10,
+"h": 113,
+"loop": false,
+"n": 5,
+"w": 118
+},
+"idle": {
+"fps": 7,
+"h": 111,
+"loop": true,
+"n": 5,
+"w": 112
+},
+"walk": {
+"fps": 10,
+"h": 114,
+"loop": true,
+"n": 7,
+"w": 118
+}
+},
+"float": false
+},
+"crimsonknight": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 48,
+"loop": false,
+"n": 5,
+"w": 48
+},
+"idle": {
+"fps": 7,
+"h": 48,
+"loop": true,
+"n": 5,
+"w": 48
+},
+"walk": {
+"fps": 10,
+"h": 48,
+"loop": true,
+"n": 7,
+"w": 48
+}
+},
+"float": false
+},
+"crocking": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 83,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 91
+},
+"hurt": {
+"fps": 10,
+"h": 83,
+"loop": false,
+"n": 5,
+"w": 94
+},
+"idle": {
+"fps": 7,
+"h": 84,
+"loop": true,
+"n": 5,
+"w": 92
+},
+"walk": {
+"fps": 10,
+"h": 84,
+"loop": true,
+"n": 7,
+"w": 92
+}
+},
+"float": false
+},
+"crocman": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"idle": {
+"fps": 7,
+"h": 45,
+"loop": true,
+"n": 5,
+"w": 47
+},
+"walk": {
+"fps": 10,
+"h": 45,
+"loop": true,
+"n": 7,
+"w": 47
+}
+},
+"float": false
+},
+"crossbowskeleton": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 45,
+"loop": false,
+"n": 7,
+"w": 47
+},
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 47
+},
+"idle": {
+"fps": 7,
+"h": 45,
+"loop": true,
+"n": 5,
+"w": 45
+}
+},
+"float": false
+},
+"crow": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 30,
+"loop": false,
+"n": 5,
+"w": 31
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 29
+},
+"walk": {
+"fps": 10,
+"h": 30,
+"loop": true,
+"n": 7,
+"w": 31
+}
+},
+"float": true
+},
+"cryptbat": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 27,
+"loop": false,
+"n": 5,
+"w": 32
+},
+"idle": {
+"fps": 7,
+"h": 27,
+"loop": true,
+"n": 5,
+"w": 31
+},
+"walk": {
+"fps": 10,
+"h": 27,
+"loop": true,
+"n": 7,
+"w": 32
+}
+},
+"float": true
+},
+"cryptwraith": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 48,
+"loop": false,
+"n": 5,
+"w": 48
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 46
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 46
+}
+},
+"float": true
+},
+"crystalgolem": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 45
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 45
+}
+},
+"float": false
+},
+"crystalwitch": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 118,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 103
+},
+"hurt": {
+"fps": 10,
+"h": 115,
+"loop": false,
+"n": 5,
+"w": 93
+},
+"idle": {
+"fps": 7,
+"h": 117,
+"loop": true,
+"n": 5,
+"w": 96
+},
+"walk": {
+"fps": 10,
+"h": 117,
+"loop": true,
+"n": 7,
+"w": 95
+}
+},
+"float": true
+},
+"curtainbat": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 25,
+"loop": false,
+"n": 5,
+"w": 30
+},
+"idle": {
+"fps": 7,
+"h": 25,
+"loop": true,
+"n": 5,
+"w": 30
+},
+"walk": {
+"fps": 10,
+"h": 27,
+"loop": true,
+"n": 7,
+"w": 30
+}
+},
+"float": true
+},
+"dancingarmor": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 43
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 40
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 40
+}
+},
+"float": false
+},
+"darkpriest": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 46,
+"loop": false,
+"n": 7,
+"w": 41
+},
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 43
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 36
+}
+},
+"float": false
+},
+"demonknight": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 89,
+"loop": false,
+"n": 5,
+"w": 88
+},
+"idle": {
+"fps": 7,
+"h": 89,
+"loop": true,
+"n": 5,
+"w": 82
+},
+"walk": {
+"fps": 10,
+"h": 90,
+"loop": true,
+"n": 7,
+"w": 89
+}
+},
+"float": false
+},
+"diva": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 112,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 98
+},
+"hurt": {
+"fps": 10,
+"h": 115,
+"loop": false,
+"n": 5,
+"w": 91
+},
+"idle": {
+"fps": 7,
+"h": 110,
+"loop": true,
+"n": 5,
+"w": 91
+},
+"walk": {
+"fps": 10,
+"h": 111,
+"loop": true,
+"n": 7,
+"w": 92
+}
+},
+"float": false
+},
+"drownedghoul": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 45,
+"loop": false,
+"n": 5,
+"w": 42
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 28
+},
+"walk": {
+"fps": 10,
+"h": 45,
+"loop": true,
+"n": 7,
+"w": 38
+}
+},
+"float": false
+},
+"drownednun": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 61,
+"loop": false,
+"n": 5,
+"w": 45
+},
+"idle": {
+"fps": 7,
+"h": 60,
+"loop": true,
+"n": 5,
+"w": 41
+},
+"walk": {
+"fps": 10,
+"h": 60,
+"loop": true,
+"n": 7,
+"w": 43
+}
+},
+"float": true
+},
+"eclipseknight": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 39
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 37
+},
+"walk": {
+"fps": 10,
+"h": 48,
+"loop": true,
+"n": 7,
+"w": 37
+}
+},
+"float": false
+},
+"eeljelly": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 30,
+"loop": false,
+"n": 5,
+"w": 28
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 28
+},
+"walk": {
+"fps": 10,
+"h": 30,
+"loop": true,
+"n": 7,
+"w": 30
+}
+},
+"float": true
+},
+"eelman": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 48,
+"loop": false,
+"n": 7,
+"w": 47
+},
+"hurt": {
+"fps": 10,
+"h": 48,
+"loop": false,
+"n": 5,
+"w": 48
+},
+"idle": {
+"fps": 7,
+"h": 48,
+"loop": true,
+"n": 5,
+"w": 48
+},
+"jump": {
+"fps": 8,
+"h": 48,
+"loop": false,
+"n": 5,
+"w": 48
+},
+"walk": {
+"fps": 10,
+"h": 48,
+"loop": true,
+"n": 7,
+"w": 46
+}
+},
+"float": false
+},
+"emberslime": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 31,
+"loop": false,
+"n": 5,
+"w": 41
+},
+"idle": {
+"fps": 7,
+"h": 28,
+"loop": true,
+"n": 5,
+"w": 41
+},
+"walk": {
+"fps": 10,
+"h": 45,
+"loop": true,
+"n": 7,
+"w": 41
+}
+},
+"float": false
+},
+"fireimp": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 46,
+"loop": false,
+"n": 7,
+"w": 42
+},
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 41
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 37
+}
+},
+"float": true
+},
+"frostharpy": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 47,
+"loop": false,
+"n": 7,
+"w": 47
+},
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 47
+},
+"walk": {
+"fps": 10,
+"h": 45,
+"loop": true,
+"n": 7,
+"w": 48
+}
+},
+"float": true
+},
+"frostwolf": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 41,
+"loop": false,
+"n": 5,
+"w": 48
+},
+"idle": {
+"fps": 7,
+"h": 40,
+"loop": true,
+"n": 5,
+"w": 48
+},
+"walk": {
+"fps": 10,
+"h": 40,
+"loop": true,
+"n": 7,
+"w": 48
+}
+},
+"float": false
+},
+"frozenknight": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 45,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 44
+},
+"walk": {
+"fps": 10,
+"h": 45,
+"loop": true,
+"n": 7,
+"w": 44
+}
+},
+"float": false
+},
+"furnacedemon": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 90,
+"loop": false,
+"n": 5,
+"w": 80
+},
+"idle": {
+"fps": 7,
+"h": 89,
+"loop": true,
+"n": 5,
+"w": 72
+},
+"walk": {
+"fps": 10,
+"h": 90,
+"loop": true,
+"n": 7,
+"w": 75
+}
+},
+"float": false
+},
+"gatewarden": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 117,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 126
+},
+"hurt": {
+"fps": 10,
+"h": 123,
+"loop": false,
+"n": 5,
+"w": 124
+},
+"idle": {
+"fps": 7,
+"h": 119,
+"loop": true,
+"n": 5,
+"w": 125
+},
+"walk": {
+"fps": 10,
+"h": 122,
+"loop": true,
+"n": 7,
+"w": 125
+}
+},
+"float": false
+},
+"ghoul": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 46,
+"loop": false,
+"n": 7,
+"w": 44
+},
+"hurt": {
+"fps": 10,
+"h": 45,
+"loop": false,
+"n": 5,
+"w": 44
+},
+"idle": {
+"fps": 7,
+"h": 45,
+"loop": true,
+"n": 5,
+"w": 43
+},
+"walk": {
+"fps": 10,
+"h": 46,
+"loop": true,
+"n": 7,
+"w": 43
+}
+},
+"float": false
+},
+"glassarmor": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 44,
+"loop": false,
+"n": 5,
+"w": 42
+},
+"idle": {
+"fps": 7,
+"h": 45,
+"loop": true,
+"n": 5,
+"w": 40
+},
+"walk": {
+"fps": 10,
+"h": 45,
+"loop": true,
+"n": 7,
+"w": 40
+}
+},
+"float": false
+},
+"graverpriest": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 63,
+"loop": false,
+"n": 7,
+"w": 62
+},
+"hurt": {
+"fps": 10,
+"h": 64,
+"loop": false,
+"n": 5,
+"w": 62
+},
+"idle": {
+"fps": 7,
+"h": 63,
+"loop": true,
+"n": 5,
+"w": 56
+}
+},
+"float": false
+},
+"griffin": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 81,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 92
+},
+"hurt": {
+"fps": 10,
+"h": 80,
+"loop": false,
+"n": 5,
+"w": 90
+},
+"idle": {
+"fps": 7,
+"h": 82,
+"loop": true,
+"n": 5,
+"w": 89
+},
+"walk": {
+"fps": 10,
+"h": 81,
+"loop": true,
+"n": 7,
+"w": 88
+}
+},
+"float": true
+},
+"grim": {
+"anims": {
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 18
+},
+"talk": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 24
+}
+},
+"float": false
+},
+"hedgewolf": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 41,
+"loop": false,
+"n": 5,
+"w": 48
+},
+"idle": {
+"fps": 7,
+"h": 45,
+"loop": true,
+"n": 5,
+"w": 48
+},
+"walk": {
+"fps": 10,
+"h": 43,
+"loop": true,
+"n": 7,
+"w": 48
+}
+},
+"float": false
+},
+"hellhound": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 39,
+"loop": false,
+"n": 5,
+"w": 47
+},
+"idle": {
+"fps": 7,
+"h": 40,
+"loop": true,
+"n": 5,
+"w": 47
+},
+"walk": {
+"fps": 10,
+"h": 39,
+"loop": true,
+"n": 7,
+"w": 47
+}
+},
+"float": false
+},
+"hellhoundalpha": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 112,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 125
+},
+"hurt": {
+"fps": 10,
+"h": 113,
+"loop": false,
+"n": 5,
+"w": 122
+},
+"idle": {
+"fps": 7,
+"h": 113,
+"loop": true,
+"n": 5,
+"w": 122
+},
+"walk": {
+"fps": 10,
+"h": 112,
+"loop": true,
+"n": 7,
+"w": 125
+}
+},
+"float": false
+},
+"hellimp": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 46,
+"loop": false,
+"n": 7,
+"w": 47
+},
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 40
+},
+"idle": {
+"fps": 7,
+"h": 44,
+"loop": true,
+"n": 5,
+"w": 39
+}
+},
+"float": true
+},
+"hero": {
+"anims": {
+"attack": {
+"fps": 22,
+"h": 46,
+"loop": false,
+"n": 7,
+"w": 54
+},
+"crouch": {
+"fps": 12,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 41
+},
+"crouchslash": {
+"fps": 20,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 49
+},
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 3,
+"w": 35
+},
+"idle": {
+"fps": 6,
+"h": 45,
+"loop": true,
+"n": 4,
+"w": 30
+},
+"jump": {
+"fps": 10,
+"h": 48,
+"loop": false,
+"n": 5,
+"w": 49
+},
+"jumpattack": {
+"fps": 22,
+"h": 46,
+"loop": false,
+"n": 7,
+"w": 42
+},
+"run": {
+"fps": 14,
+"h": 42,
+"loop": true,
+"n": 8,
+"w": 45
+}
+},
+"float": false
+},
+"homunculus": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 43,
+"loop": false,
+"n": 5,
+"w": 31
+},
+"idle": {
+"fps": 7,
+"h": 43,
+"loop": true,
+"n": 5,
+"w": 28
+},
+"walk": {
+"fps": 10,
+"h": 42,
+"loop": true,
+"n": 7,
+"w": 29
+}
+},
+"float": false
+},
+"hourkeeper": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 118,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 102
+},
+"hurt": {
+"fps": 10,
+"h": 115,
+"loop": false,
+"n": 5,
+"w": 106
+},
+"idle": {
+"fps": 7,
+"h": 115,
+"loop": true,
+"n": 5,
+"w": 107
+},
+"walk": {
+"fps": 10,
+"h": 117,
+"loop": true,
+"n": 7,
+"w": 107
+}
+},
+"float": true
+},
+"icewisp": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 43,
+"loop": false,
+"n": 7,
+"w": 43
+},
+"hurt": {
+"fps": 10,
+"h": 45,
+"loop": false,
+"n": 5,
+"w": 43
+},
+"idle": {
+"fps": 7,
+"h": 42,
+"loop": true,
+"n": 5,
+"w": 35
+}
+},
+"float": true
+},
+"infernalengine": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 124,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 112
+},
+"hurt": {
+"fps": 10,
+"h": 122,
+"loop": false,
+"n": 5,
+"w": 112
+},
+"idle": {
+"fps": 7,
+"h": 123,
+"loop": true,
+"n": 5,
+"w": 109
+},
+"walk": {
+"fps": 10,
+"h": 123,
+"loop": true,
+"n": 7,
+"w": 114
+}
+},
+"float": false
+},
+"inkslime": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 44,
+"loop": false,
+"n": 5,
+"w": 43
+},
+"idle": {
+"fps": 7,
+"h": 44,
+"loop": true,
+"n": 5,
+"w": 43
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 43
+}
+},
+"float": false
+},
+"irontitan": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 85,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 84
+},
+"hurt": {
+"fps": 10,
+"h": 82,
+"loop": false,
+"n": 5,
+"w": 81
+},
+"idle": {
+"fps": 7,
+"h": 83,
+"loop": true,
+"n": 5,
+"w": 79
+},
+"walk": {
+"fps": 10,
+"h": 83,
+"loop": true,
+"n": 7,
+"w": 82
+}
+},
+"float": false
+},
+"leviathan": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 121,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 124
+},
+"hurt": {
+"fps": 10,
+"h": 121,
+"loop": false,
+"n": 5,
+"w": 118
+},
+"idle": {
+"fps": 7,
+"h": 121,
+"loop": true,
+"n": 5,
+"w": 118
+},
+"walk": {
+"fps": 10,
+"h": 121,
+"loop": true,
+"n": 7,
+"w": 118
+}
+},
+"float": false
+},
+"livingarmor": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 45,
+"loop": false,
+"n": 5,
+"w": 38
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 36
+},
+"walk": {
+"fps": 10,
+"h": 45,
+"loop": true,
+"n": 7,
+"w": 36
+}
+},
+"float": false
+},
+"magmagolem": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 46
+},
+"walk": {
+"fps": 10,
+"h": 46,
+"loop": true,
+"n": 7,
+"w": 46
+}
+},
+"float": false
+},
+"magus": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 116,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 108
+},
+"hurt": {
+"fps": 10,
+"h": 117,
+"loop": false,
+"n": 5,
+"w": 104
+},
+"idle": {
+"fps": 7,
+"h": 117,
+"loop": true,
+"n": 5,
+"w": 99
+},
+"walk": {
+"fps": 10,
+"h": 120,
+"loop": true,
+"n": 7,
+"w": 99
+}
+},
+"float": false
+},
+"mandrake": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 44
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 33
+},
+"walk": {
+"fps": 10,
+"h": 46,
+"loop": true,
+"n": 7,
+"w": 33
+}
+},
+"float": false
+},
+"maskeye": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 37,
+"loop": false,
+"n": 7,
+"w": 40
+},
+"hurt": {
+"fps": 10,
+"h": 37,
+"loop": false,
+"n": 5,
+"w": 38
+},
+"idle": {
+"fps": 7,
+"h": 36,
+"loop": true,
+"n": 5,
+"w": 38
+}
+},
+"float": true
+},
+"merman": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 44,
+"loop": false,
+"n": 7,
+"w": 48
+},
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 44
+},
+"jump": {
+"fps": 8,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 44
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 47
+}
+},
+"float": false
+},
+"minebat": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 24,
+"loop": false,
+"n": 5,
+"w": 30
+},
+"idle": {
+"fps": 7,
+"h": 24,
+"loop": true,
+"n": 5,
+"w": 30
+},
+"walk": {
+"fps": 10,
+"h": 24,
+"loop": true,
+"n": 7,
+"w": 30
+}
+},
+"float": true
+},
+"minerskeleton": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 63,
+"loop": false,
+"n": 7,
+"w": 51
+},
+"hurt": {
+"fps": 10,
+"h": 62,
+"loop": false,
+"n": 5,
+"w": 43
+},
+"idle": {
+"fps": 7,
+"h": 61,
+"loop": true,
+"n": 5,
+"w": 42
+}
+},
+"float": false
+},
+"mirrorghost": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 60,
+"loop": false,
+"n": 5,
+"w": 43
+},
+"idle": {
+"fps": 7,
+"h": 60,
+"loop": true,
+"n": 5,
+"w": 38
+},
+"walk": {
+"fps": 10,
+"h": 60,
+"loop": true,
+"n": 7,
+"w": 38
+}
+},
+"float": true
+},
+"mirrorimp": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 46,
+"loop": false,
+"n": 7,
+"w": 38
+},
+"hurt": {
+"fps": 10,
+"h": 41,
+"loop": false,
+"n": 5,
+"w": 37
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 36
+}
+},
+"float": true
+},
+"mirrorshade": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 106,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 114
+},
+"hurt": {
+"fps": 10,
+"h": 116,
+"loop": false,
+"n": 5,
+"w": 114
+},
+"idle": {
+"fps": 7,
+"h": 115,
+"loop": true,
+"n": 5,
+"w": 114
+},
+"walk": {
+"fps": 10,
+"h": 105,
+"loop": true,
+"n": 7,
+"w": 114
+}
+},
+"float": false
+},
+"moatslime": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 39,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"idle": {
+"fps": 7,
+"h": 32,
+"loop": true,
+"n": 5,
+"w": 42
+},
+"walk": {
+"fps": 10,
+"h": 40,
+"loop": true,
+"n": 7,
+"w": 42
+}
+},
+"float": false
+},
+"moledemon": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 40,
+"loop": false,
+"n": 5,
+"w": 42
+},
+"idle": {
+"fps": 7,
+"h": 40,
+"loop": true,
+"n": 5,
+"w": 39
+},
+"walk": {
+"fps": 10,
+"h": 40,
+"loop": true,
+"n": 7,
+"w": 40
+}
+},
+"float": false
+},
+"moondemon": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 75,
+"loop": false,
+"n": 5,
+"w": 85
+},
+"idle": {
+"fps": 7,
+"h": 75,
+"loop": true,
+"n": 5,
+"w": 83
+},
+"walk": {
+"fps": 10,
+"h": 75,
+"loop": true,
+"n": 7,
+"w": 86
+}
+},
+"float": false
+},
+"moonless": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 115,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 115
+},
+"hurt": {
+"fps": 10,
+"h": 114,
+"loop": false,
+"n": 5,
+"w": 115
+},
+"idle": {
+"fps": 7,
+"h": 114,
+"loop": true,
+"n": 5,
+"w": 111
+},
+"walk": {
+"fps": 10,
+"h": 116,
+"loop": true,
+"n": 7,
+"w": 115
+}
+},
+"float": false
+},
+"mordain": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 116,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 114
+},
+"hurt": {
+"fps": 10,
+"h": 116,
+"loop": false,
+"n": 5,
+"w": 111
+},
+"idle": {
+"fps": 7,
+"h": 118,
+"loop": true,
+"n": 5,
+"w": 98
+},
+"walk": {
+"fps": 10,
+"h": 118,
+"loop": true,
+"n": 7,
+"w": 98
+}
+},
+"float": false
+},
+"mossslime": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 41,
+"loop": false,
+"n": 5,
+"w": 47
+},
+"idle": {
+"fps": 7,
+"h": 42,
+"loop": true,
+"n": 5,
+"w": 47
+},
+"walk": {
+"fps": 10,
+"h": 42,
+"loop": true,
+"n": 7,
+"w": 47
+}
+},
+"float": false
+},
+"mothharpy": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 45,
+"loop": false,
+"n": 7,
+"w": 48
+},
+"hurt": {
+"fps": 10,
+"h": 45,
+"loop": false,
+"n": 5,
+"w": 48
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 48
+},
+"walk": {
+"fps": 10,
+"h": 44,
+"loop": true,
+"n": 7,
+"w": 48
+}
+},
+"float": true
+},
+"mudfrog": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 26,
+"loop": false,
+"n": 7,
+"w": 31
+},
+"hurt": {
+"fps": 10,
+"h": 24,
+"loop": false,
+"n": 5,
+"w": 32
+},
+"idle": {
+"fps": 7,
+"h": 23,
+"loop": true,
+"n": 5,
+"w": 31
+},
+"jump": {
+"fps": 8,
+"h": 29,
+"loop": false,
+"n": 5,
+"w": 31
+},
+"walk": {
+"fps": 10,
+"h": 28,
+"loop": true,
+"n": 7,
+"w": 32
+}
+},
+"float": false
+},
+"operaghost": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 47,
+"loop": false,
+"n": 7,
+"w": 44
+},
+"hurt": {
+"fps": 10,
+"h": 44,
+"loop": false,
+"n": 5,
+"w": 42
+},
+"idle": {
+"fps": 7,
+"h": 44,
+"loop": true,
+"n": 5,
+"w": 43
+}
+},
+"float": true
+},
+"ossuaryking": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 120,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 120
+},
+"hurt": {
+"fps": 10,
+"h": 119,
+"loop": false,
+"n": 5,
+"w": 124
+},
+"idle": {
+"fps": 7,
+"h": 121,
+"loop": true,
+"n": 5,
+"w": 124
+},
+"walk": {
+"fps": 10,
+"h": 123,
+"loop": true,
+"n": 7,
+"w": 115
+}
+},
+"float": false
+},
+"pendulumgolem": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 41
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 39
+}
+},
+"float": false
+},
+"phantomlady": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 62,
+"loop": false,
+"n": 5,
+"w": 49
+},
+"idle": {
+"fps": 7,
+"h": 63,
+"loop": true,
+"n": 5,
+"w": 50
+},
+"walk": {
+"fps": 10,
+"h": 62,
+"loop": true,
+"n": 7,
+"w": 48
+}
+},
+"float": true
+},
+"puppet": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 40
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 35
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 31
+}
+},
+"float": false
+},
+"ravenknight": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 43,
+"loop": false,
+"n": 5,
+"w": 44
+},
+"idle": {
+"fps": 7,
+"h": 43,
+"loop": true,
+"n": 5,
+"w": 43
+},
+"walk": {
+"fps": 10,
+"h": 43,
+"loop": true,
+"n": 7,
+"w": 41
+}
+},
+"float": false
+},
+"redgargoyle": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 63,
+"loop": false,
+"n": 7,
+"w": 63
+},
+"hurt": {
+"fps": 10,
+"h": 64,
+"loop": false,
+"n": 5,
+"w": 60
+},
+"idle": {
+"fps": 7,
+"h": 63,
+"loop": true,
+"n": 5,
+"w": 59
+},
+"walk": {
+"fps": 10,
+"h": 64,
+"loop": true,
+"n": 7,
+"w": 59
+}
+},
+"float": true
+},
+"rocklizard": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 41,
+"loop": false,
+"n": 7,
+"w": 45
+},
+"hurt": {
+"fps": 10,
+"h": 40,
+"loop": false,
+"n": 5,
+"w": 45
+},
+"idle": {
+"fps": 7,
+"h": 41,
+"loop": true,
+"n": 5,
+"w": 45
+},
+"jump": {
+"fps": 8,
+"h": 40,
+"loop": false,
+"n": 5,
+"w": 46
+},
+"walk": {
+"fps": 10,
+"h": 40,
+"loop": true,
+"n": 7,
+"w": 46
+}
+},
+"float": false
+},
+"rockworm": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 114,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 110
+},
+"hurt": {
+"fps": 10,
+"h": 114,
+"loop": false,
+"n": 5,
+"w": 109
+},
+"idle": {
+"fps": 7,
+"h": 114,
+"loop": true,
+"n": 5,
+"w": 105
+},
+"walk": {
+"fps": 10,
+"h": 114,
+"loop": true,
+"n": 7,
+"w": 103
+}
+},
+"float": false
+},
+"rosewisp": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 45,
+"loop": false,
+"n": 7,
+"w": 44
+},
+"hurt": {
+"fps": 10,
+"h": 45,
+"loop": false,
+"n": 5,
+"w": 41
+},
+"idle": {
+"fps": 7,
+"h": 44,
+"loop": true,
+"n": 5,
+"w": 43
+}
+},
+"float": true
+},
+"sageowl": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 31,
+"loop": false,
+"n": 7,
+"w": 32
+},
+"hurt": {
+"fps": 10,
+"h": 29,
+"loop": false,
+"n": 5,
+"w": 32
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 31
+},
+"walk": {
+"fps": 10,
+"h": 29,
+"loop": true,
+"n": 7,
+"w": 32
+}
+},
+"float": true
+},
+"scorpionking": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 115,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 116
+},
+"hurt": {
+"fps": 10,
+"h": 114,
+"loop": false,
+"n": 5,
+"w": 117
+},
+"idle": {
+"fps": 7,
+"h": 115,
+"loop": true,
+"n": 5,
+"w": 114
+},
+"walk": {
+"fps": 10,
+"h": 111,
+"loop": true,
+"n": 7,
+"w": 116
+}
+},
+"float": false
+},
+"scribe": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 47,
+"loop": false,
+"n": 7,
+"w": 42
+},
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 42
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 42
+}
+},
+"float": false
+},
+"seline": {
+"anims": {
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 32
+},
+"talk": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 30
+}
+},
+"float": false
+},
+"seraph": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 31,
+"loop": false,
+"n": 7,
+"w": 30
+},
+"hurt": {
+"fps": 10,
+"h": 31,
+"loop": false,
+"n": 5,
+"w": 29
+},
+"idle": {
+"fps": 7,
+"h": 31,
+"loop": true,
+"n": 5,
+"w": 28
+}
+},
+"float": true
+},
+"sewerfrog": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 27,
+"loop": false,
+"n": 7,
+"w": 30
+},
+"hurt": {
+"fps": 10,
+"h": 28,
+"loop": false,
+"n": 5,
+"w": 30
+},
+"idle": {
+"fps": 7,
+"h": 28,
+"loop": true,
+"n": 5,
+"w": 30
+},
+"jump": {
+"fps": 8,
+"h": 28,
+"loop": false,
+"n": 5,
+"w": 30
+},
+"walk": {
+"fps": 10,
+"h": 28,
+"loop": true,
+"n": 7,
+"w": 30
+}
+},
+"float": false
+},
+"shade": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 39
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 40
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 39
+}
+},
+"float": true
+},
+"shardeye": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 45,
+"loop": false,
+"n": 7,
+"w": 38
+},
+"hurt": {
+"fps": 10,
+"h": 44,
+"loop": false,
+"n": 5,
+"w": 45
+},
+"idle": {
+"fps": 7,
+"h": 44,
+"loop": true,
+"n": 5,
+"w": 43
+}
+},
+"float": true
+},
+"shelfmimic": {
+"anims": {
+"closed": {
+"fps": 2,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 42
+},
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 42
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 42
+},
+"walk": {
+"fps": 10,
+"h": 46,
+"loop": true,
+"n": 7,
+"w": 42
+}
+},
+"float": false
+},
+"shieldgargoyle": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 64,
+"loop": false,
+"n": 7,
+"w": 62
+},
+"hurt": {
+"fps": 10,
+"h": 63,
+"loop": false,
+"n": 5,
+"w": 62
+},
+"idle": {
+"fps": 7,
+"h": 63,
+"loop": true,
+"n": 5,
+"w": 62
+},
+"walk": {
+"fps": 10,
+"h": 64,
+"loop": true,
+"n": 7,
+"w": 62
+}
+},
+"float": true
+},
+"siren": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 87,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 80
+},
+"hurt": {
+"fps": 10,
+"h": 87,
+"loop": false,
+"n": 5,
+"w": 83
+},
+"idle": {
+"fps": 7,
+"h": 87,
+"loop": true,
+"n": 5,
+"w": 80
+},
+"walk": {
+"fps": 10,
+"h": 88,
+"loop": true,
+"n": 7,
+"w": 82
+}
+},
+"float": false
+},
+"skullcrawler": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 47,
+"loop": false,
+"n": 7,
+"w": 48
+},
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 42
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 42
+}
+},
+"float": false
+},
+"skyknight": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 30,
+"loop": false,
+"n": 7,
+"w": 31
+},
+"hurt": {
+"fps": 10,
+"h": 30,
+"loop": false,
+"n": 5,
+"w": 31
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 31
+}
+},
+"float": true
+},
+"slaglizard": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 43,
+"loop": false,
+"n": 7,
+"w": 63
+},
+"hurt": {
+"fps": 10,
+"h": 45,
+"loop": false,
+"n": 5,
+"w": 63
+},
+"idle": {
+"fps": 7,
+"h": 45,
+"loop": true,
+"n": 5,
+"w": 63
+},
+"jump": {
+"fps": 8,
+"h": 45,
+"loop": false,
+"n": 5,
+"w": 63
+},
+"walk": {
+"fps": 10,
+"h": 50,
+"loop": true,
+"n": 7,
+"w": 63
+}
+},
+"float": false
+},
+"snowslime": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 34,
+"loop": false,
+"n": 5,
+"w": 40
+},
+"idle": {
+"fps": 7,
+"h": 35,
+"loop": true,
+"n": 5,
+"w": 39
+},
+"walk": {
+"fps": 10,
+"h": 46,
+"loop": true,
+"n": 7,
+"w": 41
+}
+},
+"float": false
+},
+"spearknight": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 48
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 45
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 48
+}
+},
+"float": false
+},
+"springfrog": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 30,
+"loop": false,
+"n": 7,
+"w": 28
+},
+"hurt": {
+"fps": 10,
+"h": 29,
+"loop": false,
+"n": 5,
+"w": 28
+},
+"idle": {
+"fps": 7,
+"h": 29,
+"loop": true,
+"n": 5,
+"w": 28
+},
+"jump": {
+"fps": 8,
+"h": 31,
+"loop": false,
+"n": 5,
+"w": 28
+},
+"walk": {
+"fps": 10,
+"h": 30,
+"loop": true,
+"n": 7,
+"w": 29
+}
+},
+"float": false
+},
+"stagedemon": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 84,
+"loop": false,
+"n": 5,
+"w": 62
+},
+"idle": {
+"fps": 7,
+"h": 87,
+"loop": true,
+"n": 5,
+"w": 50
+},
+"walk": {
+"fps": 10,
+"h": 87,
+"loop": true,
+"n": 7,
+"w": 61
+}
+},
+"float": false
+},
+"stitchhound": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 35,
+"loop": false,
+"n": 5,
+"w": 43
+},
+"idle": {
+"fps": 7,
+"h": 37,
+"loop": true,
+"n": 5,
+"w": 43
+},
+"walk": {
+"fps": 10,
+"h": 38,
+"loop": true,
+"n": 7,
+"w": 43
+}
+},
+"float": false
+},
+"stonemedusa": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 31,
+"loop": false,
+"n": 5,
+"w": 30
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 30
+},
+"walk": {
+"fps": 10,
+"h": 30,
+"loop": true,
+"n": 7,
+"w": 30
+}
+},
+"float": true
+},
+"stormharpy": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 48,
+"loop": false,
+"n": 7,
+"w": 48
+},
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 48
+},
+"idle": {
+"fps": 7,
+"h": 48,
+"loop": true,
+"n": 5,
+"w": 48
+},
+"walk": {
+"fps": 10,
+"h": 48,
+"loop": true,
+"n": 7,
+"w": 48
+}
+},
+"float": true
+},
+"thornplant": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 31,
+"loop": false,
+"n": 7,
+"w": 31
+},
+"hurt": {
+"fps": 10,
+"h": 31,
+"loop": false,
+"n": 5,
+"w": 30
+},
+"idle": {
+"fps": 7,
+"h": 31,
+"loop": true,
+"n": 5,
+"w": 30
+}
+},
+"float": false
+},
+"thornqueen": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 87,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 91
+},
+"hurt": {
+"fps": 10,
+"h": 89,
+"loop": false,
+"n": 5,
+"w": 92
+},
+"idle": {
+"fps": 7,
+"h": 87,
+"loop": true,
+"n": 5,
+"w": 91
+},
+"walk": {
+"fps": 10,
+"h": 88,
+"loop": true,
+"n": 7,
+"w": 93
+}
+},
+"float": false
+},
+"thousandfaces": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 92,
+"hit": 4,
+"loop": false,
+"n": 7,
+"w": 95
+},
+"hurt": {
+"fps": 10,
+"h": 86,
+"loop": false,
+"n": 5,
+"w": 94
+},
+"idle": {
+"fps": 7,
+"h": 88,
+"loop": true,
+"n": 5,
+"w": 94
+},
+"walk": {
+"fps": 10,
+"h": 90,
+"loop": true,
+"n": 7,
+"w": 95
+}
+},
+"float": false
+},
+"tickimp": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 41,
+"loop": false,
+"n": 7,
+"w": 37
+},
+"hurt": {
+"fps": 10,
+"h": 42,
+"loop": false,
+"n": 5,
+"w": 37
+},
+"idle": {
+"fps": 7,
+"h": 43,
+"loop": true,
+"n": 5,
+"w": 35
+}
+},
+"float": true
+},
+"tomeswarm": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 28,
+"loop": false,
+"n": 5,
+"w": 23
+},
+"idle": {
+"fps": 7,
+"h": 29,
+"loop": true,
+"n": 5,
+"w": 23
+},
+"walk": {
+"fps": 10,
+"h": 28,
+"loop": true,
+"n": 7,
+"w": 22
+}
+},
+"float": true
+},
+"vampirebride": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 31,
+"loop": false,
+"n": 7,
+"w": 30
+},
+"hurt": {
+"fps": 10,
+"h": 31,
+"loop": false,
+"n": 5,
+"w": 29
+},
+"idle": {
+"fps": 7,
+"h": 31,
+"loop": true,
+"n": 5,
+"w": 25
+}
+},
+"float": true
+},
+"vatjelly": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 31,
+"loop": false,
+"n": 5,
+"w": 24
+},
+"idle": {
+"fps": 7,
+"h": 31,
+"loop": true,
+"n": 5,
+"w": 23
+},
+"walk": {
+"fps": 10,
+"h": 31,
+"loop": true,
+"n": 7,
+"w": 23
+}
+},
+"float": true
+},
+"voideye": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 42,
+"loop": false,
+"n": 7,
+"w": 42
+},
+"hurt": {
+"fps": 10,
+"h": 41,
+"loop": false,
+"n": 5,
+"w": 44
+},
+"idle": {
+"fps": 7,
+"h": 43,
+"loop": true,
+"n": 5,
+"w": 45
+}
+},
+"float": true
+},
+"voidwraith": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 88,
+"loop": false,
+"n": 5,
+"w": 79
+},
+"idle": {
+"fps": 7,
+"h": 85,
+"loop": true,
+"n": 5,
+"w": 82
+},
+"walk": {
+"fps": 10,
+"h": 88,
+"loop": true,
+"n": 7,
+"w": 81
+}
+},
+"float": true
+},
+"wareagle": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 30,
+"loop": false,
+"n": 7,
+"w": 29
+},
+"hurt": {
+"fps": 10,
+"h": 31,
+"loop": false,
+"n": 5,
+"w": 29
+},
+"idle": {
+"fps": 7,
+"h": 30,
+"loop": true,
+"n": 5,
+"w": 29
+},
+"walk": {
+"fps": 10,
+"h": 30,
+"loop": true,
+"n": 7,
+"w": 29
+}
+},
+"float": true
+},
+"warhound": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 35,
+"loop": false,
+"n": 5,
+"w": 45
+},
+"idle": {
+"fps": 7,
+"h": 35,
+"loop": true,
+"n": 5,
+"w": 45
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 46
+}
+},
+"float": false
+},
+"waterwisp": {
+"anims": {
+"attack": {
+"fps": 12,
+"h": 41,
+"loop": false,
+"n": 7,
+"w": 37
+},
+"hurt": {
+"fps": 10,
+"h": 42,
+"loop": false,
+"n": 5,
+"w": 37
+},
+"idle": {
+"fps": 7,
+"h": 41,
+"loop": true,
+"n": 5,
+"w": 37
+}
+},
+"float": true
+},
+"willowisp": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 37,
+"loop": false,
+"n": 5,
+"w": 42
+},
+"idle": {
+"fps": 7,
+"h": 38,
+"loop": true,
+"n": 5,
+"w": 42
+},
+"walk": {
+"fps": 10,
+"h": 38,
+"loop": true,
+"n": 7,
+"w": 42
+}
+},
+"float": true
+},
+"windwisp": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 46,
+"loop": false,
+"n": 5,
+"w": 38
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 37
+},
+"walk": {
+"fps": 10,
+"h": 46,
+"loop": true,
+"n": 7,
+"w": 37
+}
+},
+"float": true
+},
+"wraithlord": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 44,
+"loop": false,
+"n": 5,
+"w": 47
+},
+"idle": {
+"fps": 7,
+"h": 46,
+"loop": true,
+"n": 5,
+"w": 47
+},
+"walk": {
+"fps": 10,
+"h": 46,
+"loop": true,
+"n": 7,
+"w": 47
+}
+},
+"float": true
+},
+"yeti": {
+"anims": {
+"hurt": {
+"fps": 10,
+"h": 47,
+"loop": false,
+"n": 5,
+"w": 47
+},
+"idle": {
+"fps": 7,
+"h": 47,
+"loop": true,
+"n": 5,
+"w": 46
+},
+"walk": {
+"fps": 10,
+"h": 47,
+"loop": true,
+"n": 7,
+"w": 45
+}
+},
+"float": false
+}
+}

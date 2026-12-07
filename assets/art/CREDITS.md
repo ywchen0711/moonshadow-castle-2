@@ -3,6 +3,18 @@
 Pixel art used in *Moonshadow Castle II: Eclipse Requiem*. All packs below are free to use commercially.
 CC0 packs need no credit but are credited anyway; **CC-BY / OGA-BY packs must keep these credits.**
 
+## Characters, monsters and bosses: PixelLab
+
+- **pixellab** (`assets/art/pixellab/<id>/<anim>.png`): Rowan (the hero), Seline, Grim the Clockmaker, all 109 monster
+  species and all 30 bosses, generated for this game with PixelLab (<https://pixellab.ai>, used under its terms of
+  service: <https://pixellab.ai/termsofservice>) from the briefs in `tools/pixellab/spec.json`; unpacked by
+  `tools/pixellab/build_pl.py` and packed into `assets/sprites/` by `tools/build_sprites.py`.
+- They replace the sprites that came from the packs below (gothicvania hero and monsters, LuizMelo's monsters, wizards,
+  fire worm and hero knights, ars-notoria bosses, the LPC golem and spider, the treant, the red dragon, the bestiary
+  frogman and gargoyle, the Knight of Finlandia knights, the ice and steel golems, the creepy ghost) and the hand-drawn
+  `handdrawn` sheets. Those packs stay credited here: their files remain in `assets/art`, and some still serve the
+  portrait, effects and scenery.
+
 ## Attribution required (CC-BY 3.0 / OGA-BY 3.0)
 
 - **ars-notoria-bosses** by Balmer; original sprites by Stephen Challener (Redshrike) - CC-BY 3.0 - <https://opengameart.org/content/bosses-and-monsters-spritesheets-ars-notoria>

@@ -31,7 +31,7 @@ async function visit(url) {
       const SP = await import('./js/sprites.js'); if (SP.loadSprites) await SP.loadSprites();
       const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
       // the flying tome (Moonshadow Castle II drew it as a plain square before it had a sheet)
-      if (SP.hasSprite && SP.hasSprite('hd_tomeswarm')) { SP.drawSprite(x, 'hd_tomeswarm', 'idle', 0, 32, 48, {}); const d = x.getImageData(0, 0, 64, 64).data; book = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 100) book++; }
+      if (SP.hasSprite && SP.hasSprite('pl_tomeswarm')) { SP.drawSprite(x, 'pl_tomeswarm', 'idle', 0, 32, 48, {}); const d = x.getImageData(0, 0, 64, 64).data; book = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 100) book++; }
     } catch (e) { book = -2; }
     return { sheets: sheets.length, hashed: sheets.filter((e) => /\?h=/.test(e.name)).length, fromCache: sheets.filter((e) => e.transferSize === 0).length, book, ver: document.querySelector('.ver')?.textContent };
   }) : null;

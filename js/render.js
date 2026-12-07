@@ -240,6 +240,7 @@ function spriteHero(S, p, st) {
   else if (Math.abs(p.vx) > 10) { name = 'run'; t = p.anim; }
   if (!p.crouch) p.crouchAt = S.time;
   if (sliding) ctx.translate(0, 2);
+  if (p.hp <= 0) { ctx.translate(0, -9); ctx.rotate(-1.45); }   // dead: the last hurt frame, laid down on his back
   drawSpr(ctx, 'hero', name, t, 0, 0);
   // a weapon that is not a sword: its arc in its colour, so its reach shows
   const wi = p.eq.weapon, cls = wi ? I.BASES[wi.b].c : 'fist';
@@ -489,9 +490,16 @@ function drawProps(S) {
       if (q.near) { ctx.fillStyle = '#ffd8e0'; ctx.font = 'bold 7px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('SAVE', x + 10, y - 3); }
     } else if (q.kind === 'shop') {
       const x = q.x, y = q.y;
+      // Grim behind his counter, turned to the hero, chatting while the hero is at the counter
+      if (!drawSpr(ctx, 'npc_grim', q.near ? 'talk' : 'idle', S.time, x + 8, y + 30, { face: S.p.x + S.p.w / 2 < x + 8 ? -1 : 1 })) {
+        R(x + 2, y + 2, 12, 16, '#3a3a6a'); R(x + 4, y - 6, 8, 8, '#f0d8c0'); R(x + 3, y - 8, 10, 3, '#e8e8e8'); R(x + 4, y + 1, 8, 6, '#e8e8e8'); R(x + 9, y - 4, 2, 1, '#2a2a2a'); R(x + 5, y - 4, 2, 1, '#2a2a2a');
+      }
       R(x - 14, y + 16, 44, 14, '#4a2a14'); R(x - 14, y + 16, 44, 2, '#8a6030'); R(x + 18, y + 8, 6, 8, '#f4ead0'); R(x + 20, y + 4, 2, 4, '#ffb030');
-      R(x + 2, y + 2, 12, 16, '#3a3a6a'); R(x + 4, y - 6, 8, 8, '#f0d8c0'); R(x + 3, y - 8, 10, 3, '#e8e8e8'); R(x + 4, y + 1, 8, 6, '#e8e8e8'); R(x + 9, y - 4, 2, 1, '#2a2a2a'); R(x + 5, y - 4, 2, 1, '#2a2a2a');
       if (q.near) { ctx.fillStyle = '#ffe8a0'; ctx.font = 'bold 7px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('↑ SHOP', x + 8, y - 12); }
+    } else if (q.kind === 'npc') {
+      // Seline (room r3): she turns to the hero and speaks while he is near
+      const cx = q.x + q.w / 2, near = Math.abs(S.p.x + S.p.w / 2 - cx) < 48;
+      drawSpr(ctx, 'npc_' + q.who, near ? 'talk' : 'idle', S.time, cx, q.y + q.h, { face: S.p.x + S.p.w / 2 < cx ? -1 : 1 });
     } else if (q.kind === 'warp') {
       const cx = q.x + q.w / 2, fy = q.y + q.h, a = S.time * 2;
       ctx.strokeStyle = `rgba(120,220,255,${0.5 + Math.sin(S.time * 4) * 0.25})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, fy - 2, 16, 4, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1;

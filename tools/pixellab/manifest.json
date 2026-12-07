@@ -1,0 +1,1344 @@
+{
+ "note": "one entry per spec id: pixellab object id, facing of the base frame (right|left|none), animations done {name: pixellab display_name}",
+ "entries": {
+  "ghoul": {
+   "object": "5a083225-dec3-469d-ba49-19177b9db807",
+   "facing": "right",
+   "anims": {
+    "walk": "walk",
+    "attack": "attack",
+    "idle": "idle",
+    "hurt": "hurt"
+   }
+  },
+  "willowisp": {
+   "object": "7be09edb-4706-4b96-b7b6-702026fc81d9",
+   "facing": "check",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "bonesoldier": {
+   "object": "60e269ad-f454-4602-b7ce-4445671475cc",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "moatslime": {
+   "object": "d8d817e4-d6ee-4fd0-9cea-2d2ccd3eac55",
+   "facing": "check",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "skullcrawler": {
+   "object": "cfc31f27-55d3-4fba-a176-1f0f918a297a",
+   "facing": "check",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "bonearcher": {
+   "object": "731731d3-70a8-492d-9a90-4310bb5d7575",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "cryptwraith": {
+   "object": "b02cf9d2-2360-4284-b2de-b965a7e86914",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "eelman": {
+   "object": "81f18756-7d55-49a4-9837-07eabbb61bbd",
+   "facing": "check",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "jump": "jump",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "inkslime": {
+   "object": "8a998ca3-097d-455a-840b-952b6aac568f",
+   "facing": "check",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "astraleye": {
+   "object": "65d62197-16d4-48c8-86ab-d5e830b0dbe1",
+   "facing": "check",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "scribe": {
+   "object": "2d236a48-b715-487e-b176-3586324c7410",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "shelfmimic": {
+   "object": "575b322d-869b-4a0a-91b7-65a7c9ebc05c",
+   "facing": "check",
+   "anims": {
+    "closed": "closed",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "mothharpy": {
+   "object": "6f12602a-6f49-4c40-ab05-534dac4e4072",
+   "facing": "check",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "mossslime": {
+   "object": "bc33ba59-0fdd-47df-86fd-eff0b2e63690",
+   "facing": "check",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "rosewisp": {
+   "object": "2e68e412-d5e7-405a-9352-70afc7961f66",
+   "facing": "check",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "mandrake": {
+   "object": "490d5368-f198-469b-a984-4d375ab1236f",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "crow": {
+   "object": "333a9279-9f06-4bd6-88d9-fdb4ee7f94a8",
+   "facing": "right",
+   "anims": {
+    "idle": "idlex",
+    "walk": "walkx",
+    "hurt": "hurt"
+   }
+  },
+  "cryptbat": {
+   "object": "e4e43592-6b1c-4c5f-8803-c7c578bf8d8a",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "corpsespider": {
+   "object": "939d8421-ff71-4296-bbdd-70f3ab776778",
+   "facing": "none",
+   "anims": {
+    "hang": "hang",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "choirangel": {
+   "object": "e4e3a5c1-0c9e-4b64-969b-a196275913ab",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "mudfrog": {
+   "object": "96416f7a-d2e6-47f3-b3d0-3a5895159dc6",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "jump": "jump",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "chapeljelly": {
+   "object": "6ca0cd26-46e2-4242-b709-7bb3365a129f",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "tomeswarm": {
+   "object": "73a6bee1-b860-4f69-9474-b993fe38eefb",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "sageowl": {
+   "object": "46085ec5-c4f6-4ea1-940b-2148932558ff",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "thornplant": {
+   "object": "9c3004dd-be7b-4bf4-892f-952d79f1897a",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "cogbat": {
+   "object": "294fc151-50ee-46c2-b5ba-5d0cead0f333",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "brassowl": {
+   "object": "e1f3b8cf-4109-4cdb-8b9e-905352d850bc",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "springfrog": {
+   "object": "0984869f-0b40-440c-96a1-16dcc4b05c91",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "jump": "jump",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "vatjelly": {
+   "object": "4ff46b49-14c0-4347-99a3-6af0bdb25ed7",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "cavespider": {
+   "object": "3ee154eb-cda2-447e-9fa4-db379155ff5b",
+   "facing": "none",
+   "anims": {
+    "hang": "hang",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "minebat": {
+   "object": "95eefa5d-7776-448f-bca5-1e6ee4580f5c",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "stonemedusa": {
+   "object": "ddbfd526-6879-49ee-a962-f6e5daedc400",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "skyknight": {
+   "object": "dfe71d9c-f010-45a9-9350-a64b4693392d",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "wareagle": {
+   "object": "2dbf21b2-6f34-4847-9b8c-6c9bb4d62212",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "bloodbat": {
+   "object": "9a2574a3-7b93-471d-b532-c839db8ac7c7",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "vampirebride": {
+   "object": "7d9fe0ea-32d9-4ec0-a5c1-cd5e99859396",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "curtainbat": {
+   "object": "736c3f16-eace-408a-830d-cc285a1e1287",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "sewerfrog": {
+   "object": "b6761cd9-f557-4fe7-b790-03f4c506cd0a",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "jump": "jump",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "eeljelly": {
+   "object": "46ecbc15-2ce2-4f83-8679-76abf5828aec",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "seraph": {
+   "object": "2354f7ae-172f-46b2-bd17-7f8eb7d87a83",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "hedgewolf": {
+   "object": "0e84478b-5225-45d6-9d29-8042d6d27273",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "livingarmor": {
+   "object": "ea708972-936e-4ecd-93cb-e48032de78be",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "spearknight": {
+   "object": "76f97757-a5ab-45a4-9ed6-32c91d88b7c3",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "warhound": {
+   "object": "30d50670-3d47-40f2-8889-30187f9a8cfe",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "clocksoldier": {
+   "object": "ae250605-f4e8-4ada-8c0b-c8e2cc7d0237",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "tickimp": {
+   "object": "d7a234f8-01f2-49f4-9fa4-852d0e159322",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "pendulumgolem": {
+   "object": "add1453f-8d28-48d0-a17d-4871cee74ebb",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walkx",
+    "hurt": "hurt"
+   }
+  },
+  "homunculus": {
+   "object": "6b8a6d41-37c5-4988-b924-d2ca9656de12",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "acidslime": {
+   "object": "a50b1df8-323a-4203-a4f9-b6fb62435d1f",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "brain": {
+   "object": "f145d989-c67f-459b-86a5-08e3e1553527",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "stitchhound": {
+   "object": "daf82ad8-aa6f-4ca9-adc5-8d4a7707b7e2",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walkx",
+    "hurt": "hurt"
+   }
+  },
+  "crystalgolem": {
+   "object": "f43b5707-baf7-4e78-ad2c-d6a115a5f887",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "rocklizard": {
+   "object": "9c36d194-0058-4f79-852f-d86345696704",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "jump": "jump",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "moledemon": {
+   "object": "da270e22-ee90-4eea-96ad-28bbcd53625a",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "bellharpy": {
+   "object": "7c888e22-dcd7-46b4-9c77-63bc9a7a0bbe",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "ravenknight": {
+   "object": "625ecf03-c4db-41be-b963-2d74bd7c643b",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "chimewraith": {
+   "object": "05705051-05c2-4936-9768-40d31e39be82",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "stormharpy": {
+   "object": "754a98df-dd31-4b7c-bcff-64004dafcfdf",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "windwisp": {
+   "object": "4fa6146d-48c1-4354-ae7c-c41398184cb1",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walkx",
+    "hurt": "hurt"
+   }
+  },
+  "crossbowskeleton": {
+   "object": "42afc666-2f50-4ed3-8753-333efe610852",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "glassarmor": {
+   "object": "0a76efa7-3f15-4e81-8d21-d992f05900c8",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "shardeye": {
+   "object": "082e76cd-8d15-4cc0-bd73-c54d1adce1a1",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "mirrorimp": {
+   "object": "219ee774-89f5-45b3-902d-09f9f5e39e08",
+   "facing": "left",
+   "anims": {
+    "idle": "idle",
+    "attack": "attackx",
+    "hurt": "hurt"
+   }
+  },
+  "crimsonknight": {
+   "object": "915ab4f1-5c65-4cf2-a4c2-95040a0fb7c1",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "bloodslime": {
+   "object": "11d53571-dfb5-448c-9184-1705b7088729",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "hellimp": {
+   "object": "ac3b1340-5734-43c0-bd8f-668580bf76f6",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "frostwolf": {
+   "object": "531a19c9-5ea4-44a9-9010-131e90a9f726",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "icewisp": {
+   "object": "4212c40e-a58d-4cd1-bd05-96ae6e40a590",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "frozenknight": {
+   "object": "75c55291-1faf-4930-bd7d-e9a01395ba38",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "snowslime": {
+   "object": "2da0d906-cf10-453a-b4b6-ead3fd5bc205",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "yeti": {
+   "object": "f299b45d-7752-44b7-893b-51fca46a4860",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "frostharpy": {
+   "object": "cbc83a1b-8a3b-44fd-9d69-a8c79a6d2f4d",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "magmagolem": {
+   "object": "ffed2421-d73d-4b8a-849c-b7ff16457bbb",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "fireimp": {
+   "object": "5f3f2d67-f7ef-4575-a68b-12fe5c7f3fac",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "emberslime": {
+   "object": "82a160a2-8ef6-41a1-a0e5-20fa9f4210e3",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurtx"
+   }
+  },
+  "chainskeleton": {
+   "object": "6bd0e2bc-4473-43cd-9da0-6591fbdb6d45",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "puppet": {
+   "object": "738287bc-6828-4945-aeaf-3818eaf73f82",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "operaghost": {
+   "object": "01b9fbc0-1714-4931-84af-15ef5417806f",
+   "facing": "left",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "maskeye": {
+   "object": "20da56c6-bfb0-464c-af57-79816720f7ba",
+   "facing": "left",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "dancingarmor": {
+   "object": "ba335f43-5dc8-4ff9-bbc0-85261f787844",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "merman": {
+   "object": "c06ea86c-0ffb-4b45-a524-44fb709978d4",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "jump": "jump",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "crocman": {
+   "object": "c5c9d006-51a3-4c6e-81ca-f2e33a3f8b3d",
+   "facing": "left",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "drownedghoul": {
+   "object": "d36c3faa-16ee-40b2-ad40-ca0abefc5b41",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "waterwisp": {
+   "object": "4972c091-0c7d-411b-9c83-81b9c2686eaa",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "wraithlord": {
+   "object": "d47d6fb0-74d4-4f99-828d-da051c3f9d98",
+   "facing": "left",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "bonepillar": {
+   "object": "bd1574b0-3faf-4628-808b-472b6485df6e",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "voideye": {
+   "object": "bab0e863-bd77-45c4-a5c4-89796ebed0f1",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "attack": "attackx",
+    "hurt": "hurt"
+   }
+  },
+  "hellhound": {
+   "object": "76d1335d-ba3f-41d4-b402-8c8550dfaeaa",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "graverpriest": {
+   "object": "d17b92aa-a3b4-44c0-988f-c6eba93875b0",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "drownednun": {
+   "object": "6b8f338d-bf25-4742-b1f0-c511255ab693",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "axearmor": {
+   "object": "3c93861a-4edc-4ced-b140-a9474f2f6fbb",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "attack": "attackx",
+    "hurt": "hurt"
+   }
+  },
+  "shieldgargoyle": {
+   "object": "302d3c08-bd58-4d5e-811b-0655185006d6",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "arbalester": {
+   "object": "127a17a0-0589-4cf2-ac81-30767318adc5",
+   "facing": "left",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "alchemistghost": {
+   "object": "0b7ddd0b-ab9d-4316-8c11-07cb46c9ebbb",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "minerskeleton": {
+   "object": "5c135fef-a56f-4903-8b61-66b0c81664b1",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "belfrygargoyle": {
+   "object": "767f376c-bafd-4d70-806a-ca7bb5db14a2",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "mirrorghost": {
+   "object": "514a2a84-0e66-42fb-b7d3-aa8f27d0fa99",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "phantomlady": {
+   "object": "c9897186-1a75-4d93-8e7b-0b502f3955e3",
+   "facing": "left",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "redgargoyle": {
+   "object": "752adc5e-f75a-4fe3-9045-12e84b2be634",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "slaglizard": {
+   "object": "7becd5f9-ec34-4bbc-af56-5c2850e0d81b",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "jump": "jump",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "furnacedemon": {
+   "object": "c4de31db-a575-470a-af82-f0f9a82b46bf",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "stagedemon": {
+   "object": "d86619bb-1617-4660-9f5c-3a54aaa7895f",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "demonknight": {
+   "object": "52aff4cd-5349-42bb-84a7-53cdfbc73f35",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "voidwraith": {
+   "object": "f558af72-cc9b-4234-a4d9-f198dcd56689",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "chimerahound": {
+   "object": "6d0cf61f-1e7e-4bd7-b0ca-34496ec7c932",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "moondemon": {
+   "object": "fdf6d745-c0f0-4d9a-8f86-5524797636e2",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walkx",
+    "hurt": "hurtx"
+   }
+  },
+  "thornqueen": {
+   "object": "e138a9db-49f5-43f5-a2c4-a9d0cc88ceaa",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "bladearmor": {
+   "object": "981a9eff-919c-40ea-9d1d-b54a70001e9e",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "griffin": {
+   "object": "49248b2c-3563-474a-a770-423567176644",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "irontitan": {
+   "object": "6f867d3f-0502-4223-9ac3-e14c5f1ea9d3",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "crocking": {
+   "object": "b9c061ab-fa87-46a7-ba1a-73230616d570",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "bonereaper": {
+   "object": "103e98cf-9e7a-4165-85b7-3616e476f248",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "gatewarden": {
+   "object": "4d89a555-260b-445d-bf1a-e6ca0c989879",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "ossuaryking": {
+   "object": "8e5b5087-a907-4ccb-a472-db986f104edd",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "abbess": {
+   "object": "c735ff25-ed60-40f4-9f94-2f6aa7f9db67",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "magus": {
+   "object": "d0f1edbc-f15d-485f-8ec7-9a37c7f581b2",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "colossus": {
+   "object": "7ed42c7c-c32a-48db-a6e6-21c677aff1dc",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "behemoth": {
+   "object": "28b68953-6986-4c1b-a8af-52791e6355f1",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "rockworm": {
+   "object": "048d19b5-f9d4-4717-aff9-1dcb79cb2406",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "bellgargoyle": {
+   "object": "707a2504-1d72-4d49-ba92-dcfc240b1baa",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "mirrorshade": {
+   "object": "2d573ec9-8427-41db-92c6-de606c5ecf11",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "countess": {
+   "object": "b024b78e-d9c7-49a0-972c-2f929c754980",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "crystalwitch": {
+   "object": "533b9208-e977-49c5-9f2d-7e510f27db7c",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "diva": {
+   "object": "9d0a9277-0091-4de7-a76a-d7ce7cd411c9",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "mordain": {
+   "object": "f9f18992-27ff-48e4-9935-50caf2e72097",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "bonedragon": {
+   "object": "a32d7642-e6ba-42fc-8164-961a7fb86999",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "codex": {
+   "object": "fad44d75-d937-4bb1-84a8-f3cfa214286b",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "blighttreant": {
+   "object": "29586efa-f6c9-489e-9416-6082ce1cdacc",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "hourkeeper": {
+   "object": "eafde0fd-4bd9-44ad-aa9e-10cabf31d0fb",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "scorpionking": {
+   "object": "02ade364-fbcd-4545-af79-e272a7f49442",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "infernalengine": {
+   "object": "283ce038-3f89-4845-9088-8c6be49c7407",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "leviathan": {
+   "object": "10d75e74-e433-402d-8394-91c8d2e7203b",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "shade": {
+   "object": "5e38740e-794b-4cc8-9198-15222d128069",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "eclipseknight": {
+   "object": "c2ffe257-aa80-4645-9d3a-8032d884c91c",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hurt"
+   }
+  },
+  "darkpriest": {
+   "object": "818efe48-d518-4d5d-b80f-8945382b3e1b",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "siren": {
+   "object": "5ee06674-3ff3-4dd4-b809-20a2cf09b1fc",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "thousandfaces": {
+   "object": "b95994a7-d157-4ff8-bc71-99482ac164ba",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "hellhoundalpha": {
+   "object": "ce1626c2-0087-4bc4-a476-5c890572f811",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "moonless": {
+   "object": "b5489053-6258-4261-b063-fc22ad79ea62",
+   "facing": "none",
+   "anims": {
+    "idle": "idle",
+    "walk": "walk",
+    "attack": "attack",
+    "hurt": "hurt"
+   }
+  },
+  "hero": {
+   "character": "43559bf7-7516-415f-8326-b7f3175b3dbc",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "run": "run",
+    "attack": "attack",
+    "jump": "jump",
+    "crouch": "crouch",
+    "crouchslash": "crouchslash",
+    "hurt": "hurt",
+    "jumpattack": "jumpattack"
+   }
+  },
+  "seline": {
+   "character": "c9250a1e-44e9-4905-be2d-850e5a01ac67",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "talk": "talk"
+   }
+  },
+  "grim": {
+   "character": "c384a740-454f-4ebb-9037-4b9a44494ded",
+   "facing": "right",
+   "anims": {
+    "idle": "idle",
+    "talk": "talk"
+   }
+  }
+ }
+}

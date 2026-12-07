@@ -206,6 +206,7 @@ export function loadRoom(S, id, entry) {
   }
   if (SUB_SPOTS[id]) { const c = S.props.filter((q) => q.kind === 'candle')[1]; if (c) { c.sub = SUB_SPOTS[id]; c.big = true; } }
   if (r.special === 'save') { const s = spot(0, 0, 0.5); S.props.push({ kind: 'save', x: s.x, y: s.y - 40, w: 20, h: 40 }); }
+  if (id === 'r3') { const s = spot(0, 0, 0.22); S.props.push({ kind: 'npc', who: 'seline', x: s.x - 8, y: s.y - 40, w: 16, h: 40 }); }   // Seline waits by the coffin statue
   if (r.special === 'shop') { const s = spot(0, 0, 0.62); S.props.push({ kind: 'shop', x: s.x, y: s.y - 30, w: 16, h: 30 }); }
   if (r.special === 'warp') { const s = spot(0, 0, 0.5); S.props.push({ kind: 'warp', x: s.x - 16, y: s.y - 30, w: 32, h: 30 }); (S.flags.warps ||= {})[id] = 1; }
   // the way into the Reversed Castle (and back out)
