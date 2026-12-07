@@ -49,7 +49,7 @@ Everything you meet is new:
 | Move / crouch | ← → / ↓ | d-pad / left stick | stick |
 | Jump (again in the air: double jump) | Z / Space | A / ✕ | 跳 / Jump |
 | Attack | X | X / □ | 攻 / Atk |
-| Sub-weapon | ↑ + X, or C | Y / △ (or ↑ + X) | 副 / Sub |
+| Sub-weapon | C | Y / △ | 副 / Sub |
 | Backdash | A | B / ○ | 退 / Dash |
 | Bat form | S | LB | 蝠 / Bat |
 | Mist form (with the relic) | D | RB | 霧 / Mist |

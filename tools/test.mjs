@@ -276,6 +276,15 @@ console.log('explored after a short walk:', G.explored(G.newState(1)) + '%');
   }
   ok(big.length === 0, `every area's monsters look smaller than its boss${big.length ? ': ' + big.join(', ') : ''}`);
 }
+// up + attack is only an attack: the sub-weapon fires from its own button
+{
+  const S = G.newState(9); S.ents = []; S.p.eq.sub = I.makeItem('knives', 'n', 1); S.p.hearts = 30;
+  const h0 = S.p.hearts, n0 = S.ents.length;
+  for (let i = 0; i < 40; i++) G.update(S, 1 / 60, { up: true, pressed: i === 0 ? { attack: true } : {} });
+  ok(S.p.hearts === h0 && S.p.swing > 0, `up + attack swings the weapon and throws nothing (hearts ${h0} -> ${S.p.hearts})`);
+  G.update(S, 1 / 60, { pressed: { sub: true } });
+  ok(S.p.hearts < h0, `the sub button throws it (hearts ${h0} -> ${S.p.hearts})`);
+}
 // weapons: each class strikes with its own shape and reach (game.js swordBox)
 {
   const p = { x: 100, y: 100, w: 12, h: 38, face: 1, atkLow: false };

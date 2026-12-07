@@ -724,8 +724,8 @@ function updatePlayer(S, dt, inp) {
   // attack
   if (p.atkT > 0) { p.atkT -= dt; }
   else if (inp.pressed.attack && !busy && !sliding) {
-    if (inp.up && p.eq.sub) useSub(S);
-    else { p.atkT = p.atkDur = st.time; p.swing++; p.atkLow = p.crouch; sfx(S, 'swing'); if (p.dashT > 0) p.dashT = 0; }
+    // the sub-weapon has its own button only (C / Y / 副): up + attack is just an attack, so it never fires by mistake
+    p.atkT = p.atkDur = st.time; p.swing++; p.atkLow = p.crouch; sfx(S, 'swing'); if (p.dashT > 0) p.dashT = 0;
   }
   if (inp.pressed.sub && p.eq.sub && !busy && !sliding) useSub(S);
   if (p.atkT > 0) {
