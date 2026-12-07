@@ -188,7 +188,9 @@ for (const [id, E] of Object.entries(ENEMIES2)) {
   const key = 'pl_' + id; if (!SPRITES[key]) throw new Error('sprite for ' + id);
   E.spr = [key, null, 1];
   const [bw, bh] = SPRITES[key].body, [fw, fh] = BOXF[SPRITES[key].float ? 'float' : 'ground'];
-  [E.w, E.h] = HITBOX[id] && HITBOX[id][1] * 2 >= bh ? HITBOX[id] : [Math.max(10, Math.round(bw * fw)), Math.max(10, Math.round(bh * fh))];
+  // a sprite drawn smaller (build_sprites.py SHRINK): its body is already the new size; the kept old box shrinks with it
+  const k = SPRITES[key].shrink || 1, oh = bh / k;
+  [E.w, E.h] = HITBOX[id] && HITBOX[id][1] * 2 >= oh ? HITBOX[id].map((v) => Math.max(10, Math.round(v * k))) : [Math.max(10, Math.round(bw * fw)), Math.max(10, Math.round(bh * fh))];
 }
 
 // bosses: body, colours, how big, which attacks (and more of them below half health), the element of their magic

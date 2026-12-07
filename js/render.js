@@ -2,7 +2,7 @@
 // The canvas is scaled so that one unit = one game pixel; positions are rounded to whole pixels.
 import { TILE, CW, CH, AREAS, ITEMS, BOSSES, RELICS, ROOMS, ENEMIES, ROOM_GEAR, FINAL_ROOM } from './data.js';
 import { T } from './world.js';
-import { stats, expToNext, getRoom, subCost, swordBox } from './game.js';
+import { stats, expToNext, getRoom, subCost, swordBox, WEAPON_SHAPE } from './game.js';
 import { L, t, getLang } from './i18n.js';
 import * as I from './items.js';
 import { drawSprite as drawSpr, hasSprite, animTime, SPRITES } from './sprites.js';
@@ -247,14 +247,34 @@ function spriteHero(S, p, st) {
   if (atk && k > 0.1 && k < 0.6) drawSlash(p, st, k);
 }
 function drawSlash(p, st, k) {
-  const b = swordBox(p, st.reach), fx = p.x + p.w / 2, fy = p.y + p.h;
+  const b = swordBox(p, st.reach, st.cls), fx = p.x + p.w / 2, fy = p.y + p.h;
   const x0 = (p.face > 0 ? b.x - fx : fx - (b.x + b.w)) + (fx - Math.round(fx)) * p.face, y0 = b.y - Math.round(fy);
   const ry = b.h / 2, cy = y0 + ry, rx = b.w, wi = p.eq.weapon;
   const grow = Math.min(1, (k - 0.1) / 0.14), fade = k < 0.35 ? 1 : Math.max(0, 1 - (k - 0.35) / 0.25);
   const col = wi && wi.q === 'u' ? '255,214,120' : wi && wi.q === 'set' ? '140,255,140' : '246,236,220';
-  // a crescent: the outer edge reaches the far side of the box, top to bottom; swept from below up to the top
-  const a1 = Math.PI / 2, a0 = a1 - Math.PI * grow;
+  const shape = p.atkLow ? 'arc' : WEAPON_SHAPE[st.cls] || 'arc';
   ctx.save();
+  if (shape === 'thrust') {   // a stab: a pointed streak shooting out to the tip, with two speed lines
+    const tip = x0 + rx * grow, w2 = Math.max(2, b.h / 2 - 1);
+    ctx.fillStyle = `rgba(${col},${0.85 * fade})`;
+    ctx.beginPath(); ctx.moveTo(x0, cy - w2); ctx.lineTo(tip - 4, cy - 1); ctx.lineTo(tip, cy); ctx.lineTo(tip - 4, cy + 1); ctx.lineTo(x0, cy + w2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = `rgba(255,255,255,${0.9 * fade})`; ctx.fillRect(x0 + 2, Math.round(cy), Math.max(0, tip - x0 - 3), 1);
+    ctx.fillStyle = `rgba(${col},${0.5 * fade})`; ctx.fillRect(x0 + rx * 0.2, Math.round(cy - w2 - 2), rx * 0.5 * grow, 1); ctx.fillRect(x0 + rx * 0.35, Math.round(cy + w2 + 2), rx * 0.45 * grow, 1);
+    ctx.restore(); return;
+  }
+  if (shape === 'lash') {   // the whip: a wavy line cracking out to its full length, a spark at the tip
+    const tip = x0 + rx * grow;
+    ctx.strokeStyle = `rgba(${col},${0.9 * fade})`; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x0, cy);
+    for (let x = x0; x <= tip; x += 2) ctx.lineTo(x, cy + Math.sin((x - x0) * 0.35 + k * 20) * 3 * (1 - (x - x0) / (rx + 1)));
+    ctx.stroke(); ctx.lineWidth = 1;
+    if (grow >= 1) { ctx.fillStyle = `rgba(255,255,255,${fade})`; ctx.fillRect(Math.round(tip) - 1, Math.round(cy) - 3, 2, 7); ctx.fillRect(Math.round(tip) - 3, Math.round(cy) - 1, 7, 2); }
+    ctx.restore(); return;
+  }
+  // a crescent: the outer edge reaches the far side of the box, top to bottom; swept from below up to the top, or for an
+  // overhead chop from the top down
+  const chop = shape === 'chop';
+  const a1 = chop ? -Math.PI / 2 + Math.PI * grow : Math.PI / 2, a0 = chop ? -Math.PI / 2 : a1 - Math.PI * grow;
   ctx.fillStyle = `rgba(${col},${0.8 * fade})`;
   ctx.beginPath(); ctx.ellipse(x0, cy, rx, ry, 0, a0, a1); ctx.ellipse(x0 + rx * 0.35, cy, rx * 0.5, ry * 0.55, 0, a1, a0, true); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = `rgba(255,255,255,${0.9 * fade})`; ctx.lineWidth = 1;

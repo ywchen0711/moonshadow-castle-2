@@ -276,5 +276,19 @@ console.log('explored after a short walk:', G.explored(G.newState(1)) + '%');
   }
   ok(big.length === 0, `every area's monsters look smaller than its boss${big.length ? ': ' + big.join(', ') : ''}`);
 }
+// weapons: each class strikes with its own shape and reach (game.js swordBox)
+{
+  const p = { x: 100, y: 100, w: 12, h: 38, face: 1, atkLow: false };
+  const box = (id) => G.swordBox(p, I.BASES[id].reach, I.BASES[id].c);
+  const d = box('dagger'), sw = box('longsword'), sp = box('spear'), wh = box('leatherwhip'), gs = box('claymore'), ax = box('battleaxe'), ham = box('warhammer');
+  ok(d.w < sw.w && sw.w < sp.w && sp.w < wh.w, `reach grows dagger ${d.w} < sword ${sw.w} < spear ${sp.w} < whip ${wh.w}`);
+  ok(d.h < sw.h && sp.h < sw.h && wh.h <= sp.h, `stabs and lashes are narrow (dagger ${d.h}, spear ${sp.h}, whip ${wh.h} vs sword ${sw.h})`);
+  ok(gs.y < p.y && gs.h > sw.h, `a greatsword sweeps from above the head (${gs.y - p.y}, ${gs.h} tall)`);
+  ok(ax.y < p.y && ax.y + ax.h >= p.y + p.h && ham.y + ham.h >= p.y + p.h, 'an axe or hammer chops from above the head down to the floor');
+  const low = G.swordBox({ ...p, atkLow: true }, I.BASES.spear.reach, 'spear');
+  ok(low.y + low.h === p.y + p.h - 2 && low.w === sp.w, 'crouching, every weapon strikes low along the floor with its own reach');
+  const shapes = new Set(Object.values(I.BASES).filter((b) => b.reach).map((b) => { const q = G.swordBox(p, b.reach, b.c); return q.y + ':' + q.h; }));
+  ok(shapes.size >= 5, `${shapes.size} different strike shapes across the weapon classes`);
+}
 console.log(fail ? `${fail} FAILED` : 'all passed');
 process.exit(fail ? 1 : 0);

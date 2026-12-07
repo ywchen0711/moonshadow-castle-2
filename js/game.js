@@ -62,7 +62,7 @@ export function stats(p) {
   const dmin = Math.round(w.min * (1 + ed / 100)) + g('mind') + str, dmax = Math.max(dmin, Math.round(w.max * (1 + ed / 100)) + g('maxd') + str);
   const res = (k) => Math.min(75, g('res_' + k) + g('res_all'));
   const st = {
-    str, con, int, lck, dmin, dmax, atk: Math.round((dmin + dmax) / 2), time: Math.max(w.time * 0.45, w.time / (1 + g('ias') / 100)), reach: w.reach + (weapon ? 0 : 0), two: !!w.two,
+    str, con, int, lck, dmin, dmax, atk: Math.round((dmin + dmax) / 2), time: Math.max(w.time * 0.45, w.time / (1 + g('ias') / 100)), reach: w.reach + (weapon ? 0 : 0), two: !!w.two, cls: weapon ? I.BASES[p.eq.weapon.b].c : 'fist',
     def: Math.round(con + def * (1 + (weapon ? 0 : 0)) + g('def')), block: p.eq.shield ? Math.min(75, blk + g('block')) : 0,
     res: { fire: res('fire'), cold: res('cold'), ltng: res('ltng'), pois: res('pois') },
     elem: { fire: g('fire'), cold: g('cold'), ltng: g('ltng'), pois: g('pois'), holy: g('holy') },
@@ -731,7 +731,7 @@ function updatePlayer(S, dt, inp) {
   if (p.atkT > 0) {
     const k = 1 - p.atkT / p.atkDur;
     if (k > 0.15 && k < 0.8) {
-      const box = swordBox(p, st.reach);
+      const box = swordBox(p, st.reach, st.cls);
       for (const e of S.ents) if (!e.dead && e.swingHit !== p.swing && overlap(box, e)) { e.swingHit = p.swing; hitEnemy(S, e, weaponPacket(S), p.x + p.w / 2, 'sword'); }
       for (const c of S.props) if (c.kind === 'candle' && !c.gone && overlap(box, c)) breakCandle(S, c);
       // breakable walls
@@ -743,9 +743,20 @@ function updatePlayer(S, dt, inp) {
   // spikes of falling out (should not happen) — safety: put back in room
   if (p.y > S.R.H * TILE + 200) { p.y = 0; p.vy = 0; }
 }
-export function swordBox(p, reach) {
-  // standing: a wide arc from the chest to the knees (the hero is 38 px tall); crouching: low along the floor
-  const y = p.atkLow ? p.y + p.h - 12 : p.y + 8, h = p.atkLow ? 10 : Math.max(10, p.h - 16);
+// How each weapon class strikes (the hero is 38 px tall): its reach is the weapon's own number (items.js), the shape is
+// the class's. arc: a sweep from the chest to the knees. thrust: a narrow stab at chest height (daggers, rapiers, spears).
+// lash: the whip, the longest and thinnest. high: a big sweep from above the head to the shins (greatswords, the katana's
+// draw cut a little lower). chop: an overhead blow from above the head down to the floor (axes, maces, hammers).
+export const WEAPON_SHAPE = {
+  fist: 'arc', dagger: 'thrust', sword: 'arc', rapier: 'thrust', greatsword: 'high', axe: 'chop', greataxe: 'chop',
+  mace: 'chop', hammer: 'chop', spear: 'thrust', katana: 'high', whip: 'lash',
+};
+const SHAPE_Y = { arc: [8, -16], thrust: [11, -27], lash: [12, -30], high: [-8, 2], chop: [-14, 14] };   // [top below p.y, height beyond p.h]
+export function swordBox(p, reach, cls = 'sword') {
+  // crouching: every weapon strikes low along the floor
+  if (p.atkLow) return { x: p.face > 0 ? p.x + p.w - 2 : p.x - reach + 2, y: p.y + p.h - 12, w: reach, h: 10 };
+  const shape = WEAPON_SHAPE[cls] || 'arc', [dy, dh] = SHAPE_Y[shape];
+  const y = p.y + dy, h = Math.max(8, p.h + dh - (cls === 'katana' ? 6 : cls === 'mace' ? 6 : 0));
   return { x: p.face > 0 ? p.x + p.w - 2 : p.x - reach + 2, y, w: reach, h };
 }
 function canStand(S, p) { return !boxSolid(S, p.x, p.y + p.h - PH.H, p.w, PH.H); }

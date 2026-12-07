@@ -31,6 +31,41 @@ for _id, _s in PL.items():
     SPRITES[_key] = dict(float=_s['float'], anims={an: A(f'pixellab/{_id}/{an}.png', a['w'], a['h'], a['n'], a['fps'], loop=a['loop'], hit=a.get('hit'))
                                                    for an, a in _s['anims'].items()})
 
+# Monsters drawn smaller than their PixelLab art (the hero stands 43 px): giants come down to about 1.4x the hero, the
+# tall regulars and gargoyles to about 1.15x, the slimes, floating eyes, brains and wisps by a quarter. The art is
+# shrunk here, once, with a pixel-art downscale (box filter, hard alpha, every colour snapped back to the art's own
+# palette) rather than scaled when drawn, so it stays on the game's pixel grid. monsters.js shrinks their hitboxes to match.
+SHRINK = {
+    'furnacedemon': 0.7, 'demonknight': 0.7, 'stagedemon': 0.7, 'voidwraith': 0.7, 'moondemon': 0.73, 'chimerahound': 0.75,
+    'belfrygargoyle': 0.8, 'shieldgargoyle': 0.8, 'redgargoyle': 0.8,
+    'graverpriest': 0.8, 'arbalester': 0.8, 'phantomlady': 0.8, 'axearmor': 0.8, 'alchemistghost': 0.8, 'minerskeleton': 0.8,
+    'drownednun': 0.82, 'mirrorghost': 0.82,
+    'inkslime': 0.75, 'mossslime': 0.75, 'bloodslime': 0.78, 'acidslime': 0.8, 'snowslime': 0.8, 'moatslime': 0.8,
+    'shardeye': 0.72, 'voideye': 0.72, 'maskeye': 0.8, 'astraleye': 0.8, 'brain': 0.8,
+    'rosewisp': 0.75, 'waterwisp': 0.75, 'icewisp': 0.75, 'willowisp': 0.8, 'windwisp': 0.78,
+}
+
+def shrink(f, k, pal):
+    """a frame at k of its size, kept pixel art: area-averaged colour, hard edges, the art's own colours"""
+    import numpy as np
+    w, h = max(1, round(f.width * k)), max(1, round(f.height * k))
+    a = np.asarray(f, dtype=np.float32)
+    pre = a.copy(); pre[..., :3] *= a[..., 3:4] / 255.0          # premultiply so transparent pixels add no colour
+    small = np.asarray(Image.fromarray(pre.astype(np.uint8), 'RGBA').resize((w, h), Image.BOX), dtype=np.float32)
+    al = small[..., 3]
+    rgb = small[..., :3] / np.maximum(al[..., None], 1) * 255.0
+    d = ((rgb[:, :, None, :] - pal[None, None, :, :]) ** 2).sum(-1)   # nearest colour of the art's palette
+    out = np.zeros((h, w, 4), np.uint8)
+    out[..., :3] = pal[d.argmin(-1)]
+    out[..., 3] = np.where(al >= 110, 255, 0)
+    return Image.fromarray(out, 'RGBA')
+
+def palette_of(frames):
+    import numpy as np
+    px = np.concatenate([np.asarray(f).reshape(-1, 4) for f in frames])
+    px = px[px[:, 3] > 200][:, :3]
+    return np.unique(px, axis=0).astype(np.float32)
+
 # sprites drawn facing left in their source art (the game flips them to face right): none, build_pl.py mirrors those
 FACE_LEFT = set()
 
@@ -58,9 +93,12 @@ def build():
     data = {}
     for key, S in SPRITES.items():
         rows, meta = [], {}
+        k = SHRINK.get(key[3:]) if key.startswith('pl_') else None
+        pal = palette_of([f for a in S['anims'].values() for f in frames_of(a)]) if k else None
         for name, a in S['anims'].items():
             fr = frames_of(a)
             if not fr: raise SystemExit(f'{key}.{name}: no frames in {a["file"]}')
+            if k: fr = [shrink(f, k, pal) for f in fr]
             boxes = [f.getbbox() for f in fr]
             x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
             x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
@@ -82,6 +120,7 @@ def build():
         first = meta.get('idle') or meta.get('walk') or next(iter(meta.values()))
         h_ = hashlib.sha1(open(os.path.join(OUT, key + '.png'), 'rb').read()).hexdigest()[:10]   # the URL changes with the art: never a stale cached sheet
         data[key] = dict(src=f'assets/sprites/{key}.png?h={h_}', float=bool(S.get('float')), left=key in FACE_LEFT, body=[first['w'], first['h']], anims=meta)
+        if k: data[key]['shrink'] = k
         print(f'{key:12s} {W}x{H}  ' + ' '.join(f'{n}:{m["n"]}' for n, m in meta.items()))
     js = ('// Built by tools/build_sprites.py from the art packs in assets/art (see assets/art/CREDITS.md). Do not edit.\n'
           '// Per sprite: its sheet, whether it flies, whether it faces left in the sheet, its body size, and per animation the row (y), cell size (w, h), frame\n'
