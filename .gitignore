@@ -1,3 +1,4 @@
 node_modules/
 shots/
 assets/_*staging*/
+__pycache__/
