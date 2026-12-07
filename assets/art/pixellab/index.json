@@ -1955,59 +1955,59 @@
 "anims": {
 "attack": {
 "fps": 22,
-"h": 46,
+"h": 44,
 "loop": false,
 "n": 7,
-"w": 54
+"w": 51
 },
 "crouch": {
 "fps": 12,
 "h": 44,
 "loop": false,
 "n": 5,
-"w": 36
+"w": 41
 },
 "crouchslash": {
 "fps": 20,
-"h": 33,
+"h": 44,
 "loop": false,
 "n": 5,
-"w": 44
+"w": 36
 },
 "hurt": {
 "fps": 10,
-"h": 44,
+"h": 45,
 "loop": false,
 "n": 3,
-"w": 37
+"w": 39
 },
 "idle": {
 "fps": 6,
-"h": 45,
+"h": 43,
 "loop": true,
 "n": 4,
-"w": 30
+"w": 27
 },
 "jump": {
 "fps": 10,
-"h": 48,
+"h": 45,
 "loop": false,
 "n": 5,
-"w": 49
+"w": 37
 },
 "jumpattack": {
 "fps": 22,
-"h": 46,
+"h": 48,
 "loop": false,
 "n": 7,
-"w": 42
+"w": 31
 },
 "run": {
 "fps": 14,
-"h": 44,
+"h": 45,
 "loop": true,
-"n": 8,
-"w": 42
+"n": 9,
+"w": 40
 }
 },
 "float": false

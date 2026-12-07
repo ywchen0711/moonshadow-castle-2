@@ -1325,17 +1325,17 @@
    }
   },
   "hero": {
-   "character": "43559bf7-7516-415f-8326-b7f3175b3dbc",
+   "character": "c256bfd8-c150-4628-b49d-034904915803",
    "facing": "right",
    "anims": {
     "idle": "idle",
-    "run": "run4",
+    "run": "run",
     "attack": "attack",
     "jump": "jump",
-    "crouch": "crouch3",
+    "crouch": "crouch",
     "crouchslash": "crouchslash2",
-    "hurt": "hurt3",
-    "jumpattack": "jumpattack"
+    "hurt": "hurt2",
+    "jumpattack": "jumpattack2"
    }
   },
   "seline": {
