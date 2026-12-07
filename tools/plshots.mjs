@@ -30,6 +30,8 @@ const room = (id, opts = {}) => {
   const blank = { left: 0, right: 0, up: 0, down: 0, jump: 0, attack: 0, sub: 0, dash: 0, bat: 0, pressed: {} };
   for (let i = 0; i < (opts.ticks ?? 60); i++) { G.update(S, 1 / 60, blank); S.ev.length = 0; }
   window.__skipDialog();
+  // a boss flies about and warps during the ticks: stand the hero 150 px from where it is now, so it is in the shot
+  if (S.boss && opts.ticks > 100) { S.p.x = Math.max(16, Math.min(R.W * 16 - 32, S.boss.x + (S.boss.x > R.W * 8 ? -150 : 150 + S.boss.w))); S.p.y = R.floorY(0) * 16 - S.p.h; S.p.face = Math.sign(S.boss.x - S.p.x) || 1; S.cam.x = null; }
   if (opts.freeze !== false) { S.p.inv = 0; S.p.hurtT = 0; window.__freeze = true; }   // no blinking hero in the shot
 };
 const ids = await p.evaluate(async () => {
@@ -47,6 +49,7 @@ const inRoom = (id, opts) => p.evaluate(`${roomSrc}(${JSON.stringify(id)}, ${JSO
 for (const [k, id] of Object.entries(ids)) {
   if (!id) continue;
   await inRoom(id, { ticks: k.endsWith('boss') || k === 'moonless' ? 150 : 40 });
+  if (k.endsWith('boss') || k === 'moonless') console.log(k, await p.evaluate(() => { const S = window.__msc.S, e = S.boss; return e ? `${e.kind} st=${e.st} vis=${e.vis ?? 1} x=${Math.round(e.x)} y=${Math.round(e.y)} hero=${Math.round(S.p.x)}` : 'no boss'; }));
   await sleep(250); const el = await p.$('canvas'); await el.screenshot({ path: join(OUT, k + '.png') });
 }
 // the shop (r8) and Seline (r3)

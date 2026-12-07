@@ -65,7 +65,7 @@ function roomLayer(R0) {
   // ---- solid tiles
   for (let y = 0; y < R0.H; y++) for (let x = 0; x < R0.W; x++) {
     const tt = tiles[y][x], bx = x * TILE, by = y * TILE;
-    const wt = (tt === T.SOLID || tt === T.BREAK) && envReady() ? wallTile(A, { u: air(x, y - 1), d: air(x, y + 1), l: air(x - 1, y), r: air(x + 1, y) }) : null;
+    const wt = (tt === T.SOLID || tt === T.BREAK) && envReady() ? wallTile(A, { u: air(x, y - 1), d: air(x, y + 1), l: air(x - 1, y), r: air(x + 1, y) }, x, y) : null;
     if (wt) {
       ctx.drawImage(wt.img, wt.sx, wt.sy, 16, 16, bx, by, 16, 16);
       if (air(x, y - 1) && (A.style === 'crypt' || A.style === 'garden') && rnd() < 0.4) R(bx + rnd() * 12, by + 2, 3, 2 + rnd() * 3, A.style === 'garden' ? '#4a7a3a' : '#3e5a3a');

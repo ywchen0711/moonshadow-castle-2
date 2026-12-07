@@ -107,21 +107,22 @@
    "object": "575b322d-869b-4a0a-91b7-65a7c9ebc05c",
    "facing": "check",
    "anims": {
-    "closed": "closed",
+    "closed": "closedx",
     "idle": "idle",
     "walk": "walk",
     "hurt": "hurt"
    }
   },
   "mothharpy": {
-   "object": "6f12602a-6f49-4c40-ab05-534dac4e4072",
-   "facing": "check",
+   "object": "88d88f6a-990f-4a2b-bd76-11dad0802c0c",
+   "facing": "right",
    "anims": {
     "idle": "idle",
     "walk": "walk",
     "attack": "attack",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake (create_image_pro_flash side profile -> create_object_pro_flash)"
   },
   "mossslime": {
    "object": "bc33ba59-0fdd-47df-86fd-eff0b2e63690",
@@ -405,13 +406,14 @@
    }
   },
   "warhound": {
-   "object": "30d50670-3d47-40f2-8889-30187f9a8cfe",
+   "object": "5208550b-d593-4a50-a9a6-ba90f4910763",
    "facing": "right",
    "anims": {
     "idle": "idle",
     "walk": "walk",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake"
   },
   "clocksoldier": {
    "object": "ae250605-f4e8-4ada-8c0b-c8e2cc7d0237",
@@ -441,13 +443,14 @@
    }
   },
   "homunculus": {
-   "object": "6b8a6d41-37c5-4988-b924-d2ca9656de12",
-   "facing": "none",
+   "object": "0eaeab42-a319-4455-adf1-a2186ed2802a",
+   "facing": "right",
    "anims": {
     "idle": "idle",
     "walk": "walk",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake"
   },
   "acidslime": {
    "object": "a50b1df8-323a-4203-a4f9-b6fb62435d1f",
@@ -477,13 +480,14 @@
    }
   },
   "crystalgolem": {
-   "object": "f43b5707-baf7-4e78-ad2c-d6a115a5f887",
-   "facing": "none",
+   "object": "89a7d2b5-fd13-4b45-a674-e41328a9af08",
+   "facing": "right",
    "anims": {
     "idle": "idle",
     "walk": "walk",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake"
   },
   "rocklizard": {
    "object": "9c36d194-0058-4f79-852f-d86345696704",
@@ -534,14 +538,15 @@
    }
   },
   "stormharpy": {
-   "object": "754a98df-dd31-4b7c-bcff-64004dafcfdf",
-   "facing": "none",
+   "object": "52176841-989a-494b-a13a-e04b31e9690b",
+   "facing": "right",
    "anims": {
     "idle": "idle",
     "walk": "walk",
     "attack": "attack",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake"
   },
   "windwisp": {
    "object": "4fa6146d-48c1-4354-ae7c-c41398184cb1",
@@ -652,13 +657,14 @@
    }
   },
   "yeti": {
-   "object": "f299b45d-7752-44b7-893b-51fca46a4860",
-   "facing": "none",
+   "object": "b83176a2-09e1-4244-939f-e803eaf6db31",
+   "facing": "right",
    "anims": {
     "idle": "idle",
     "walk": "walk",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake"
   },
   "frostharpy": {
    "object": "cbc83a1b-8a3b-44fd-9d69-a8c79a6d2f4d",
@@ -698,13 +704,14 @@
    }
   },
   "chainskeleton": {
-   "object": "6bd0e2bc-4473-43cd-9da0-6591fbdb6d45",
+   "object": "15d89388-d420-4158-954f-1311465d9cf1",
    "facing": "right",
    "anims": {
     "idle": "idle",
     "attack": "attack",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake"
   },
   "puppet": {
    "object": "738287bc-6828-4945-aeaf-3818eaf73f82",
@@ -716,13 +723,14 @@
    }
   },
   "operaghost": {
-   "object": "01b9fbc0-1714-4931-84af-15ef5417806f",
-   "facing": "left",
+   "object": "136ebaa4-059d-4e3a-8656-da3826293b73",
+   "facing": "right",
    "anims": {
     "idle": "idle",
     "attack": "attack",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake"
   },
   "maskeye": {
    "object": "20da56c6-bfb0-464c-af57-79816720f7ba",
@@ -835,13 +843,14 @@
    }
   },
   "axearmor": {
-   "object": "3c93861a-4edc-4ced-b140-a9474f2f6fbb",
-   "facing": "none",
+   "object": "26021a1f-b658-41bb-90db-95ac5c72cf47",
+   "facing": "right",
    "anims": {
     "idle": "idle",
-    "attack": "attackx",
+    "attack": "attack",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake"
   },
   "shieldgargoyle": {
    "object": "302d3c08-bd58-4d5e-811b-0655185006d6",
@@ -975,13 +984,14 @@
    }
   },
   "moondemon": {
-   "object": "fdf6d745-c0f0-4d9a-8f86-5524797636e2",
-   "facing": "none",
+   "object": "f4ea9dba-af80-4d47-9ba7-5a21b7de3d7b",
+   "facing": "right",
    "anims": {
     "idle": "idle",
-    "walk": "walkx",
-    "hurt": "hurtx"
-   }
+    "walk": "walk",
+    "hurt": "hurt"
+   },
+   "remade": "2026-12-07 side-view remake"
   },
   "thornqueen": {
    "object": "e138a9db-49f5-43f5-a2c4-a9d0cc88ceaa",
@@ -994,14 +1004,15 @@
    }
   },
   "bladearmor": {
-   "object": "981a9eff-919c-40ea-9d1d-b54a70001e9e",
-   "facing": "none",
+   "object": "ced156bc-487b-4559-a5e5-e8f430fabac7",
+   "facing": "right",
    "anims": {
     "idle": "idle",
     "walk": "walk",
     "attack": "attack",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake"
   },
   "griffin": {
    "object": "49248b2c-3563-474a-a770-423567176644",
@@ -1014,14 +1025,15 @@
    }
   },
   "irontitan": {
-   "object": "6f867d3f-0502-4223-9ac3-e14c5f1ea9d3",
-   "facing": "none",
+   "object": "ffa4b6a3-72e9-4b22-b995-4d3a299917a5",
+   "facing": "right",
    "anims": {
     "idle": "idle",
     "walk": "walk",
     "attack": "attack",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake (create_image_pro_flash side profile -> create_object_pro_flash)"
   },
   "crocking": {
    "object": "b9c061ab-fa87-46a7-ba1a-73230616d570",
@@ -1034,14 +1046,15 @@
    }
   },
   "bonereaper": {
-   "object": "103e98cf-9e7a-4165-85b7-3616e476f248",
-   "facing": "none",
+   "object": "dc38e38f-3bd4-476d-9347-ed2a601ba642",
+   "facing": "right",
    "anims": {
     "idle": "idle",
     "walk": "walk",
     "attack": "attack",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake at 128 px"
   },
   "gatewarden": {
    "object": "4d89a555-260b-445d-bf1a-e6ca0c989879",
@@ -1084,14 +1097,15 @@
    }
   },
   "colossus": {
-   "object": "7ed42c7c-c32a-48db-a6e6-21c677aff1dc",
-   "facing": "none",
+   "object": "7b51aaa9-2055-41bd-a35c-26e779070705",
+   "facing": "right",
    "anims": {
     "idle": "idle",
     "walk": "walk",
     "attack": "attack",
     "hurt": "hurt"
-   }
+   },
+   "remade": "2026-12-07 side-view remake at 128 px"
   },
   "behemoth": {
    "object": "28b68953-6986-4c1b-a8af-52791e6355f1",
@@ -1315,12 +1329,12 @@
    "facing": "right",
    "anims": {
     "idle": "idle",
-    "run": "run",
+    "run": "run4",
     "attack": "attack",
     "jump": "jump",
-    "crouch": "crouch",
-    "crouchslash": "crouchslash",
-    "hurt": "hurt",
+    "crouch": "crouch3",
+    "crouchslash": "crouchslash2",
+    "hurt": "hurt3",
     "jumpattack": "jumpattack"
    }
   },

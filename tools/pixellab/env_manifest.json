@@ -1,0 +1,116 @@
+{
+ "sky": {
+  "file": "assets/env_pl/sky.png",
+  "pixellab_ids": [
+   "e27d7d8a-3d2c-44a6-8b1f-b60dc17b3456"
+  ],
+  "size": "384x224",
+  "seamless": true,
+  "notes": "create_image_pro, style anchor for the set. Not tiled by the game (stretched to screen); moon upper right, light haze at the bottom. Gamma 2.06 applied to move mean brightness toward the original art (env.js recolours by luminance)."
+ },
+ "mountains": {
+  "file": "assets/env_pl/mountains.png",
+  "pixellab_ids": [
+   "a8ec1000-d532-4d69-8e3d-948b59fd6fe5"
+  ],
+  "size": "192x179",
+  "seamless": true,
+  "notes": "create_image_pro (sky as style). Transparent below the ridge was filled with solid dark grey (#2d2d2d) to the bottom edge. Wraps cleanly (edge diff below inner diff). Gamma 1.27 applied to move mean brightness toward the original art (env.js recolours by luminance)."
+ },
+ "woods2": {
+  "file": "assets/env_pl/woods2.png",
+  "pixellab_ids": [
+   "6247e388-ee37-4e99-aa28-99f758b66732"
+  ],
+  "size": "208x256",
+  "seamless": true,
+  "notes": "create_image_pro (sky as style). Two gnarled trunks framing the tile; edges join acceptably as generated (edge diff ~ inner diff). Ground fills bottom; transparent sky."
+ },
+ "silhouette": {
+  "file": "assets/env_pl/silhouette.png",
+  "pixellab_ids": [
+   "96c19153-220d-4b02-8181-e2a0b61262f3"
+  ],
+  "size": "256x176",
+  "seamless": true,
+  "notes": "create_image_pro (sky as style). Dark castle/town skyline with towers and spires; ground row extended down to the bottom edge. Edges join visually (dark mass to dark mass). Mostly very dark by design. Gamma 0.82 applied to move mean brightness toward the original art (env.js recolours by luminance)."
+ },
+ "cavewalls": {
+  "file": "assets/env_pl/cavewalls.png",
+  "pixellab_ids": [
+   "fc71a3bc-8b4a-400c-b04f-923814580653"
+  ],
+  "size": "512x288",
+  "seamless": true,
+  "notes": "create_image_pro at 256x288, repeated twice to 512x288. Large pure-black gaps cut to transparent (27%) so cavebg shows through, like the original. Horizontal wrap clean; vertical wrap is floor-rocks meeting stalactites (rock-to-rock, visible but acceptable). Gamma 1.2 applied to move mean brightness toward the original art (env.js recolours by luminance)."
+ },
+ "interior": {
+  "file": "assets/env_pl/interior.png",
+  "pixellab_ids": [
+   "eb306e75-30d2-41b6-9f93-e2496145a138"
+  ],
+  "size": "960x304",
+  "seamless": true,
+  "notes": "create_image_pro at 320x304, repeated 3x to 960x304. Pillars at both edges join cleanly horizontally; vertical repeat stacks pillar base onto capital (reads as another storey). Opaque, mid-dark with bright moonlit window. Gamma 1.35 applied to move mean brightness toward the original art (env.js recolours by luminance)."
+ },
+ "church": {
+  "file": "assets/env_pl/church.png",
+  "pixellab_ids": [
+   "ae002509-cfd5-4945-9fdd-4b114d16fcfd"
+  ],
+  "size": "624x192",
+  "seamless": true,
+  "notes": "create_image_pro at 312x192, repeated 2x to 624x192. Rose window, arcade, organ pipes, pews. Horizontal wrap clean; vertical repeat stacks floor ledge under the next tier (acceptable). Opaque (original had 10% transparency; nothing in env.js depends on it)."
+ },
+ "graves": {
+  "file": "assets/env_pl/graves.png",
+  "pixellab_ids": [
+   "1c8d3e42-f342-44f6-86c2-868d42e75480",
+   "57f09669-d5a0-48d0-9270-f2f4d228db97"
+  ],
+  "size": "384x123",
+  "seamless": true,
+  "notes": "create_image_pro (sky as style) + inpaint_image over the wrap seam (rolled half a width, 40px strip). Tombstones, celtic crosses, dead tree, iron fence; ground to bottom edge, transparent sky."
+ },
+ "woods1": {
+  "file": "assets/env_pl/woods1.png",
+  "pixellab_ids": [
+   "67325b7b-5fb4-4c9e-9653-f8d731b5863f",
+   "a7a95e23-8fbd-4d7c-b6ed-e4ed23e78684"
+  ],
+  "size": "208x256",
+  "seamless": true,
+  "notes": "create_image_pro (sky as style) + inpaint_image over the wrap seam (new central trunk). Far dead forest with hanging moss; transparent sky."
+ },
+ "cavebg": {
+  "file": "assets/env_pl/cavebg.png",
+  "pixellab_ids": [
+   "277654e4-0756-44a9-b0f9-97be8f4257d8"
+  ],
+  "size": "192x288",
+  "seamless": true,
+  "notes": "create_image_pixflux img2img (init = cavewalls art, contrast compressed). Low-contrast far cave. Wraps horizontally as generated; vertical wrap made by a 40-row Bayer-dithered crossfade into a mirror of the top rows (free). First pixflux try 39ac66ea rejected (bright opening, not tileable). Checked in game: the crossfade band sits in rows 248-288, which a one-screen-high cave room never shows (the layer is drawn from y=-288 at camera 0) and cavewalls covers most of it elsewhere; left as is."
+ },
+ "bricks9": {
+  "file": "assets/env_pl/bricks9.png",
+  "pixellab_ids": [
+   "91a645f3-7b18-4385-9693-b2d4473ae202"
+  ],
+  "size": "48x48",
+  "seamless": true,
+  "notes": "create_image_pro 16x16 tileable texture (64 candidates, picked #27, wraps on all sides) as the centre tile; corners/edges derived from it by code: light 3-row cap + dark line on top, dark outline + highlight on the left, shaded right and bottom. Layout = wallTile (col 0/1/2 = left-open/neither/right-open, row 0/1/2 = top-open/neither/bottom-open). Gamma 0.78 to match original brightness. Rejected: sidescroller tilesets 5c69b17d (standard) and 0e6846f1 (pro) - wang corner tiles reassembled poorly / noisy."
+ },
+ "rock9": {
+  "file": "assets/env_pl/rock9.png",
+  "pixellab_ids": [
+   "8f8b2357-76ba-4092-bd02-7f11f96aa676",
+   "365d7d2d-5144-4923-bf3c-5964a466850c"
+  ],
+  "size": "144x144",
+  "seamless": true,
+  "notes": "create_image_pro 16x16 tileable texture (64 candidates, picked #20) as the centre; edges by code: jagged light rim (1-2 px transparent notches) on top, outlines on sides/bottom. Gamma 1.08. Rejected tilesets 3a277ffe (standard, green crystals) and b1905f4a (pro, noisy). 16 px repeat is visible on large walls. 2026-12-07: replaced by a 3x3 atlas of 48x48 autotile blocks (tools/pixellab/build_rock9.py): centres cut from a 48x48 seamless rock texture (create_image_pro 365d7d2d, candidate 10, the texture inside its 64x64 canvas, matched to the old centre's brightness), rims copied from the first rock9 (tools/pixellab/_rock9_single.png); js/env.js wallTile picks the block by tile position, so big walls repeat every 48 px."
+ },
+ "_skipped": {
+  "notes": "townfar, townmid, castle, clouds not generated: loaded by env.js but never drawn."
+ }
+}

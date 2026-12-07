@@ -15,6 +15,17 @@ CC0 packs need no credit but are credited anyway; **CC-BY / OGA-BY packs must ke
   `handdrawn` sheets. Those packs stay credited here: their files remain in `assets/art`, and some still serve the
   portrait, effects and scenery.
 
+## Environment (wall tiles and backdrops): PixelLab
+
+- **env_pl** (`assets/env_pl/*.png`, loaded by `js/env.js`): the brick and rock wall tiles, the night sky, mountains,
+  castle skyline, graveyard, the two forest layers, the hall, church and cave backdrops, generated for this game with
+  PixelLab (<https://pixellab.ai>, used under its terms of service: <https://pixellab.ai/termsofservice>); how each was
+  made is recorded in `tools/pixellab/env_manifest.json`. The rock tiles are a 3x3 atlas cut from one seamless texture
+  by `tools/pixellab/build_rock9.py`.
+- They replace the backdrops and wall tiles that `tools/build_env.py` built into `assets/env` from the packs below
+  (gothicvania, Kiira, IndieSquid, ansimuz and others). `assets/env` is no longer loaded by the game; those packs stay
+  credited here because their files remain in `assets/art` and some still serve the portrait, effects and scenery.
+
 ## Attribution required (CC-BY 3.0 / OGA-BY 3.0)
 
 - **ars-notoria-bosses** by Balmer; original sprites by Stephen Challener (Redshrike) - CC-BY 3.0 - <https://opengameart.org/content/bosses-and-monsters-spritesheets-ars-notoria>

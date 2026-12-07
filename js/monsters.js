@@ -234,7 +234,7 @@ export const BOSSES2 = {
 const BHITBOX = {
   gatewarden: [46, 104], ossuaryking: [46, 104], abbess: [39, 87], magus: [35, 102], thornqueen: [38, 82], bladearmor: [32, 69], colossus: [47, 103],
   behemoth: [63, 63], rockworm: [52, 79], bellgargoyle: [86, 94], griffin: [53, 53], mirrorshade: [47, 90], countess: [53, 85],
-  crystalwitch: [53, 85], irontitan: [31, 69], diva: [35, 102], crocking: [30, 75], bonereaper: [47, 71], mordain: [29, 92], bonedragon: [86, 94],
+  crystalwitch: [53, 85], irontitan: [31, 69], diva: [35, 102], crocking: [30, 75], bonereaper: [64, 86], mordain: [29, 92], bonedragon: [86, 94],
   siren: [27, 77], codex: [69, 68], blighttreant: [32, 104], hourkeeper: [67, 77], scorpionking: [47, 95], thousandfaces: [27, 77],
   infernalengine: [49, 114], leviathan: [85, 92], hellhoundalpha: [50, 78], moonless: [48, 83],
 };

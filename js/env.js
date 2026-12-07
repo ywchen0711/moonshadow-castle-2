@@ -1,13 +1,14 @@
-// The look of the rooms from the open art packs (tools/build_env.py → assets/env): wall tiles and parallax backdrops,
-// recoloured to each area's palette (its dark, wall and trim colours) so 20 areas share a few pieces of art.
-const FILES = ['bricks9', 'rock9', 'sky', 'mountains', 'graves', 'townfar', 'townmid', 'interior', 'castle', 'church', 'cavebg', 'cavewalls', 'woods1', 'woods2', 'clouds', 'silhouette'];
+// The look of the rooms: PixelLab wall tiles and parallax backdrops (assets/env_pl, described in
+// tools/pixellab/env_manifest.json; the older open-art set from tools/build_env.py is kept in assets/env), recoloured to
+// each area's palette (its dark, wall and trim colours) so 20 areas share a few pieces of art.
+const FILES = ['bricks9', 'rock9', 'sky', 'mountains', 'graves', 'interior', 'church', 'cavebg', 'cavewalls', 'woods1', 'woods2', 'silhouette'];
 const IM = {};
 let ready = false;
 export const envReady = () => ready;
 export function loadEnv(onReady) {
   if (typeof Image === 'undefined') return;
   let left = FILES.length;
-  for (const f of FILES) { const im = new Image(); im.onload = im.onerror = () => { if (im.naturalWidth) IM[f] = im; if (--left === 0) { ready = true; if (onReady) onReady(); } }; im.src = `assets/env/${f}.png`; }
+  for (const f of FILES) { const im = new Image(); im.onload = im.onerror = () => { if (im.naturalWidth) IM[f] = im; if (--left === 0) { ready = true; if (onReady) onReady(); } }; im.src = `assets/env_pl/${f}.png`; }
 }
 // how each art style of the castle is dressed: the wall tiles, and what is seen behind the room
 const STYLE = {
@@ -43,13 +44,16 @@ const palWall = (A) => [shadeRGB(hex(A.brick), -0.6), hex(A.brick), shadeRGB(hex
 const palBack = (A) => [shadeRGB(hex(A.wall), -0.6), shadeRGB(hex(A.wall), 0.12), shadeRGB(hex(A.trim), -0.1)];
 const palSky = (A) => [hex(A.sky[0]), shadeRGB(hex(A.sky[1]), 0.2), shadeRGB(hex(A.sky[1]), 0.9)];
 
-// ---- wall tiles: pick the piece of the 3x3 autotile from which sides are open
-export function wallTile(A, open) {
+// ---- wall tiles: pick the piece of the 3x3 autotile from which sides are open. An atlas wider than 48 px (rock9: 3x3
+// blocks of 48x48) holds variants cut from one larger seamless texture, picked by the tile's place (tx, ty) so that
+// neighbours join and big walls repeat every 48 px instead of 16
+export function wallTile(A, open, tx = 0, ty = 0) {
   const st = styleOf(A), name = st.tiles || 'bricks9';
   const img = recolour(name, palWall(A), A.brick + A.trim);
   if (!img) return null;
   const c = open.l && !open.r ? 0 : open.r && !open.l ? 2 : 1, r = open.u && !open.d ? 0 : open.d && !open.u ? 2 : 1;
-  return { img, sx: c * 16, sy: r * 16 };
+  const nv = Math.floor(img.width / 48), vx = nv > 1 ? ((tx % nv) + nv) % nv : 0, vy = nv > 1 ? ((ty % nv) + nv) % nv : 0;
+  return { img, sx: vx * 48 + c * 16, sy: vy * 48 + r * 16 };
 }
 
 // ---- backdrops (screen space): sky layers outdoors and behind windows, the area's hall, church, cave or woods indoors

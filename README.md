@@ -65,8 +65,10 @@ Plain ES modules: no build step. Serve the folder and open `index.html`.
 ```
 npm test                         # node tools/check.mjs && node tools/test.mjs && node tools/audit.mjs
 python tools/build_sprites.py    # sprite sheets (assets/sprites, js/spritedata.js) from assets/art
-python tools/build_env.py        # wall tiles and backdrops (assets/env) from assets/art
+python tools/pixellab/build_rock9.py   # the rock wall atlas in assets/env_pl (PixelLab wall tiles and backdrops, js/env.js)
+python tools/build_env.py        # the older open-art wall tiles and backdrops (assets/env, no longer loaded)
 python tools/gen_uniques.py      # the uniques and sets in js/items.js
+node tools/areashots.mjs           # every area, both castles (shots/areas)
 node tools/shots.mjs area,area:boss   # screenshots; node tools/look.mjs: title, gallery, bosses, music, phone
 ```
 
