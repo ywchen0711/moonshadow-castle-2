@@ -870,14 +870,18 @@ export function drawMap(c, S, w, h, opts = {}) {
     ctx.fillStyle = r.special === 'save' ? '#c82a3a' : r.special === 'shop' ? '#c8a02a' : r.special === 'warp' ? '#2ab8c8' : r.boss ? (S.flags.boss[r.boss] ? '#5a3a7a' : '#8a3ac8') : '#2a50a8';
     for (let yy = r.y; yy < r.y + r.h; yy++) for (let xx = r.x; xx < r.x + r.w; xx++) { const [a, b2] = cell(xx, yy); ctx.globalAlpha = vis[xx + ',' + yy] || opts.all ? 1 : 0.3; ctx.fillRect(a + 1, b2 + 1, cs - 1, cs - 1); }
     ctx.globalAlpha = any || opts.all ? 1 : 0.4; ctx.strokeStyle = '#e8ecf4'; ctx.lineWidth = cs >= 8 ? 2 : 1; ctx.strokeRect(x + 1, y + 1, r.w * cs - 1, r.h * cs - 1); ctx.globalAlpha = 1;
-    if (cs < 6) continue;
-    const Rm = getRoom(r.id);
-    ctx.fillStyle = '#0a0c18';
-    for (const e of Rm.exits) {
-      if (e.side === 'R') { const [a, b2] = cell(r.x + r.w, r.y + e.i); ctx.fillRect(a - 2, b2 + cs * 0.35, 4, cs * 0.3); }
-      if (e.side === 'D') { const [a, b2] = cell(r.x + e.i, r.y + r.h); ctx.fillRect(a + cs * 0.35, b2 - 2, cs * 0.3, 4); }
-    }
     if ((r.item || r.relic) && !S.flags.taken[r.id] && (any || echo)) { const [a, b2] = cell(r.x + r.w - 1, r.y + r.h - 1); ctx.fillStyle = '#ffe070'; ctx.fillRect(a + cs / 2 - 2, b2 + cs / 2 - 2, 4, 4); }
+  }
+  // every way on out of a room shown (doors, stairs and shafts up or down, breakable walls) is a gap in its outline, on
+  // all four sides, so a way into a room not yet seen is never missed; drawn after every room so no neighbour's outline
+  // covers it. A way that needs a power (bat, double jump, slide, ...) gets an amber mark in the gap.
+  const gl = Math.max(3, Math.round(cs * 0.5)), gt = cs >= 8 ? 4 : 3;
+  for (const r of shown) for (const e of getRoom(r.id).exits) {
+    const v = e.side === 'L' || e.side === 'R';
+    const [a, b2] = v ? cell(r.x + (e.side === 'R' ? r.w : 0), r.y + e.i) : cell(r.x + e.i, r.y + (e.side === 'D' ? r.h : 0));
+    const [x, y, ww, hh] = v ? [a + 1 - gt / 2, b2 + (cs - gl) / 2 + 0.5, gt, gl] : [a + (cs - gl) / 2 + 0.5, b2 + 1 - gt / 2, gl, gt];
+    ctx.fillStyle = '#0a0c18'; ctx.fillRect(Math.round(x), Math.round(y), ww, hh);
+    if (e.gate && e.gate !== 'break') { ctx.fillStyle = '#ffb030'; ctx.fillRect(Math.round(x + ww / 2 - 1), Math.round(y + hh / 2 - 1), 2, 2); }
   }
   const pc = S.p, wr = S.R.room, wx = wr.x + (pc.x + pc.w / 2) / VW, wy = wr.y + (pc.y + pc.h / 2) / VH;
   const [mx, my] = [ox + (wx - minX) * cs, oy + (wy - minY) * cs];
