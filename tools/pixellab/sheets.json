@@ -138,7 +138,7 @@
 "thousandfaces": {"flip": false, "boss": true},
 "hellhoundalpha": {"flip": false, "boss": true},
 "moonless": {"flip": false, "boss": true},
-"hero": {"flip": false, "frames": {"jump": [3, 4, 5, 6, 6], "hurt": [2, 3, 4]}},
+"hero": {"flip": false, "frames": {"jump": [3, 4, 5, 6, 6], "hurt": [2, 3, 4], "attack": [2, 3, 4, 5, 6, 7, 8, 1], "crouchslash": [5, 7, 8, 8, 8, 8, 8, 0], "jumpattack": [2, 3, 4, 5, 6, 7, 8, 0]}},
 "seline": {"flip": false},
 "grim": {"flip": false}
 }

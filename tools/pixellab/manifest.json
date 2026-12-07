@@ -1330,12 +1330,12 @@
    "anims": {
     "idle": "idle",
     "run": "run",
-    "attack": "attack",
+    "attack": "attack3",
     "jump": "jump",
     "crouch": "crouch",
-    "crouchslash": "crouchslash2",
+    "crouchslash": "crouchslash5",
     "hurt": "hurt2",
-    "jumpattack": "jumpattack2"
+    "jumpattack": "jumpattack3"
    }
   },
   "seline": {
