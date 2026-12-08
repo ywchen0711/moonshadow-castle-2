@@ -78,7 +78,7 @@ export function stats(p) {
 }
 const SAVE_KEYS = ['lv', 'exp', 'hp', 'mhp', 'mp', 'mmp', 'hearts', 'mhearts', 'gold', 'str', 'con', 'int', 'lck', 'bhp', 'bmp', 'bhearts', 'points', 'eq', 'bag', 'stash', 'gems', 'items', 'relics', 'kills', 'luck999'];
 export function toSave(S) {
-  const p = {}; for (const k of SAVE_KEYS) p[k] = JSON.parse(JSON.stringify(S.p[k]));
+  const p = {}; for (const k of SAVE_KEYS) if (S.p[k] !== undefined) p[k] = JSON.parse(JSON.stringify(S.p[k]));
   return { v: 2, p, flags: S.flags, room: S.saveRoom, deaths: S.deaths, playTime: S.playTime, world: S.world || 'normal' };
 }
 // version 1 saves kept gear as names and counts: turn them into items
