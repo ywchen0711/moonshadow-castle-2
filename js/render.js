@@ -778,7 +778,10 @@ export function render(c, S, scale) {
   if (Math.abs(tx - S.cam.x) > VW) S.cam.x = tx;
   let cx = Math.round(S.cam.x), cy = Math.round(S.cam.y);
   if (S.shake > 0) { cx += Math.round((Math.random() - 0.5) * 6); cy += Math.round((Math.random() - 0.5) * 6); }
-  if (!drawBackdrop(ctx, A, cx + Rm.room.x * VW, cy + Rm.room.y * VH, VW, VH, Rm.room.outside)) sky(S, A, cx + Rm.room.x * VW, cy);
+  // the backdrop's height follows the camera within this room (the castle-wide height pushed the sky of rooms high in the
+  // castle down, leaving the top of the screen unpainted, so moving sprites left trails there); a solid fill under it all
+  ctx.fillStyle = A.sky[0]; ctx.fillRect(0, 0, VW, VH);
+  if (!drawBackdrop(ctx, A, cx + Rm.room.x * VW, cy, VW, VH, Rm.room.outside)) sky(S, A, cx + Rm.room.x * VW, cy);
   ctx.save(); ctx.translate(-cx, -cy);
   // around the room: solid wall, so that a screen shake at a ceiling or wall never shows the sky behind it (drawn first and
   // reaching 1 px under the room, so no seam opens at fractional screen scales)
