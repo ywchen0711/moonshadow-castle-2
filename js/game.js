@@ -40,7 +40,7 @@ export function newState(seed = Date.now()) {
 // Recomputed whenever the equipment or attributes change (memoised by a key); also sets mhp / mmp / mhearts.
 const PER_ITEM = new Set(['ed', 'edef', 'maxd', 'mind', 'def', 'reach']);
 export function stats(p) {
-  const key = `${p.lv}|${p.str}|${p.con}|${p.int}|${p.lck}|${p.bhp}|${p.bmp}|${p.bhearts}|${I.SLOTS.map((s) => (p.eq[s] ? p.eq[s].u + (p.eq[s].g || []).join('') : '-')).join(',')}`;
+  const key = `${p.luck999 ? 'L' : ''}${p.lv}|${p.str}|${p.con}|${p.int}|${p.lck}|${p.bhp}|${p.bmp}|${p.bhearts}|${I.SLOTS.map((s) => (p.eq[s] ? p.eq[s].u + (p.eq[s].g || []).join('') : '-')).join(',')}`;
   if (p._sk === key) return p._st;
   const m = {}, add = (k, v) => { m[k] = (m[k] || 0) + v; };
   const setCount = {};
@@ -56,7 +56,7 @@ export function stats(p) {
   }
   for (const [sid, n] of Object.entries(setCount)) for (const [k, mods] of Object.entries(I.SETS[sid].bonus)) if (n >= (k === 'full' ? I.SETS[sid].pieces.length : +k)) for (const [s, v] of mods) add(s, v);
   const g = (k) => m[k] || 0;
-  const str = p.str + g('str') + g('all'), con = p.con + g('con') + g('all'), int = p.int + g('int') + g('all'), lck = p.lck + g('lck') + g('all');
+  const str = p.str + g('str') + g('all'), con = p.con + g('con') + g('all'), int = p.int + g('int') + g('all'), lck = p.luck999 ? 999 : p.lck + g('lck') + g('all');   // luck999: the secret switch (toggleLuck999)
   const w = weapon || { min: 1, max: 3, time: 0.24, reach: 18 };
   const ed = g('ed');
   const dmin = Math.round(w.min * (1 + ed / 100)) + g('mind') + str, dmax = Math.max(dmin, Math.round(w.max * (1 + ed / 100)) + g('maxd') + str);
@@ -76,7 +76,7 @@ export function stats(p) {
   p.hp = Math.min(p.hp, p.mhp); p.mp = Math.min(p.mp, p.mmp); p.hearts = Math.min(p.hearts, p.mhearts);
   return st;
 }
-const SAVE_KEYS = ['lv', 'exp', 'hp', 'mhp', 'mp', 'mmp', 'hearts', 'mhearts', 'gold', 'str', 'con', 'int', 'lck', 'bhp', 'bmp', 'bhearts', 'points', 'eq', 'bag', 'stash', 'gems', 'items', 'relics', 'kills'];
+const SAVE_KEYS = ['lv', 'exp', 'hp', 'mhp', 'mp', 'mmp', 'hearts', 'mhearts', 'gold', 'str', 'con', 'int', 'lck', 'bhp', 'bmp', 'bhearts', 'points', 'eq', 'bag', 'stash', 'gems', 'items', 'relics', 'kills', 'luck999'];
 export function toSave(S) {
   const p = {}; for (const k of SAVE_KEYS) p[k] = JSON.parse(JSON.stringify(S.p[k]));
   return { v: 2, p, flags: S.flags, room: S.saveRoom, deaths: S.deaths, playTime: S.playTime, world: S.world || 'normal' };
@@ -94,6 +94,8 @@ function migrate(d) {
   delete p.equip; delete p.gear; delete p.sub;
   d.v = 2; return d;
 }
+// the secret luck switch: while on, luck counts as 999 (the hero's own luck is kept and comes back when it is off)
+export function toggleLuck999(S) { S.p.luck999 = !S.p.luck999; stats(S.p); return S.p.luck999; }
 export function fromSave(d0, seed = Date.now()) {
   const d = migrate(JSON.parse(JSON.stringify(d0)));
   const S = newState(seed);

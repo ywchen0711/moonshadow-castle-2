@@ -181,6 +181,23 @@ function uiBack() {
 }
 // the map target: a tap, or the cursor (arrows / d-pad move it, A / Z sets it, B / X leaves it)
 let mapCursor = null, mapLay = null, redrawMap = () => {};
+// the secret luck switch (game.js toggleLuck999), on the 狀態 tab: tap the 幸運 row 7 times within 3 s, or with the
+// keyboard / gamepad press ↑ ↑ ↓ ↓ ← → ← → ; the same again turns it off
+let luckTaps = [], cheatSeq = '';
+function luckSwitch() {
+  const on = G.toggleLuck999(S); A.sfx(on ? 'heal' : 'menu'); writeSave();
+  toast(on ? L({ zh: '🍀 幸運 999：開啟', en: '🍀 Luck 999: ON' }) : L({ zh: '幸運 999：關閉', en: 'Luck 999: OFF' })); drawMenu();
+}
+function luckTap() {
+  if (mode !== 'menu' || tab !== 'status') return;
+  const now = performance.now(); luckTaps = luckTaps.filter((t0) => now - t0 < 3000); luckTaps.push(now);
+  if (luckTaps.length >= 7) { luckTaps = []; luckSwitch(); }
+}
+function cheatDir(d) {
+  if (mode !== 'menu' || tab !== 'status') { cheatSeq = ''; return; }
+  cheatSeq = (cheatSeq + d).slice(-8);
+  if (cheatSeq === 'uuddlrlr') { cheatSeq = ''; luckSwitch(); }
+}
 function pickTarget(x, y, lay) {
   lay ||= mapLay;
   if (lay && !lay.shown.some((r) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h)) return;
@@ -213,7 +230,7 @@ function pollPad(dt) {
       const dir = s.up ? 'u' : s.down ? 'd' : s.left ? 'l' : s.right ? 'r' : '';
       const was = p.up ? 'u' : p.down ? 'd' : p.left ? 'l' : p.right ? 'r' : '';
       const go = (d) => mapCursor ? cursorMove(d === 'l' ? -1 : d === 'r' ? 1 : 0, d === 'u' ? -1 : d === 'd' ? 1 : 0) : uiMove(d === 'l' ? -1 : d === 'r' ? 1 : 0, d === 'u' ? -1 : d === 'd' ? 1 : 0);
-      if (dir && dir !== was) { go(dir); gp.repT = 0.4; }
+      if (dir && dir !== was) { cheatDir(dir); go(dir); gp.repT = 0.4; }
       else if (dir) { gp.repT -= dt; if (gp.repT <= 0) { go(dir); gp.repT = 0.11; } }
       if (edge('jump')) { if (mapCursor) { pickTarget(mapCursor.x, mapCursor.y); redrawMap(); } else uiPress(); }
       if (edge('dash')) uiBack();
@@ -230,6 +247,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Escape' && mapCursor) { e.preventDefault(); e.stopImmediatePropagation(); mapCursor = null; redrawMap(); return; }
   if (NAV[e.code] && mapCursor && mode === 'menu') { e.preventDefault(); e.stopImmediatePropagation(); cursorMove(...NAV[e.code]); return; }
   if (['KeyZ', 'Space', 'KeyJ'].includes(e.code) && mapCursor && mode === 'menu' && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); pickTarget(mapCursor.x, mapCursor.y); redrawMap(); return; }
+  if (NAV[e.code] && !e.repeat) cheatDir({ ArrowUp: 'u', ArrowDown: 'd', ArrowLeft: 'l', ArrowRight: 'r' }[e.code]);
   if (NAV[e.code]) { e.preventDefault(); e.stopImmediatePropagation(); if (!gp.active) { gp.active = true; uiMark(); A.sfx('menu'); return; } uiMove(...NAV[e.code]); return; }
   if (['KeyZ', 'Space', 'KeyJ'].includes(e.code) && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); if (!gp.active) { gp.active = true; uiMark(); return; } uiPress(); return; }
   if (['KeyX', 'Backspace', 'KeyK'].includes(e.code) && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); uiBack(); uiMark(); return; }
@@ -432,6 +450,7 @@ function drawMenu() {
     const at = el('div', 'stat');
     for (const k of ['str', 'con', 'int', 'lck']) {
       const d = el('div', '', `<span>${t(k)}</span><b>${st[k]}${st[k] !== p[k] ? ` <small>(${p[k]})</small>` : ''}</b>`);
+      if (k === 'lck') d.addEventListener('pointerdown', () => luckTap());   // the secret: tap luck 7 times quickly
       if (p.points) { const b = el('button', 'plus', '+'); b.onclick = () => { G.spendPoint(S, k); A.sfx('menu'); drawMenu(); }; d.appendChild(b); }
       at.appendChild(d);
     }
