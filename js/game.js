@@ -393,6 +393,20 @@ export function equipItem(S, uidOrIt, slotWanted) {
   p.eq[slot] = it; stats(p);
   return null;
 }
+// what equipping an item from anywhere would change, without changing anything: the slot it goes to, the pieces it
+// would take off, and the stats afterwards
+export function previewEquip(S, it, slotWanted) {
+  const p = S.p; let slot = I.slotOf(it);
+  if (slot === 'ring') slot = slotWanted === 'ring2' || (p.eq.ring1 && !p.eq.ring2 && slotWanted !== 'ring1') ? 'ring2' : 'ring1';
+  const out = [];
+  if (p.eq[slot] && p.eq[slot] !== it) out.push(p.eq[slot]);
+  if (slot === 'weapon' && I.BASES[it.b].two && p.eq.shield) out.push(p.eq.shield);
+  if (slot === 'shield' && p.eq.weapon && I.BASES[p.eq.weapon.b].two) out.push(p.eq.weapon);
+  const q = Object.assign({}, p, { eq: Object.assign({}, p.eq), _sk: null, _st: null });
+  for (const o of out) for (const s of I.SLOTS) if (q.eq[s] === o) q.eq[s] = null;
+  q.eq[slot] = it;
+  return { slot, out, now: stats(p), after: stats(q) };
+}
 export function unequip(S, slot) {
   const p = S.p, it = p.eq[slot]; if (!it) return 'none';
   if (p.bag.length >= BAG_MAX) return 'full';

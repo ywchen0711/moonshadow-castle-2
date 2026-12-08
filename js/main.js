@@ -382,12 +382,69 @@ const inSaveRoom = () => S && S.R.room.special === 'save';
 function mainNum(it) { if (!it) return 0; const b = I.itemBase(it); return b.min != null ? (b.min + b.max) / 2 : b.def != null ? b.def : b.dmg || 0; }
 function wornFor(it) { const slot = I.slotOf(it); return slot === 'ring' ? S.p.eq.ring1 : S.p.eq[slot]; }
 // an item card with what it does and what you can do with it
+// one item's name, type and every line it has, for a card or one side of a comparison
+function itemLines(box, it) {
+  const p = S.p;
+  box.appendChild(el('div', 'cname', `${iname(it)}<small>${t('q_' + it.q)} · ${esc(L(I.BASES[it.b]))}</small>`));
+  for (const [txt, col] of I.describe(it, getLang())) box.appendChild(el('div', 'cl', `<span style="color:${I.reqLevel(it) > p.lv && /需要等級|Required/.test(txt) ? '#ff5a5a' : col}">${esc(txt)}</span>`));
+  if (it.q === 'set') { const sid = I.SET_ITEMS[it.id].set; for (const [txt, col] of I.setLines(sid, G.stats(p).sets[sid] || 0, getLang())) box.appendChild(el('div', 'cl', `<span style="color:${col}">${esc(txt)}</span>`)); }
+}
+// the stats a comparison lists: [label zh, label en, value, format, always shown]
+const CMP_ROWS = [
+  ['傷害', 'Damage', (s) => (s.dmin + s.dmax) / 2, (s) => `${s.dmin}-${s.dmax}`, 1],
+  ['攻擊速度', 'Attack speed', (s) => 1 / s.time, (s) => `${(1 / s.time).toFixed(2)}/s`, 1],
+  ['攻擊距離', 'Reach', (s) => s.reach, null, 1],
+  ['防禦', 'Defense', (s) => s.def, null, 1],
+  ['格擋', 'Block', (s) => s.block, (s) => s.block + '%', 1],
+  ['爆擊', 'Crit', (s) => s.crit, (s) => Math.round(s.crit) + '%', 1],
+  ['HP', 'HP', (s) => s.mhp, null, 1], ['MP', 'MP', (s) => s.mmp, null, 1], ['愛心上限', 'Max hearts', (s) => s.mhearts],
+  ['力量', 'STR', (s) => s.str], ['體質', 'CON', (s) => s.con], ['智力', 'INT', (s) => s.int], ['幸運', 'LCK', (s) => s.lck],
+  ['火抗', 'Fire res.', (s) => s.res.fire, (s) => s.res.fire + '%'], ['冰抗', 'Cold res.', (s) => s.res.cold, (s) => s.res.cold + '%'],
+  ['電抗', 'Lightning res.', (s) => s.res.ltng, (s) => s.res.ltng + '%'], ['毒抗', 'Poison res.', (s) => s.res.pois, (s) => s.res.pois + '%'],
+  ['火焰傷害', 'Fire damage', (s) => s.elem.fire], ['冰霜傷害', 'Cold damage', (s) => s.elem.cold], ['閃電傷害', 'Lightning damage', (s) => s.elem.ltng],
+  ['毒素傷害', 'Poison damage', (s) => s.elem.pois], ['神聖傷害', 'Holy damage', (s) => s.elem.holy],
+  ['吸血', 'Life steal', (s) => s.ls, (s) => s.ls + '%'], ['吸魔', 'Mana steal', (s) => s.ms, (s) => s.ms + '%'], ['致命一擊', 'Deadly strike', (s) => s.ds, (s) => s.ds + '%'],
+  ['壓碎打擊', 'Crushing blow', (s) => s.crush, (s) => s.crush + '%'], ['流血', 'Bleed', (s) => s.bleed], ['暈眩', 'Stun', (s) => s.stun, (s) => s.stun + '%'],
+  ['冰凍', 'Freeze', (s) => s.freeze, (s) => s.freeze + '%'], ['快速恢復', 'Faster recovery', (s) => s.frw, (s) => s.frw + '%'],
+  ['HP 回復', 'HP regen', (s) => s.hpr], ['MP 回復', 'MP regen', (s) => s.mpr, (s) => s.mpr.toFixed(1)], ['反傷', 'Thorns', (s) => s.thorns],
+  ['傷害減免', 'Damage reduced', (s) => s.dr], ['經驗值', 'Experience', (s) => s.exp, (s) => '+' + s.exp + '%'], ['對不死', 'vs Undead', (s) => s.undead, (s) => '+' + s.undead + '%'],
+  ['副武器傷害', 'Sub-weapon damage', (s) => s.subd], ['副武器消耗', 'Sub-weapon cost', (s) => -s.subc, (s) => (s.subc ? '-' + s.subc : 0)],
+  ['魔法物品', 'Magic find', (s) => s.mf, (s) => '+' + Math.round(s.mf) + '%'], ['金幣', 'Gold find', (s) => s.gf, (s) => '+' + s.gf + '%'],
+  ['跳躍', 'Jump', (s) => s.jump], ['連鎖', 'Chain', (s) => s.chain], ['反射', 'Reflect', (s) => s.reflect],
+  ['擊殺回 HP', 'HP per kill', (s) => s.hok], ['擊殺回愛心', 'Hearts per kill', (s) => s.heok],
+  ['擊退', 'Knockback', (s) => (s.kb ? 1 : 0), (s) => (s.kb ? '✓' : '—')], ['無視防禦', 'Ignore defense', (s) => (s.ignore ? 1 : 0), (s) => (s.ignore ? '✓' : '—')],
+];
+// the worn piece(s) and the chosen one side by side, then every stat that changes
+function compareBlock(it) {
+  const p = S.p, zh = getLang() === 'zh', pv = G.previewEquip(S, it), box = el('div', 'cmp');
+  const cols = el('div', 'cmpcols');
+  const left = el('div', 'cmpside now'), right = el('div', 'cmpside new');
+  left.appendChild(el('div', 'cmphead', zh ? `目前裝備 · ${t('slot_' + pv.slot)}` : `Equipped · ${t('slot_' + pv.slot)}`));
+  if (!pv.out.length) left.appendChild(el('div', 'cl sm', t('empty')));
+  pv.out.forEach((o, k) => { if (k) left.appendChild(el('div', 'cmpsep')); itemLines(left, o); });
+  right.appendChild(el('div', 'cmphead', zh ? '選擇的裝備' : 'Selected'));
+  itemLines(right, it);
+  cols.appendChild(left); cols.appendChild(right); box.appendChild(cols);
+  if (pv.out.length > 1) box.appendChild(el('div', 'cl warn', zh ? '雙手武器與盾牌不能同時裝備：兩件都會卸下。' : 'Two-handed weapons and shields do not mix: both come off.'));
+  if (I.reqLevel(it) > p.lv) box.appendChild(el('div', 'cl warn', zh ? `等級不足：需要 Lv ${I.reqLevel(it)}` : `Level too low: needs Lv ${I.reqLevel(it)}`));
+  const a = pv.now, b = pv.after, tb = el('table', 'cmptab');
+  tb.appendChild(el('tr', '', `<th>${zh ? '能力' : 'Stat'}</th><th>${zh ? '目前' : 'Now'}</th><th></th><th>${zh ? '裝備後' : 'After'}</th><th>${zh ? '變化' : 'Change'}</th>`));
+  for (const [lz, le, val, fmt, always] of CMP_ROWS) {
+    const va = val(a) || 0, vb = val(b) || 0, d = vb - va;
+    if (!always && Math.abs(d) < 1e-6) continue;
+    const f = fmt || ((s) => String(Math.round(val(s) * 10) / 10));
+    const flag = le === 'Knockback' || le === 'Ignore defense';
+    const ds = Math.abs(d) < 1e-6 ? '<span class="eq">—</span>' : flag ? `<b class="${d > 0 ? 'up' : 'dn'}">${d > 0 ? (zh ? '獲得' : 'Gained') : (zh ? '失去' : 'Lost')}</b>` : `<b class="${d > 0 ? 'up' : 'dn'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d) < 1 && d % 1 ? Math.abs(d).toFixed(2) : Math.round(Math.abs(d) * 10) / 10}</b>`;
+    tb.appendChild(el('tr', Math.abs(d) < 1e-6 ? 'same' : '', `<td>${zh ? lz : le}</td><td>${f(a)}</td><td>→</td><td>${f(b)}</td><td>${ds}</td>`));
+  }
+  box.appendChild(el('div', 'sect', zh ? '能力變化' : 'Stat changes'));
+  box.appendChild(tb);
+  return box;
+}
 function itemCard(it, where, onDone) {
   const p = S.p, c = el('div', 'card');
-  c.appendChild(el('div', 'cname', `${iname(it)}<small>${t('q_' + it.q)} · ${esc(L(I.BASES[it.b]))}</small>`));
-  for (const [txt, col] of I.describe(it, getLang())) c.appendChild(el('div', 'cl', `<span style="color:${I.reqLevel(it) > p.lv && /需要等級|Required/.test(txt) ? '#ff5a5a' : col}">${esc(txt)}</span>`));
-  if (it.q === 'set') { const sid = I.SET_ITEMS[it.id].set; for (const [txt, col] of I.setLines(sid, G.stats(p).sets[sid] || 0, getLang())) c.appendChild(el('div', 'cl', `<span style="color:${col}">${esc(txt)}</span>`)); }
-  if (where === 'bag') { const w = wornFor(it); if (w && w !== it) { const d = mainNum(it) - mainNum(w); c.appendChild(el('div', 'cl', `${t('compare')}: <b style="color:${d >= 0 ? '#6aff6a' : '#ff6a6a'}">${d >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(d))}</b> (${iname(w)})`)); } }
+  if (where === 'bag' || where === 'stash' || where === 'buy') c.appendChild(compareBlock(it));
+  else itemLines(c, it);
   const row = el('div', 'row');
   const act = (label, fn, dis) => { const b = el('button', '', label); b.disabled = !!dis; b.onclick = (e) => { e.stopPropagation(); fn(); }; row.appendChild(b); };
   if (where === 'bag') {

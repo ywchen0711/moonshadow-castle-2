@@ -141,3 +141,22 @@ button { font: inherit; cursor: pointer; }
 .credrow a { color: #c8b8ff; }
 
 body.artwait #title .tmenu button { cursor: progress; opacity: .7; }
+
+/* equipment comparison: the worn piece and the chosen one side by side, then the stat changes */
+.cmpcols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .cmpcols { grid-template-columns: 1fr; } }
+.cmpside { border: 1px solid #4a3a66; border-radius: 5px; padding: 8px 10px; background: #0c0616; display: flex; flex-direction: column; gap: 2px; }
+.cmpside.new { border-color: #c8a24a; box-shadow: 0 0 0 1px #c8a24a33 inset; }
+.cmphead { font-size: 12px; letter-spacing: .08em; color: #a898c0; border-bottom: 1px solid #3a2c52; padding-bottom: 4px; margin-bottom: 4px; }
+.cmpside.new .cmphead { color: #e8c86a; }
+.cmpside .cname { font-size: 17px; margin-bottom: 4px; }
+.cmpside .cl { font-size: 13px; }
+.cmpsep { border-top: 1px dashed #3a2c52; margin: 6px 0; }
+.cmp .warn { color: #ff8a6a; margin-top: 6px; }
+.cmptab { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cmptab th { text-align: left; font-weight: normal; color: #a898c0; font-size: 12px; border-bottom: 1px solid #3a2c52; padding: 3px 6px; }
+.cmptab td { padding: 3px 6px; border-bottom: 1px solid #1e1430; }
+.cmptab td:nth-child(2), .cmptab td:nth-child(4) { font-variant-numeric: tabular-nums; }
+.cmptab td:nth-child(3) { color: #6a5a88; width: 1em; }
+.cmptab tr.same td { color: #8a80a0; }
+.cmptab .up { color: #6aff6a; } .cmptab .dn { color: #ff6a6a; } .cmptab .eq { color: #5a5070; }
