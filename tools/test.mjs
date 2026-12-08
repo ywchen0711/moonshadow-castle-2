@@ -285,6 +285,28 @@ console.log('explored after a short walk:', G.explored(G.newState(1)) + '%');
   G.update(S, 1 / 60, { pressed: { sub: true } });
   ok(S.p.hearts < h0, `the sub button throws it (hearts ${h0} -> ${S.p.hearts})`);
 }
+// a target set on the map: a route through passable doors, an arrow to the next door, cleared on arrival
+{
+  const S = G.newState(11); S.ents = [];
+  const here = S.R.room, far = ROOMS.filter((r) => (r.world || 'normal') === 'normal' && r !== here)
+    .map((r) => [r, Math.abs(r.x - here.x) + Math.abs(r.y - here.y)]).sort((a, b) => a[1] - b[1]).find(([r]) => G.targetRoute({ ...S, flags: { target: { x: r.x, y: r.y } } }))?.[0];
+  ok(G.setTarget(S, far.x, far.y), `a target can be set (${far.id})`);
+  const rt = G.targetRoute(S);
+  ok(rt && rt.steps.length > 0 && rt.steps[0].id === here.id, `a route from ${here.id} to ${far.id}, ${rt && rt.steps.length} doors`);
+  ok(rt.steps.every((st, i) => i === 0 || st.id === rt.steps[i - 1].e.to) && rt.steps.at(-1).e.to === far.id, 'the route is a chain of doors ending in the target room');
+  const gp = G.guidePoint(S); ok(gp && Number.isFinite(gp.x) && Number.isFinite(gp.y), `the arrow points at the first door (${Math.round(gp.x)}, ${Math.round(gp.y)})`);
+  ok(!G.setTarget(S, far.x, far.y) && !S.flags.target, 'setting the same cell again clears it');
+  ok(!G.setTarget(S, -999, -999), 'a cell with no room is no target');
+  const [hx, hy] = G.heroCell(S); G.setTarget(S, hx, hy); G.update(S, 1 / 60, { pressed: {} });
+  ok(!S.flags.target && S.ev.some((e) => e.t === 'toast' && e.key === 'targetReached'), 'standing in the target cell clears it, with a message');
+  // gates: with no powers the route avoids doors that need one, when there is another way
+  let gated = 0, avoided = 0;
+  for (const r of ROOMS.filter((r) => (r.world || 'normal') === 'normal').slice(0, 200)) {
+    const S2 = G.newState(12); S2.flags.target = { x: r.x, y: r.y }; const q = G.targetRoute(S2);
+    if (!q) continue; if (q.blocked) gated++; else if (q.steps.every((st) => G.canPass(S2.p, st.e.gate))) avoided++;
+  }
+  ok(avoided > 0 && avoided + gated > 100, `routes with no powers: ${avoided} through open doors, ${gated} that need a power`);
+}
 // weapons: each class strikes with its own shape and reach (game.js swordBox)
 {
   const p = { x: 100, y: 100, w: 12, h: 38, face: 1, atkLow: false };

@@ -1,7 +1,7 @@
 // Moonshadow Castle game logic: player physics and abilities, combat, enemies, bosses, drops, levels, rooms.
 // No DOM here: main.js feeds input and reads S; tools/test.mjs drives it headless.
 import { TILE, CW, CH, AREAS, ROOM, ROOMS, RELICS, ENEMIES, BOSSES, ITEMS, SUB_SPOTS, LEVEL_EXP, ROOM_GEAR, STORY_ROOMS, FINAL_BOSS, FINAL_ROOM } from './data.js';
-import { T, buildRoom, roomAt } from './world.js';
+import { T, buildRoom, roomAt, EXITS } from './world.js';
 import * as I from './items.js';
 import { DROPS } from './drops.js';
 
@@ -617,6 +617,7 @@ export function update(S, dt, inp) {
     const p = S.p; if (p.x > 3 * TILE && p.x < S.R.W * TILE - 3 * TILE) enterBossFight(S);
   }
   checkExit(S);
+  checkTarget(S);
 }
 
 function updatePlayer(S, dt, inp) {
@@ -1351,6 +1352,66 @@ function fairyTick(S, dt) {
   const p = S.p; if (!p.relics.fairy || p.hp <= 0) return;
   S.fairyT = (S.fairyT || 0) - dt;
   if (p.hp < p.mhp * 0.35 && S.fairyT <= 0) { const h = Math.round(p.mhp * 0.3); p.hp = Math.min(p.mhp, p.hp + h); S.fairyT = 40; addText(S, p.x + p.w / 2, p.y - 10, '+' + h, '#ffb0f0'); burst(S, p.x + p.w / 2, p.y, '#ffb0f0', 20, 70); sfx(S, 'heal'); S.ev.push({ t: 'toast', key: 'fairyHeal' }); }
+}
+
+// ------------------------------------------------------------------ a target set on the map, and the way there
+// The map screen sets a target cell (S.flags.target, kept in the save); the HUD then shows an arrow to the next door,
+// stair or shaft on the shortest way there through ways the hero can already pass, then to the cell itself. Reaching the
+// cell clears it. If every way needs a power not yet found, the arrow still shows the shortest way and says so.
+const GATE_RELIC = { bat: 'wing', dj: 'leap', slide: 'cloak', grate: 'mist', deep: 'snorkel' };
+export function canPass(p, gate) { const r = GATE_RELIC[gate]; return !r || !!p.relics[r]; }
+export function heroCell(S) {
+  const r = S.R.room, p = S.p, cl = (v, n) => Math.max(0, Math.min(n - 1, v));
+  return [r.x + cl(Math.floor((p.x + p.w / 2) / (CW * TILE)), r.w), r.y + cl(Math.floor((p.y + p.h / 2) / (CH * TILE)), r.h)];
+}
+export function setTarget(S, x, y) {
+  const t = S.flags.target, r = roomAt(x, y);
+  if (!r || (r.world || 'normal') !== (S.world || 'normal') || (t && t.x === x && t.y === y)) { delete S.flags.target; return false; }
+  S.flags.target = { x, y }; return true;
+}
+function findRoute(from, to, ok) {
+  const prev = { [from]: null }, q = [from];
+  while (q.length) {
+    const id = q.shift(); if (id === to) break;
+    for (const e of EXITS[id]) if (!(e.to in prev) && ok(e)) { prev[e.to] = { id, e }; q.push(e.to); }
+  }
+  if (!(to in prev)) return null;
+  const steps = []; for (let id = to; prev[id]; id = prev[id].id) steps.unshift(prev[id]);
+  return steps;
+}
+let routeMemo = { key: '' };
+// the way to the target: { steps: [{ id: room, e: its exit }], blocked: true if it needs a power not yet found } or null
+export function targetRoute(S) {
+  const t = S.flags.target; if (!t) return null;
+  const tr = roomAt(t.x, t.y); if (!tr) return null;
+  const key = S.R.room.id + '>' + tr.id + '|' + Object.keys(S.p.relics).filter((k) => S.p.relics[k]).sort().join(',');
+  if (routeMemo.key !== key) {
+    let steps = findRoute(S.R.room.id, tr.id, (e) => canPass(S.p, e.gate)), blocked = false;
+    if (!steps) { steps = findRoute(S.R.room.id, tr.id, () => true); blocked = true; }
+    routeMemo = { key, r: steps && { steps, blocked } };
+  }
+  return routeMemo.r;
+}
+// a room exit's middle, in that room's pixels
+export function exitPoint(r, e) {
+  const fy = (row) => ((row + 1) * CH - 2) * TILE;
+  if (e.side === 'L') return { x: 0, y: fy(e.i) - 24 };
+  if (e.side === 'R') return { x: r.w * CW * TILE, y: fy(e.i) - 24 };
+  if (e.side === 'U') return { x: (e.i * CW + 12.5) * TILE, y: 0 };
+  return { x: (e.i * CW + 12.5) * TILE, y: r.h * CH * TILE };
+}
+// where the HUD arrow points, in the current room's pixels: { x, y, blocked, rooms } or null
+export function guidePoint(S) {
+  const t = S.flags.target; if (!t) return null;
+  const rt = targetRoute(S), r = S.R.room;
+  if (!rt) return null;
+  if (rt.steps.length) { const P = exitPoint(r, rt.steps[0].e); return { ...P, blocked: rt.blocked, rooms: rt.steps.length }; }
+  return { x: ((t.x - r.x) * CW + CW / 2) * TILE, y: ((t.y - r.y + 1) * CH - 2) * TILE - 20, blocked: false, rooms: 0 };
+}
+function checkTarget(S) {
+  const t = S.flags.target; if (!t) return;
+  const [x, y] = heroCell(S);
+  if (x === t.x && y === t.y) { delete S.flags.target; S.ev.push({ t: 'toast', key: 'targetReached' }); sfx(S, 'menu'); }
 }
 
 // ------------------------------------------------------------------ room exits

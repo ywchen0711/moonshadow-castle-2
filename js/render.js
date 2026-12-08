@@ -1,8 +1,8 @@
 // All drawing: procedural gothic pixel art for rooms, the hero, enemies, bosses, effects and the HUD.
 // The canvas is scaled so that one unit = one game pixel; positions are rounded to whole pixels.
-import { TILE, CW, CH, AREAS, ITEMS, BOSSES, RELICS, ROOMS, ENEMIES, ROOM_GEAR, FINAL_ROOM } from './data.js';
+import { TILE, CW, CH, AREAS, ITEMS, BOSSES, RELICS, ROOM, ROOMS, ENEMIES, ROOM_GEAR, FINAL_ROOM } from './data.js';
 import { T } from './world.js';
-import { stats, expToNext, getRoom, subCost, swordBox, WEAPON_SHAPE } from './game.js';
+import { stats, expToNext, getRoom, subCost, swordBox, WEAPON_SHAPE, targetRoute, exitPoint, guidePoint } from './game.js';
 import { L, t, getLang } from './i18n.js';
 import * as I from './items.js';
 import { drawSprite as drawSpr, hasSprite, animTime, SPRITES } from './sprites.js';
@@ -800,6 +800,7 @@ export function render(c, S, scale) {
   const dark = A === AREAS.catacombs ? 0.55 : 0.32, px = p.x + p.w / 2 - cx, py = p.y + p.h / 2 - cy;
   const g = ctx.createRadialGradient(px, py, 40, px, py, 260); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,8,${dark})`); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
   if (S.fade > 0) { ctx.fillStyle = `rgba(0,0,0,${Math.min(1, S.fade * 4)})`; ctx.fillRect(0, 0, VW, VH); }
+  else targetArrow(S, cx, cy);
   hud(S);
 }
 
@@ -885,6 +886,40 @@ export function drawMap(c, S, w, h, opts = {}) {
   }
   const pc = S.p, wr = S.R.room, wx = wr.x + (pc.x + pc.w / 2) / VW, wy = wr.y + (pc.y + pc.h / 2) / VH;
   const [mx, my] = [ox + (wx - minX) * cs, oy + (wy - minY) * cs];
+  // the target: the way there as a dashed line through the doors it takes, and a flag on its cell
+  const tg = S.flags.target;
+  if (tg) {
+    const rt = targetRoute(S), pts = [[mx, my]];
+    if (rt) for (const { id, e } of rt.steps) { const r = ROOM[id], P = exitPoint(r, e); pts.push(cell(r.x + P.x / VW, r.y + P.y / VH)); }
+    const [tx, ty] = cell(tg.x + 0.5, tg.y + 0.5); pts.push([tx, ty]);
+    ctx.save(); ctx.strokeStyle = rt && rt.blocked ? '#ff8a3a' : '#6aff5a'; ctx.lineWidth = Math.max(1.5, cs * 0.12); ctx.setLineDash([3, 3]); ctx.lineDashOffset = -(Date.now() / 60) % 6;
+    ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); ctx.restore();
+    const f = Math.max(4, cs * 0.4);
+    ctx.fillStyle = '#000'; ctx.fillRect(tx - 1, ty - f - 1, 3, f * 1.6 + 2);
+    ctx.fillStyle = '#6aff5a'; ctx.fillRect(tx, ty - f, 1.5, f * 1.6); ctx.beginPath(); ctx.moveTo(tx + 1, ty - f); ctx.lineTo(tx + 1 + f, ty - f * 0.65); ctx.lineTo(tx + 1, ty - f * 0.3); ctx.fill();
+  }
+  // a keyboard / gamepad cursor for picking the target
+  if (opts.cursor) { const [a, b2] = cell(opts.cursor.x, opts.cursor.y); ctx.strokeStyle = Math.floor(Date.now() / 250) % 2 ? '#ffd84a' : '#ffffff'; ctx.lineWidth = 2; ctx.strokeRect(a, b2, cs + 1, cs + 1); }
   if (Math.floor(Date.now() / 300) % 2) { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(mx, my, Math.max(3, cs * 0.22), 0, 7); ctx.fill(); }
   ctx = prev;
+  // the layout, so a tap can be turned into a cell: cell x = floor((px - ox) / cs) + minX
+  return { ox, oy, cs, minX, minY, shown };
+}
+// the HUD arrow to the target (game.js guidePoint): over the door if it is on screen, else at the screen's edge pointing to it
+function targetArrow(S, cx, cy) {
+  const G = guidePoint(S); if (!G) return;
+  const col = G.blocked ? '#ff8a3a' : '#6aff5a', sx = G.x - cx, sy = G.y - cy, m = 14, bob = Math.sin(S.time * 6) * 2;
+  const tri = (x, y, ang, s) => { ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.rotate(ang); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.moveTo(s + 2, 0); ctx.lineTo(-s, -s - 1.5); ctx.lineTo(-s, s + 1.5); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(-s + 1, -s + 0.5); ctx.lineTo(-s + 1, s - 0.5); ctx.fill(); ctx.restore(); };
+  let ax, ay, ang;
+  if (sx >= m && sx <= VW - m && sy >= m + 30 && sy <= VH - m) {   // on screen: bob just short of it, pointing at it
+    const px = S.p.x + S.p.w / 2 - cx, py = S.p.y + S.p.h / 2 - cy; ang = Math.atan2(sy - py, sx - px);
+    if (Math.hypot(sx - px, sy - py) < 20) ang = Math.PI / 2;
+    ax = sx - Math.cos(ang) * (12 + bob); ay = sy - Math.sin(ang) * (12 + bob);
+  } else {                                                    // off screen: on the edge, toward it
+    const px = VW / 2, py = VH / 2; ang = Math.atan2(sy - py, sx - px);
+    const k = Math.min((VW / 2 - m) / Math.abs(Math.cos(ang) || 1e-6), (VH / 2 - m) / Math.abs(Math.sin(ang) || 1e-6));
+    ax = px + Math.cos(ang) * (k - bob); ay = Math.max(m + 30, py + Math.sin(ang) * (k - bob));
+  }
+  tri(ax, ay, ang, 5);
+  if (G.blocked) { ctx.font = 'bold 7px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; const lb = t('targetBlocked'); ctx.fillStyle = '#000'; ctx.fillText(lb, ax + 1, ay + 15); ctx.fillStyle = col; ctx.fillText(lb, ax, ay + 14); ctx.textAlign = 'left'; }
 }

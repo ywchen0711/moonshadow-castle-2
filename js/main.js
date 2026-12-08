@@ -122,7 +122,7 @@ function uiRoot() {
   for (const id of ['#confirm', '#how', '#cred', '#dex', '#warp', '#shop', '#menu', '#over', '#ending', '#title']) { const e = $(id); if (!e.classList.contains('hidden')) return e; }
   return null;
 }
-function uiItems() { const r = uiRoot(); return r ? [...r.querySelectorAll('button:not([disabled]), .it, .dx')].filter((e) => e.offsetParent !== null && !e.closest('#touch')) : []; }
+function uiItems() { const r = uiRoot(); return r ? [...r.querySelectorAll('button:not([disabled]), .it, .dx, .mapit')].filter((e) => e.offsetParent !== null && !e.closest('#touch')) : []; }
 function uiMark() {
   document.querySelectorAll('.gpf').forEach((e) => e.classList.remove('gpf'));
   if (!gp.active) return;
@@ -179,7 +179,16 @@ function uiBack() {
   uiBack0();
   if (hadCard && !uiRoot()?.querySelector('.card') && backTo.length) focusIndex(backTo.pop());
 }
+// the map target: a tap, or the cursor (arrows / d-pad move it, A / Z sets it, B / X leaves it)
+let mapCursor = null, mapLay = null, redrawMap = () => {};
+function pickTarget(x, y, lay) {
+  lay ||= mapLay;
+  if (lay && !lay.shown.some((r) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h)) return;
+  const on = G.setTarget(S, x, y); A.sfx('menu'); toast(on ? L({ zh: '已設定目標', en: 'Target set' }) : L({ zh: '已取消目標', en: 'Target cleared' }));
+}
+function cursorMove(dx, dy) { if (!mapCursor) return false; mapCursor.x += dx; mapCursor.y += dy; redrawMap(); return true; }
 function uiBack0() {
+  if (mapCursor) { mapCursor = null; redrawMap(); return; }
   if (!$('#confirm').classList.contains('hidden')) { $('#confirm').classList.add('hidden'); gp.focus = 0; return; }
   if (!$('#how').classList.contains('hidden')) { $('#how').classList.add('hidden'); gp.focus = 0; return; }
   if (!$('#dex').classList.contains('hidden')) { if (dexOpen) { dexOpen = null; drawDex(); return; } $('#dex').classList.add('hidden'); gp.focus = 0; return; }
@@ -203,10 +212,10 @@ function pollPad(dt) {
     else {
       const dir = s.up ? 'u' : s.down ? 'd' : s.left ? 'l' : s.right ? 'r' : '';
       const was = p.up ? 'u' : p.down ? 'd' : p.left ? 'l' : p.right ? 'r' : '';
-      const go = (d) => uiMove(d === 'l' ? -1 : d === 'r' ? 1 : 0, d === 'u' ? -1 : d === 'd' ? 1 : 0);
+      const go = (d) => mapCursor ? cursorMove(d === 'l' ? -1 : d === 'r' ? 1 : 0, d === 'u' ? -1 : d === 'd' ? 1 : 0) : uiMove(d === 'l' ? -1 : d === 'r' ? 1 : 0, d === 'u' ? -1 : d === 'd' ? 1 : 0);
       if (dir && dir !== was) { go(dir); gp.repT = 0.4; }
       else if (dir) { gp.repT -= dt; if (gp.repT <= 0) { go(dir); gp.repT = 0.11; } }
-      if (edge('jump')) uiPress();
+      if (edge('jump')) { if (mapCursor) { pickTarget(mapCursor.x, mapCursor.y); redrawMap(); } else uiPress(); }
       if (edge('dash')) uiBack();
       if (edge('menu') && mode === 'menu') closeOverlays();
       if (edge('map') && mode === 'menu') closeOverlays();
@@ -218,6 +227,9 @@ function pollPad(dt) {
 const NAV = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
 addEventListener('keydown', (e) => {
   if (mode === 'play' || mode === 'dialog' || !uiRoot()) { gp.active = false; uiMark(); return; }
+  if (e.code === 'Escape' && mapCursor) { e.preventDefault(); e.stopImmediatePropagation(); mapCursor = null; redrawMap(); return; }
+  if (NAV[e.code] && mapCursor && mode === 'menu') { e.preventDefault(); e.stopImmediatePropagation(); cursorMove(...NAV[e.code]); return; }
+  if (['KeyZ', 'Space', 'KeyJ'].includes(e.code) && mapCursor && mode === 'menu' && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); pickTarget(mapCursor.x, mapCursor.y); redrawMap(); return; }
   if (NAV[e.code]) { e.preventDefault(); e.stopImmediatePropagation(); if (!gp.active) { gp.active = true; uiMark(); A.sfx('menu'); return; } uiMove(...NAV[e.code]); return; }
   if (['KeyZ', 'Space', 'KeyJ'].includes(e.code) && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); if (!gp.active) { gp.active = true; uiMark(); return; } uiPress(); return; }
   if (['KeyX', 'Backspace', 'KeyK'].includes(e.code) && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); uiBack(); uiMark(); return; }
@@ -338,6 +350,7 @@ const TABS = ['status', 'equipT', 'itemsT', 'map', 'dexT', 'sysT'];
 let tab = 'status', slotFilter = null, card = null;
 function openMenu(which) { mode = 'menu'; resetInput(); tab = which === 'map' ? 'map' : which; card = null; $('#menu').classList.remove('hidden'); drawMenu(); A.sfx('menu'); }
 function closeOverlays(silent) {
+  mapCursor = null;
   for (const id of ['#menu', '#shop', '#how', '#confirm', '#warp']) $(id).classList.add('hidden');
   if (mode === 'menu' || mode === 'shop' || mode === 'warp') { mode = 'play'; prevIn = { jump: 1, attack: 1, up: 1 }; resetInput(); if (!silent) A.sfx('menu'); }
 }
@@ -404,7 +417,7 @@ function useFromMenu(id) {
 }
 function drawMenu() {
   const tabs = $('#menu .tabs'); tabs.innerHTML = '';
-  for (const k of TABS) { const b = el('button', tab === k ? 'on' : '', t(k === 'map' ? 'mapT' : k)); b.onclick = () => { tab = k; card = null; drawMenu(); A.sfx('menu'); }; tabs.appendChild(b); }
+  for (const k of TABS) { const b = el('button', tab === k ? 'on' : '', t(k === 'map' ? 'mapT' : k)); b.onclick = () => { tab = k; card = null; mapCursor = null; drawMenu(); A.sfx('menu'); }; tabs.appendChild(b); }
   const body = $('#menu .body'); body.innerHTML = '';
   const p = S.p, st = G.stats(p);
   if (card) { body.appendChild(card.gems ? gemPicker(card.it) : itemCard(card.it, card.where)); return; }
@@ -476,9 +489,19 @@ function drawMenu() {
   }
   if (tab === 'map') {
     const c = el('canvas'); c.id = 'mapCv'; const w = 680, h = 400; c.width = w * 2; c.height = h * 2; body.appendChild(c);
-    const g = c.getContext('2d'); g.scale(2, 2); drawMap(g, S, w, h);
+    c.className = 'mapit'; c.tabIndex = -1;
+    const g = c.getContext('2d'); g.scale(2, 2); let lay = mapLay = drawMap(g, S, w, h);
+    // a tap sets the target (game.js setTarget); a click without a position (Enter / A on the focused map) starts a cursor
+    c.onclick = (e) => {
+      if (!e.clientX && !e.clientY) { if (!mapCursor) { const [x, y] = G.heroCell(S); mapCursor = { x, y }; } return; }
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) * w / r.width, py = (e.clientY - r.top) * h / r.height;
+      pickTarget(Math.floor((px - lay.ox) / lay.cs) + lay.minX, Math.floor((py - lay.oy) / lay.cs) + lay.minY, lay);
+      lay = mapLay = drawMap(g, S, w, h, { cursor: mapCursor });
+    };
+    redrawMap = () => { g.setTransform(2, 0, 0, 2, 0, 0); lay = mapLay = drawMap(g, S, w, h, { cursor: mapCursor }); };
+    body.appendChild(el('div', 'maphelp', `${t('targetHelp')}`));
     body.appendChild(el('div', 'maphelp', `${t('mapHelp')} · ${L({ zh: '青色：傳送室', en: 'Cyan: warp room' })} · ${t('explored')} ${G.explored(S)}%${S.world === 'rev' ? ' · ' + t('reversed') : ''}`));
-    clearInterval(drawMenu.mapTimer); drawMenu.mapTimer = setInterval(() => { if (tab !== 'map' || mode !== 'menu') { clearInterval(drawMenu.mapTimer); return; } g.setTransform(2, 0, 0, 2, 0, 0); drawMap(g, S, w, h); }, 300);
+    clearInterval(drawMenu.mapTimer); drawMenu.mapTimer = setInterval(() => { if (tab !== 'map' || mode !== 'menu') { clearInterval(drawMenu.mapTimer); return; } redrawMap(); }, 300);
   }
   if (tab === 'dexT') { const box = el('div', 'dexbox', '<div class="tabs dtabs"></div><div class="dbody"></div>'); body.appendChild(box); drawDex(box); }
   if (tab === 'sysT') {
