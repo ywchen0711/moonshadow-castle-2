@@ -869,8 +869,11 @@ export function drawMap(c, S, w, h, opts = {}) {
     const any = seenRoom(r);
     const [x, y] = cell(r.x, r.y);
     ctx.fillStyle = r.special === 'save' ? '#c82a3a' : r.special === 'shop' ? '#c8a02a' : r.special === 'warp' ? '#2ab8c8' : r.boss ? (S.flags.boss[r.boss] ? '#5a3a7a' : '#8a3ac8') : '#2a50a8';
-    for (let yy = r.y; yy < r.y + r.h; yy++) for (let xx = r.x; xx < r.x + r.w; xx++) { const [a, b2] = cell(xx, yy); ctx.globalAlpha = vis[xx + ',' + yy] || opts.all ? 1 : 0.3; ctx.fillRect(a + 1, b2 + 1, cs - 1, cs - 1); }
-    ctx.globalAlpha = any || opts.all ? 1 : 0.4; ctx.strokeStyle = '#e8ecf4'; ctx.lineWidth = cs >= 8 ? 2 : 1; ctx.strokeRect(x + 1, y + 1, r.w * cs - 1, r.h * cs - 1); ctx.globalAlpha = 1;
+    // a cell not yet walked is a solid, darker shade of the room's colour (not see-through, which read as an afterimage);
+    // a room only the Star Chart shows has a dim outline
+    const full = ctx.fillStyle, dim = shade(full, -0.62);
+    for (let yy = r.y; yy < r.y + r.h; yy++) for (let xx = r.x; xx < r.x + r.w; xx++) { const [a, b2] = cell(xx, yy); ctx.fillStyle = vis[xx + ',' + yy] || opts.all ? full : dim; ctx.fillRect(a + 1, b2 + 1, cs - 1, cs - 1); }
+    ctx.strokeStyle = any || opts.all ? '#e8ecf4' : '#5a6078'; ctx.lineWidth = cs >= 8 ? 2 : 1; ctx.strokeRect(x + 1, y + 1, r.w * cs - 1, r.h * cs - 1);
     if ((r.item || r.relic) && !S.flags.taken[r.id] && (any || echo)) { const [a, b2] = cell(r.x + r.w - 1, r.y + r.h - 1); ctx.fillStyle = '#ffe070'; ctx.fillRect(a + cs / 2 - 2, b2 + cs / 2 - 2, 4, 4); }
   }
   // every way on out of a room shown (doors, stairs and shafts up or down, breakable walls) is a gap in its outline, on
